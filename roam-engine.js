@@ -11,7 +11,7 @@ function createRoamEngine(){
   const bridge={lat:51.60,lon:-2.62};return (cross?distance(a,bridge)+distance(bridge,b):distance(a,b))*1.27;}
  const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T12:00:00Z').toISOString().slice(0,10)===v;
  function validTrip(f){return validDate(f.start)&&validDate(f.end)&&f.end>=f.start&&(Date.parse(f.end)-Date.parse(f.start))/86400000<=30;}
- function evidence(x){return ['official','personal'].includes(x.evidence)&&!x.conditional&&x.cost!==null;}
+ function evidence(x){return ['official','personal'].includes(x.evidence)&&!x.conditional&&price(x.cost)!==null;}
 
  const litres=(mi,mpg)=>num(mi)!==null&&mi>=0&&positive(mpg)?mi/mpg*4.54609:null;
  const price=v=>num(v)!==null&&num(v)>=0?num(v):null;
@@ -19,6 +19,7 @@ function createRoamEngine(){
  function parseCharge(v){if(typeof v!=='string')return null;const m=v.trim().match(/^(?:£\s*|GBP\s*)(\d+(?:\.\d{1,2})?)\s*(?:\/\s*(?:night|24\s*h)|per\s+night)$/i)||v.trim().match(/^(\d+(?:\.\d{1,2})?)\s*GBP\s*(?:\/\s*(?:night|24\s*h)|per\s+night)$/i);return m?+m[1]:null;}
  function classify(e){const t=e.tags||{},lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon;if(!coord({lat,lon})||['access','motor_vehicle','vehicle','motorhome','motorcaravan','overnight','camping:overnight','camping'].some(k=>banned(t[k])))return null;const campsite=['camp_site','caravan_site','camp_pitch'].includes(t.tourism),explicit=['yes','designated'].includes(t.overnight)||['yes','designated'].includes(t['camping:overnight']);if(!campsite&&!explicit)return null;const conditional=['destination','permit','permissive'].includes(t.access)||!!t['access:conditional']||!!t['overnight:conditional']||!!t['motorhome:conditional']||!!t['fee:conditional'];const charge=parseCharge(t.charge||t['fee:amount']);const pub=['pub','restaurant','social_club'].includes(t.amenity);const cost=conditional||pub?null:t.fee==='no'&&!t.charge&&!t['fee:amount']?0:charge!==null&&!(t.fee==='no'&&charge>0)?charge:null;return {id:'osm-'+e.type+'-'+e.id,name:t.name||t['name:en']||(campsite?'Unnamed campsite':'Unnamed overnight parking'),lat:+lat,lon:+lon,kind:campsite?'Campsite':pub?'Pub stopover lead':'Overnight parking',permission:'Map-tagged only; confirm permission, availability and vehicle access',evidence:'map',conditional,cost,source:'OpenStreetMap',website:t.website||t['contact:website']||'',tags:t,facilities:[t.toilets==='yes'?'Toilets tagged':null,t.shower==='yes'||t.showers==='yes'?'Showers tagged':null,t.drinking_water==='yes'?'Water tagged':null,t.sanitary_dump_station==='yes'?'Waste disposal tagged':null].filter(Boolean)};}
  function fits(x,s,date){if(!coord(x)||x.conditional||x.permission==='Not permitted'||x.prohibited)return false;if(x.selfContained&&s.selfContained!==true)return false;if(x.maxWeight&&(!positive(s.weight)||+s.weight>=x.maxWeight))return false;for(const [p,k] of [['height','maxheight'],['width','maxwidth'],['length','maxlength']]){const raw=x.tags?.[k];if(raw!=null&&raw!==''&&raw!=='none'){const m=String(raw).match(/^(\d+(?:\.\d+)?)\s*(?:m)?$/);if(!m||!positive(s[p])||+s[p]>+m[1])return false;}}if(x.closedMonths?.includes(+date?.slice(5,7)))return false;if(x.requiresConfirmation&&!x.confirmed)return false;if(x.closedJune&&date?.slice(5,7)==='06'&&+date.slice(8,10)<=14)return false;if(x.validUntil&&date>x.validUntil)return false;if(x.validFrom&&date<x.validFrom)return false;if(x.checked&&date&&Date.parse(date)-Date.parse(x.checked)>(x.refreshDays||365)*86400000)return false;return true;}
+ function pricedStop(x,date){if(!x.seasonalCost)return x;const m=+date.slice(5,7),value=price(x.seasonalCost[m>=4&&m<=10?'summer':'winter']);return {...x,cost:value};}
  function match(x,mode,cap){if(!evidence(x))return false;if(mode==='free')return x.cost===0&&!x.requiredPurchase;if(mode==='cheap')return x.cost>0&&x.cost<=cap;if(mode==='campsite')return x.kind==='Campsite'&&x.cost<=cap;return x.cost<=cap;}
  // A bounded beam retains competing earlier-night choices. Greedy selection can
  // consume the only stop suitable for a later, stricter nightly preference.
@@ -29,7 +30,7 @@ function createRoamEngine(){
    const date=dates[i],mode=f.nightModes?.[date]||f.accommodation||'any',limit=i===0?(price(f.fridayMax)??120):Infinity;
    let next=[];
    for(const path of beam){const prev=i===0?home:d;
-    const options=rows.filter(x=>fits(x,s,date)&&match(x,mode,cap)&&!path.used.has(x.id)&&road(prev,x)<=limit&&road(d,x)<=rad+(i===0?Math.max(0,road(home,d)-limit):0)&&path.spent+x.cost<=total)
+    const options=rows.map(x=>pricedStop(x,date)).filter(x=>fits(x,s,date)&&match(x,mode,cap)&&!path.used.has(x.id)&&road(prev,x)<=limit&&road(d,x)<=rad+(i===0?Math.max(0,road(home,d)-limit):0)&&path.spent+x.cost<=total)
      .map(x=>({x,score:road(prev,x)+road(x,d)-road(prev,d)+distance(d,x)*(i===0?.25:1)+x.cost*1.1+(x.evidence==='official'?-30:-20)})).sort((a,b)=>a.score-b.score);
     const requested=overrides[date];const choices=requested?options.filter(o=>o.x.id===requested):options.slice(0,8);
     for(const o of choices){next.push({out:[...path.out,{date,mode,stop:o.x,alternatives:options.filter(v=>v.x.id!==o.x.id).slice(0,8).map(v=>v.x)}],used:new Set([...path.used,o.x.id]),spent:path.spent+o.x.cost,score:path.score+o.score});}
@@ -60,12 +61,12 @@ function createRoamEngine(){
    // Prefer price after accounting for the estimated cost of a detour. Among
    // comparable prices, favour progress to avoid repeated unnecessary stops.
    const target=possible.map(x=>({...x,net:x.unit+litres(x.detour,s.mpg)*x.unit/Math.max(1,r.capacity-level)})).sort((a,b)=>a.net-b.net||b.along-a.along)[0];
-   const used=Math.max(0,target.along-at+target.detour)*perMile;level=Math.max(0,level-used);const remaining=(mi-target.along)*perMile+r.reserve,qty=Math.max(0,Math.min(r.capacity-level,remaining-level));if(qty<.01)break;
+   const used=Math.max(0,target.along-at+target.detour)*perMile;level=Math.max(0,level-used);const remaining=(mi-target.along)*perMile+r.reserve,qty=Math.max(0,Math.min(r.capacity-level,remaining-level));if(qty<.01)return {stops,uncovered:true,purchase:stops.reduce((a,x)=>a+x.litres,0),reason:'No useful purchase can maintain the fuel reserve'};
    stops.push({...target,litres:qty,cash:qty*target.unit,arrivalFuel:level,hours:'Opening hours unverified; confirm before travelling'});level+=qty;at=target.along;
   }
-  return {stops,uncovered:guard>=30,purchase:stops.reduce((a,x)=>a+x.litres,0),cash:stops.reduce((a,x)=>a+x.cash,0)};
+  return {stops,uncovered:(mi-at)*perMile>Math.max(0,level-r.reserve)+1e-8,purchase:stops.reduce((a,x)=>a+x.litres,0),cash:stops.reduce((a,x)=>a+x.cash,0)};
  }
- return {num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,litres,classify,parseCharge,fits,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
