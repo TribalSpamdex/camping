@@ -33,3 +33,6 @@ test('malformed official prices cannot pass evidence',()=>{for(const cost of [un
 test('seasonal price is applied during plan selection and budgeting',()=>{const x={...row,cost:18,seasonalCost:{winter:10,summer:18}};const p=E.choose([x],h,d,[date],{...f,nightly:12},s);A.equal(p[0].stop.cost,10);A.equal(E.budget(0,p,s,f).accommodation,10);});
 test('Cornwall gated/ambiguous sites remain quarantined',()=>{const {stops}=JSON.parse(fs.readFileSync('overnight-verified.json'));for(const id of ['launceston','seaton'])A.equal(E.evidence(stops.find(x=>x.id==='verified-cornwall-'+id)),false);});
 test('Cornwall overnight charges have 11 individual source records',()=>{const {stops}=JSON.parse(fs.readFileSync('overnight-verified.json'));const c=stops.filter(x=>x.id.startsWith('verified-cornwall-'));A.equal(c.length,11);A.equal(c.filter(x=>!x.conditional).length,9);A.ok(c.every(x=>x.selfContained&&x.perBay&&x.coordinatePrecision));});
+
+test('zero distance from routing service is not replaced by a geographic estimate',()=>{const a={lat:51.05,lon:-4.02},b={lat:51.06,lon:-4.03};E.setRoute(a,b,0);A.equal(E.road(a,b),0);});
+test('verified first evening road distance excludes a geographically close stop',()=>{const a={lat:51.08,lon:-4.06},b={lat:51.08,lon:-4.05};E.setRoute(a,b,42);A.equal(E.choose([{...row,...b}],a,d,[date],{...f,fridayMax:10},s)[0].stop,null);});
