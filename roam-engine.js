@@ -31,7 +31,7 @@ function createRoamEngine(){
    const date=dates[i],mode=f.nightModes?.[date]||f.accommodation||'any',limit=i===0?(price(f.fridayMax)??120):Infinity;
    let next=[];
    for(const path of beam){const prev=i===0?home:d;
-    const options=rows.map(x=>pricedStop(x,date)).filter(x=>((fits(x,s,date)&&match(x,mode,cap))||(allowDraft&&draftEligible(x,s,date,mode,cap,allowDraft==='price-check')))&&!path.used.has(x.id)&&(!allowDraft||!path.out.some(n=>n.stop&&(!evidence(n.stop)||!evidence(x))&&distance(n.stop,x)<.1))&&road(prev,x)<=limit&&(road(d,x)<=rad+(i===0?Math.max(0,road(home,d)-limit):0)||(i===0&&road(home,d)>limit&&road(home,x)>0&&road(d,x)<road(home,d)&&Math.max(0,road(home,x)+road(x,d)-road(home,d))<=Math.min(25,rad)))&&path.spent+(nightCharge(x)??0)<=total)
+    const options=rows.map(x=>pricedStop(x,date)).filter(x=>((fits(x,s,date)&&match(x,mode,cap))||(allowDraft&&draftEligible(x,s,date,mode,cap,allowDraft==='price-check')))&&!path.used.has(x.id)&&!path.out.some(n=>n.stop&&distance(n.stop,x)<.1)&&road(prev,x)<=limit&&(road(d,x)<=rad+(i===0?Math.max(0,road(home,d)-limit):0)||(i===0&&road(home,d)>limit&&road(home,x)>0&&road(d,x)<road(home,d)&&Math.max(0,road(home,x)+road(x,d)-road(home,d))<=Math.min(25,rad)))&&path.spent+(nightCharge(x)??0)<=total)
      .map(x=>({x,score:road(prev,x)+road(x,d)-road(prev,d)+distance(d,x)*(i===0?.25:1)+(nightCharge(x)??0)*1.1+(evidence(x)?-30:45)+(nightCharge(x)===null?100:0)})).sort((a,b)=>a.score-b.score);
     const requested=overrides[date];const choices=requested?options.filter(o=>o.x.id===requested):options.slice(0,8);
     for(const o of choices){next.push({out:[...path.out,{date,mode,stop:o.x,alternatives:options.filter(v=>v.x.id!==o.x.id).slice(0,8).map(v=>v.x)}],used:new Set([...path.used,o.x.id]),spent:path.spent+(nightCharge(o.x)??0),score:path.score+o.score});}
@@ -96,16 +96,16 @@ function createRoamEngine(){
   const radius=Math.min(100,positive(s.stopRadius)||30),maxFirst=price(f.fridayMax)??120,cap=price(f.nightly)??price(s.campBudget)??25,base=road(origin,d),maxDist=price(f.maxDistance)??Infinity;
   if(base>maxDist+.01)return [];
   const found=[];
-  for(const x of rows){if(!coord(x)||Math.abs(x.lat-d.lat)*69>radius+(first?maxFirst:0)||distance(d,x)>radius+(first?maxFirst:0)||first&&distance(origin,x)>maxFirst)continue;if(!discoverable(x,s,date))continue;if(draftMode&&!draftEligible(pricedStop(x,date),s,date,mode,cap,draftMode==='price-check'))continue;
-   const charge=price(x.cost),tags=x.tags||{},freeTag=charge===0,explicit=['yes','designated'].includes(tags.overnight)||['yes','designated'].includes(tags['camping:overnight']);
+  for(const raw of rows){const x=pricedStop(raw,date);if(!coord(x)||Math.abs(x.lat-d.lat)*69>radius+(first?maxFirst:0)||distance(d,x)>radius+(first?maxFirst:0)||first&&distance(origin,x)>maxFirst)continue;if(!discoverable(x,s,date))continue;if(draftMode&&!draftEligible(pricedStop(x,date),s,date,mode,cap,draftMode==='price-check'))continue;
+   const charge=nightCharge(x),tags=x.tags||{},freeTag=charge===0&&!x.requiredPurchase,explicit=['yes','designated'].includes(tags.overnight)||['yes','designated'].includes(tags['camping:overnight']);
    if(mode==='free'&&(x.requiredPurchase||charge>0||tags.fee==='yes'))continue;
-   if(mode==='cheap'&&charge!==null&&charge>cap)continue;
+   if(charge!==null&&charge>cap)continue;
    if(mode==='campsite'&&x.kind!=='Campsite')continue;
    
    const to=road(origin,x),near=road(d,x);
    if(first&&to>maxFirst+.01)continue;
    const detour=Math.max(0,to+road(x,d)-base);
-   if(near>radius&&(!first||detour>Math.min(25,radius)))continue;
+   if(near>radius&&(!first||base<=maxFirst||to<=0||near>=base||detour>Math.min(25,radius)))continue;
    const score=(freeTag?0:charge===null?28:15)+(explicit?0:15)+(x.conditional?12:0)+(first?detour+to*.05:near);
    found.push({...x,freeTag,explicit,near,fromHome:to,detour,score,chargeHint:charge,verified:false});
   }

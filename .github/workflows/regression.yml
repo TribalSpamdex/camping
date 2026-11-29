@@ -18,10 +18,14 @@ jobs:
         with:
           node-version: '22'
       - run: node test-roam.cjs
-      - run: node --test test-independent.cjs
+      - run: node --test test-independent.cjs test-audit.cjs
+      - run: python -m unittest discover -s scripts -p test_overnight_contract.py
+      - run: node scripts/coverage-audit.cjs
       - run: npm install --no-save playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - run: node test-browser.cjs
+      - run: mkdir -p ../baseline && git archive 54f8d2e37f525ad90a456d47806069ad77a4cec2 | tar -x -C ../baseline
+      - run: node test-audit-browser.cjs
       - run: node test-scenarios.cjs
       - run: python scripts/refresh-overnight-open.py
       - run: node test-live-discovery.cjs
@@ -30,4 +34,7 @@ jobs:
         if: always()
         with:
           name: roam-browser-evidence
-          path: evidence/*.log
+          path: |
+            evidence/*.log
+            evidence/*.json
+            evidence/*.png

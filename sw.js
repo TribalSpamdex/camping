@@ -1,10 +1,10 @@
-const VERSION='1.0.2',CACHE='roam-shell-'+VERSION;
+const VERSION='1.0.3',CACHE='roam-shell-'+VERSION;
 const SHELL=['./','./index.html','./roam-engine.js?v='+VERSION,'./vehicle-lookup.js?v='+VERSION,'./overnight-verified.js?v='+VERSION,'./photo-data.js?v='+VERSION,'./route-client.js?v='+VERSION,'./version.json'];
 // Install atomically: a partial shell never replaces the last working version.
-self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);try{for(const url of SHELL){const r=await fetch(url,{cache:'reload'});if(!r.ok)throw Error('Shell download failed: '+url);await c.put(url,r);}await self.skipWaiting();}catch(error){await caches.delete(CACHE);throw error;}})()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('roam-shell-')&&k!==CACHE).map(k=>caches.delete(k)));})()));
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);try{for(const url of SHELL){const r=await fetch(url,{cache:'reload'});if(!r.ok)throw Error('Shell download failed: '+url);const type=r.headers.get('content-type')||'';if((/\.js(?:\?|$)/.test(url)&&!/javascript|ecmascript/.test(type))||(/\.json(?:\?|$)/.test(url)&&!/json/.test(type)))throw Error('Invalid shell response: '+url);await c.put(url,r);}await self.skipWaiting();}catch(error){await caches.delete(CACHE);throw error;}})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();const keys=await caches.keys();const previous=keys.filter(k=>k.startsWith('roam-shell-')&&k!==CACHE).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));await Promise.all(previous.slice(1).map(k=>caches.delete(k)));})()));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||u.searchParams.has('check'))return;
  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request,{cache:'no-cache'}).catch(async()=>{const c=await caches.open(CACHE);return await c.match('./index.html')||Response.error();}));return;}
- if(SHELL.some(x=>new URL(x,self.location.href).pathname===u.pathname)){e.respondWith((async()=>{const c=await caches.open(CACHE);const cached=await c.match(e.request);if(cached)return cached;return fetch(e.request,{cache:'no-cache'});})());}
+ if(SHELL.some(x=>new URL(x,self.location.href).pathname===u.pathname)){e.respondWith((async()=>{const c=await caches.open(CACHE);const cached=await c.match(e.request);if(cached)return cached;const previous=await caches.keys();for(const key of previous.filter(k=>k.startsWith('roam-shell-')&&k!==CACHE)){const old=await (await caches.open(key)).match(e.request);if(old)return old;}return fetch(e.request,{cache:'no-cache'});})());}
 });
