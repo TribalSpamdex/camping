@@ -2,6 +2,7 @@
 import json
 import urllib.request
 from pathlib import Path
+from overnight_contract import validate
 URL = 'https://raw.githubusercontent.com/TribalSpamdex/camping-backend./main/overnight-data.json'
 with urllib.request.urlopen(URL, timeout=45) as response:
     raw = response.read(20_000_001)
@@ -23,7 +24,10 @@ for x in data['elements']:
 if len(rows)<500:
     raise ValueError('Mirror too sparse')
 path=Path('overnight-open.json')
+result=dict(updated=data['updated'],source=URL,licence='ODbL 1.0; © OpenStreetMap contributors',elements=rows)
+previous=json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
+validate(result,previous)
 tmp=path.with_suffix('.tmp')
-tmp.write_text(json.dumps(dict(updated=data['updated'],source=URL,licence='ODbL 1.0; © OpenStreetMap contributors',elements=rows),ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+tmp.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
 tmp.replace(path)
 print(f'{len(rows)} OSM overnight-related map leads mirrored. No permission verified.')

@@ -6,8 +6,8 @@ test('required purchase cannot be a free stay',()=>A.equal(E.match({...row,requi
 test('greedy regression: reserve unique free stop for second night',()=>{const p=E.choose([row,paid],h,d,[date,'2026-12-05'],{...f,nightModes:{'2026-12-05':'free'}},s);A.deepEqual(p.map(n=>n.stop?.id),['b','a'])});
 test('explicit bad alternative is not silently replaced',()=>A.equal(E.choose([row],h,d,[date],f,s,{[date]:'wrong'})[0].stop,null));
 test('valid exact choice stays selected',()=>A.equal(E.choose([row,paid],h,d,[date],f,s,{[date]:'b'})[0].stop.id,'b'));
-test('total accommodation cap enforced across nights',()=>A.equal(E.choose([paid,{...paid,id:'c'}],h,d,[date,'2026-12-05'],{...f,accommodationBudget:10},s).filter(n=>n.stop).length,1));
-test('five-day dates have four distinct stays',()=>{const rows=Array.from({length:4},(_,i)=>({...paid,id:'s'+i}));const p=E.choose(rows,h,d,[date,'2026-12-05','2026-12-06','2026-12-07'],f,s);A.equal(p.filter(n=>n.stop).length,4);A.equal(new Set(p.map(n=>n.stop.id)).size,4)});
+test('total accommodation cap enforced across nights',()=>A.equal(E.choose([paid,{...paid,id:'c',lat:51.17}],h,d,[date,'2026-12-05'],{...f,accommodationBudget:10},s).filter(n=>n.stop).length,1));
+test('five-day dates have four distinct stays',()=>{const rows=Array.from({length:4},(_,i)=>({...paid,id:'s'+i,lat:51.13+i*.02}));const p=E.choose(rows,h,d,[date,'2026-12-05','2026-12-06','2026-12-07'],f,s);A.equal(p.filter(n=>n.stop).length,4);A.equal(new Set(p.map(n=>n.stop.id)).size,4)});
 test('day trip requires no stays',()=>A.deepEqual(E.choose([],h,d,[],f,s),[]));
 test('valid date and day trip validation',()=>{A.equal(E.validTrip({...f,end:date}),true);A.equal(E.validTrip({...f,start:'2026-02-30'}),false);A.equal(E.validTrip({...f,end:'2026-11-01'}),false);A.equal(E.validTrip({...f,start:'bad'}),false);A.equal(E.validTrip({...f,end:'2027-02-01'}),false)});
 test('never estimate a drive across the Bristol Channel',()=>A.ok(E.road(h,{lat:51.567,lon:-4.289})>150));
