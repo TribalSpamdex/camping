@@ -96,13 +96,12 @@ function createRoamEngine(){
   const radius=Math.min(100,positive(s.stopRadius)||30),maxFirst=price(f.fridayMax)??120,cap=price(f.nightly)??price(s.campBudget)??25,base=road(origin,d),maxDist=price(f.maxDistance)??Infinity;
   if(base>maxDist+.01)return [];
   const found=[];
-  for(const x of rows){if(!discoverable(x,s,date))continue;if(draftMode&&!draftEligible(pricedStop(x,date),s,date,mode,cap,draftMode==='price-check'))continue;
+  for(const x of rows){if(!coord(x)||Math.abs(x.lat-d.lat)*69>radius+(first?maxFirst:0)||distance(d,x)>radius+(first?maxFirst:0)||first&&distance(origin,x)>maxFirst)continue;if(!discoverable(x,s,date))continue;if(draftMode&&!draftEligible(pricedStop(x,date),s,date,mode,cap,draftMode==='price-check'))continue;
    const charge=price(x.cost),tags=x.tags||{},freeTag=charge===0,explicit=['yes','designated'].includes(tags.overnight)||['yes','designated'].includes(tags['camping:overnight']);
    if(mode==='free'&&(x.requiredPurchase||charge>0||tags.fee==='yes'))continue;
    if(mode==='cheap'&&charge!==null&&charge>cap)continue;
    if(mode==='campsite'&&x.kind!=='Campsite')continue;
-   if(distance(d,x)>radius+(first?maxFirst:0))continue;
-   if(first&&distance(origin,x)>maxFirst)continue;
+   
    const to=road(origin,x),near=road(d,x);
    if(first&&to>maxFirst+.01)continue;
    const detour=Math.max(0,to+road(x,d)-base);
