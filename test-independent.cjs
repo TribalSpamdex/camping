@@ -26,3 +26,13 @@ test('photo provenance and ambiguity rejection',()=>{const photos=JSON.parse(fs.
 test('all shell references carry the release version',()=>{const html=fs.readFileSync('index.html','utf8'),v=JSON.parse(fs.readFileSync('version.json')).version;for(const src of [...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]))A.ok(src.endsWith('?v='+v),src);for(const file of ['roam-engine.js','route-client.js','vehicle-lookup.js','photo-data.js','overnight-verified.js','sw.js'])new vm.Script(fs.readFileSync(file,'utf8'))});
 
 test('cross-channel accommodation cannot count as a nearby overnight',()=>{const p=E.choose([row,paid],h,{lat:51.567,lon:-4.289},[date],{...f,fridayMax:300},s);A.equal(p[0].stop,null)});
+
+test('seasonal Cornwall tariff resolves by actual night',()=>{const {stops}=JSON.parse(fs.readFileSync('overnight-verified.json'));const x=stops.find(x=>x.id==='verified-cornwall-bude');A.equal(E.pricedStop(x,'2026-12-04').cost,17.4);A.equal(E.pricedStop(x,'2027-04-01').cost,20);A.equal(E.match(E.pricedStop(x,'2026-12-04'),'free',25),false);});
+test('unknown seasonal tariff never becomes zero',()=>{const x={...row,seasonalCost:{winter:null,summer:18}};A.equal(E.pricedStop(x,date).cost,null);A.equal(E.match(E.pricedStop(x,date),'any',25),false);});
+test('malformed official prices cannot pass evidence',()=>{for(const cost of [undefined,NaN,-1,''])A.equal(E.evidence({...row,cost}),false);});
+test('seasonal price is applied during plan selection and budgeting',()=>{const x={...row,cost:18,seasonalCost:{winter:10,summer:18}};const p=E.choose([x],h,d,[date],{...f,nightly:12},s);A.equal(p[0].stop.cost,10);A.equal(E.budget(0,p,s,f).accommodation,10);});
+test('Cornwall gated/ambiguous sites remain quarantined',()=>{const {stops}=JSON.parse(fs.readFileSync('overnight-verified.json'));for(const id of ['launceston','seaton'])A.equal(E.evidence(stops.find(x=>x.id==='verified-cornwall-'+id)),false);});
+test('Cornwall overnight charges have 11 individual source records',()=>{const {stops}=JSON.parse(fs.readFileSync('overnight-verified.json'));const c=stops.filter(x=>x.id.startsWith('verified-cornwall-'));A.equal(c.length,11);A.equal(c.filter(x=>!x.conditional).length,9);A.ok(c.every(x=>x.selfContained&&x.perBay&&x.coordinatePrecision));});
+
+test('zero distance from routing service is not replaced by a geographic estimate',()=>{const a={lat:51.05,lon:-4.02},b={lat:51.06,lon:-4.03};E.setRoute(a,b,0);A.equal(E.road(a,b),0);});
+test('verified first evening road distance excludes a geographically close stop',()=>{const a={lat:51.08,lon:-4.06},b={lat:51.08,lon:-4.05};E.setRoute(a,b,42);A.equal(E.choose([{...row,...b}],a,d,[date],{...f,fridayMax:10},s)[0].stop,null);});
