@@ -1,0 +1,35 @@
+name: Refresh ROAM open overnight snapshot
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/refresh-overnight-open.py
+      - .github/workflows/overnight-open-refresh.yml
+  schedule:
+    - cron: '40 5 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: roam-open-snapshot
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/refresh-overnight-open.py
+      - name: Publish snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add overnight-open.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh open overnight discovery snapshot'
+          git push origin HEAD:main
