@@ -1,0 +1,4 @@
+node_modules/
+evidence/*
+!evidence/vehicle-source-sample.json
+photo-candidates.json

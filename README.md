@@ -1,1 +1,39 @@
-# camping
+# ROAM campervan planner
+
+Public application: https://tribalspamdex.github.io/camping/
+
+Version 0.7.0 strengthens evidence-backed planning. It excludes map-only sleeping permissions and unknown overnight prices from complete recommendations. The national OpenStreetMap snapshot remains a discovery source, not verified accommodation. Verified coverage is still small; in particular, free-only weekends from North Devon can return no complete result.
+
+## Run and test
+
+Serve this folder over HTTP. Browser tests start their own local HTTP server.
+
+```
+node test-roam.cjs
+node --test test-independent.cjs
+npm install --no-save playwright@1.62.1
+npx playwright install chromium
+node test-browser.cjs
+python scripts/smoke-services.py
+```
+
+`ROAM_CHROME` may point to an installed Chromium executable. Browser tests emulate a 393×852 viewport; they are not physical iPhone tests. Their failed-service, address and vehicle-source fixtures are explicitly identified. `evidence/vehicle-source-sample.json` is a reduced public upstream vehicle snapshot; no personal records are included. The upgrade test reconstructs the pinned 0.6.10 source using git, so the baseline commit must be available locally.
+
+## Sources and limits
+
+- `overnight-verified.json` and its generated JS companion contain independently recorded council facts and source URLs. Coordinates are approximate; the app navigates by site name. Nine Powys entries remain conditional leads, excluded from automatic complete plans. Rebuild both companions together after source review.
+- `photo-data.json` and its JS companion contain reviewed place photographs. Image licences and attribution are per record. Wikimedia API metadata is not a substitute for geographic review: `scripts/build-photos.py` writes candidates only. The reviewed manifest rejects drink, shop and flag matches. No random stock imagery is used.
+- Routing uses FOSSGIS/OSRM car routes. Requests are bounded and cached for seven days, with a conservative Severn-crossing fallback. Public-service policy: https://routing.openstreetmap.de/about.html . No height/width/weight-safe route is claimed. Outbound destination distances are road-calculated when available; many stop eligibility legs remain estimates. Full itinerary recalculation happens on opening/editing a trip.
+- The keyless fuel mirror at cheapfuelnearme.uk supplies dated Fuel Finder snapshots. This is an unofficial mirror with no service guarantee. Contains public sector information licensed under OGL v3.0. Advisory route stations do not have verified opening hours and are not automatically inserted as purchased fuel or booked stops.
+- Open-Meteo free APIs are non-commercial, attribution-required and rate-limited: https://open-meteo.com/en/terms . A batch forecast request does not guarantee service availability or include official severe-weather warnings.
+- Vehicle lookup retains the MIT upstream catalogue attribution in `VEHICLE-DATA-LICENSE.txt`, adds narrowly scoped manufacturer corrections and preserves manual dimensions/MPG. Manufacturer data reuse rights must be reviewed separately from software licences before commercial expansion. Toyota import fuel guidance comes from https://mag.toyota.co.uk/e10-petrol-what-is-it-and-can-i-use-it/ . Published economy is not a real-world estimate.
+
+Unknown parking, attraction and toll costs remain explicit. Strict budget mode excludes incomplete costs. Ordinary mode shows a known/estimated subtotal, not a guaranteed full total. Local user data remains separate from public source data.
+
+## Updates
+
+The Update App button saves and verifies a pre-update local backup, waits for worker activation, reloads and checks the running version. The new service worker caches versioned modules as one install; failure discards only the incomplete new shell. Restore pre-update backup retains a separate recovery copy of replaced local state. Export backups remain available.
+
+## Development priorities
+
+See [the detailed backlog](docs/DEVELOPMENT_BACKLOG.md). Free verified accommodation, source refreshes, exact stop entrances, actual road-distance eligibility, full costs and physical iPhone acceptance remain priorities.
