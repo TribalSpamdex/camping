@@ -5,8 +5,8 @@ function createRoamEngine(){
  function distance(a,b){if(!coord(a)||!coord(b))return Infinity;const r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 3958.76*2*Math.asin(Math.sqrt(Math.min(1,x)));}
  // Geographic fallback must not draw a road across the Bristol Channel.
  const routes=new Map(),pointKey=p=>Number(p.lat).toFixed(4)+','+Number(p.lon).toFixed(4);
- function setRoute(a,b,mi){if(coord(a)&&coord(b)&&positive(mi))routes.set(pointKey(a)+'|'+pointKey(b),mi);}
- function road(a,b){const cached=routes.get(pointKey(a)+'|'+pointKey(b));if(cached)return cached;
+ function setRoute(a,b,mi){if(coord(a)&&coord(b)&&num(mi)!==null&&+mi>=0)routes.set(pointKey(a)+'|'+pointKey(b),mi);}
+ function road(a,b){const cached=routes.get(pointKey(a)+'|'+pointKey(b));if(cached!==undefined)return cached;
   const cross=(a.lat<51.4&&a.lon< -2.9&&b.lat>51.5&&b.lon< -2.9)||(b.lat<51.4&&b.lon< -2.9&&a.lat>51.5&&a.lon< -2.9);
   const bridge={lat:51.60,lon:-2.62};return (cross?distance(a,bridge)+distance(bridge,b):distance(a,b))*1.27;}
  const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T12:00:00Z').toISOString().slice(0,10)===v;
