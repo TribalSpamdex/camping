@@ -31,7 +31,7 @@ function createRoamEngine(){
    const date=dates[i],mode=f.nightModes?.[date]||f.accommodation||'any',limit=i===0?(price(f.fridayMax)??120):Infinity;
    let next=[];
    for(const path of beam){const prev=i===0?home:d;
-    const options=rows.map(x=>pricedStop(x,date)).filter(x=>((fits(x,s,date)&&match(x,mode,cap))||(allowDraft&&draftEligible(x,s,date,mode,cap)))&&!path.used.has(x.id)&&!path.out.some(n=>n.stop&&distance(n.stop,x)<.1)&&road(prev,x)<=limit&&(road(d,x)<=rad+(i===0?Math.max(0,road(home,d)-limit):0)||(i===0&&Math.max(0,road(home,x)+road(x,d)-road(home,d))<=Math.min(25,rad)))&&path.spent+nightCharge(x)<=total)
+    const options=rows.map(x=>pricedStop(x,date)).filter(x=>((fits(x,s,date)&&match(x,mode,cap))||(allowDraft&&draftEligible(x,s,date,mode,cap)))&&!path.used.has(x.id)&&(!allowDraft||!path.out.some(n=>n.stop&&(!evidence(n.stop)||!evidence(x))&&distance(n.stop,x)<.1))&&road(prev,x)<=limit&&(road(d,x)<=rad+(i===0?Math.max(0,road(home,d)-limit):0)||(i===0&&Math.max(0,road(home,x)+road(x,d)-road(home,d))<=Math.min(25,rad)))&&path.spent+nightCharge(x)<=total)
      .map(x=>({x,score:road(prev,x)+road(x,d)-road(prev,d)+distance(d,x)*(i===0?.25:1)+nightCharge(x)*1.1+(evidence(x)?-30:45)})).sort((a,b)=>a.score-b.score);
     const requested=overrides[date];const choices=requested?options.filter(o=>o.x.id===requested):options.slice(0,8);
     for(const o of choices){next.push({out:[...path.out,{date,mode,stop:o.x,alternatives:options.filter(v=>v.x.id!==o.x.id).slice(0,8).map(v=>v.x)}],used:new Set([...path.used,o.x.id]),spent:path.spent+nightCharge(o.x),score:path.score+o.score});}
@@ -124,7 +124,7 @@ function createRoamEngine(){
   const t=x.tags||{},explicit=['yes','designated'].includes(t.overnight)||['yes','designated'].includes(t['camping:overnight']);
   const community=x.evidence==='community'&&x.reportedOvernight===true;
   const powys=x.evidence==='official'&&x.conditional&&/^verified-powys-/.test(x.id)&&x.source==='Powys County Council';
-  if(!(community||powys||(x.evidence==='map'&&!x.conditional&&(explicit||x.kind==='Campsite'))))return false;
+  if(!(community||powys||(x.evidence==='map'&&!x.conditional&&(explicit||x.kind==='Campsite'))))return false;if(t.caravans==='no'&&t.motorhome!=='yes'&&t.motorcaravan!=='yes')return false;
   if(!fits({...x,conditional:false,requiresConfirmation:false},s,date))return false;
   if(x.requiresConfirmation&&!powys&&!community)return false;
   const charge=nightCharge(x);if(charge===null)return false;
