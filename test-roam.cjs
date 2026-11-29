@@ -52,3 +52,5 @@ const match=require('./vehicle-lookup.js');const fixture={"makes":[{"name":"Toyo
 assert.equal(match(fixture,'Toyota','Alphard',2003).length,3);assert.equal(match(fixture,'Toyota','Alphard',2003)[0].tank,70);assert.equal(match(fixture,'Toyota','Alphard',2003)[0].mpg,null);assert.equal(match(fixture,'Toyota','Alphard',1990).length,0);console.log('4 vehicle lookup assertions passed');
 
 assert.ok(!nodes.app.innerHTML.includes('id="homeLat" type="number"'));vm.runInContext("go('settings')",ctx);assert.ok(nodes.app.innerHTML.includes('placeholder="Enter address or UK postcode"'));assert.ok(nodes.app.innerHTML.includes('type="hidden" id="homeLat"'));vm.runInContext("go('stops')",ctx);assert.ok(nodes.app.innerHTML.includes('id="stopAddress"'));console.log('4 address UI assertions passed');
+
+vm.runInContext("go('settings')",ctx);assert.ok(nodes.app.innerHTML.includes('Update App'));assert.ok(nodes.app.innerHTML.includes('Installed version '+version));assert.equal(vm.runInContext('state.settings.mpg',ctx),35);console.log('3 update UI and retention assertions passed');
