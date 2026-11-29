@@ -25,6 +25,7 @@ jobs:
       - run: node test-scenarios.cjs
       - run: python scripts/refresh-overnight-open.py
       - run: node test-live-discovery.cjs
+      - run: node test-live-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
