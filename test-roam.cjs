@@ -54,3 +54,5 @@ assert.equal(match(fixture,'Toyota','Alphard',2003).length,3);assert.equal(match
 assert.ok(!nodes.app.innerHTML.includes('id="homeLat" type="number"'));vm.runInContext("go('settings')",ctx);assert.ok(nodes.app.innerHTML.includes('placeholder="Enter address or UK postcode"'));assert.ok(nodes.app.innerHTML.includes('type="hidden" id="homeLat"'));vm.runInContext("go('stops')",ctx);assert.ok(nodes.app.innerHTML.includes('id="stopAddress"'));console.log('4 address UI assertions passed');
 
 vm.runInContext("go('settings')",ctx);assert.ok(nodes.app.innerHTML.includes('Update App'));assert.ok(nodes.app.innerHTML.includes('Installed version '+version));assert.equal(vm.runInContext('state.settings.mpg',ctx),35);console.log('3 update UI and retention assertions passed');
+
+vm.runInContext("state.search={ids:[],remaining:[],filters:state.filters};go('results')",ctx);assert.ok(nodes.app.innerHTML.includes('No trips match all your limits'));vm.runInContext("state.search.loading=true;render()",ctx);assert.ok(nodes.app.innerHTML.includes('Finding destinations'));console.log('2 search feedback assertions passed');
