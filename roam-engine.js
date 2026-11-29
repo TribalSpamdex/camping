@@ -110,8 +110,8 @@ function createRoamEngine(){
    found.push({...x,freeTag,explicit,near,fromHome:to,detour,score,chargeHint:charge,verified:false});
   }
   found.sort((a,b)=>a.score-b.score||a.id.localeCompare(b.id));
-  const unique=[];for(const x of found){if(unique.some(y=>y.id===x.id||(normalizeName(x.name)===normalizeName(y.name)&&distance(x,y)<.15)))continue;unique.push(x);}
-  return unique.slice(0,Math.max(1,Math.min(30,limit)));
+  const unique=[],capUnique=Math.max(1,Math.min(30,limit));for(const x of found){if(unique.some(y=>y.id===x.id||(draftMode&&distance(x,y)<.10)||(normalizeName(x.name)===normalizeName(y.name)&&distance(x,y)<.15)))continue;unique.push(x);if(unique.length>=capUnique)break;}
+  return unique;
  }
  // Only distinctive names can cross-reference a directory listing. Never infer
  // coordinates or permission from the directory's opaque category/region code.
