@@ -1,4 +1,4 @@
-# ROAM 0.7.0 independent audit and remediation
+# ROAM 0.7.1 independent audit and remediation
 
 Baseline frontend: `2df019963920e5f673bc86c6baf0e391cae17460` (0.6.10).
 Baseline backend: `5dc310d012735724c39ce34ac1c4cd27829d4ed7`.
@@ -36,13 +36,15 @@ Updates: every shell module is versioned, service-worker registration bypasses H
 
 - `node test-roam.cjs`: 39 named legacy logic/simulated-DOM cases, plus the separately reported vehicle/address/update/search assertions and asynchronous offline-search case.
 - `node --test test-independent.cjs`: 25 independently added engine, constraint, fuel, provenance and asset cases.
-- `node test-browser.cjs`: 28 actual Chromium interaction scenarios at 393×852, including complete two-night plans, in-box alternatives, Undo, keyboard search, address failure retention, vehicle correction persistence, a real 0.6.10→0.7.0 service-worker transition, offline new-shell boot, pre-update restore and deliberately failed installation recovery. External failure/lookup fixtures are identified in the test. These are not physical iPhone tests.
+- `node test-browser.cjs`: 29 actual Chromium interaction scenarios at 393×852, including complete two-night plans, in-box alternatives, Undo, keyboard search, address failure retention, vehicle correction persistence, a real 0.6.10→0.7.1 service-worker transition, offline new-shell boot, pre-update restore and deliberately failed installation recovery. External failure/lookup fixtures are identified in the test. These are not physical iPhone tests.
 - Backend: 12 existing Python collector cases and eight new Worker contract cases.
 - Live source smoke checks separately recorded: frontend/Worker health, national OSM snapshot (12,829 raw elements), fuel snapshot (8,166 stations), road table and dated photo URLs. The first postcode probe used a terminated postcode and correctly received 404; a current public town-centre postcode EX31 1DG returned 200. Live forecast accessibility was intermittent; a later full forecast request returned a valid 16-day response. Mocked browser forecasts are not claimed as real forecasts.
 
 CI now runs independent tests and real browser scenarios. Local browser network restrictions prevented the local live-browser run from loading upstream forecasts/routing/photos; source contracts were checked separately and public-browser verification is required after publication.
 
 A separate 16-search browser matrix records complete priced nights versus coverage gaps and invalid dates. See the downloadable evidence for the final outcome of each scenario; an empty state is not counted as a complete trip.
+
+Public deployment verification of 0.7.0 exposed a saved-search migration defect: retained old result IDs could render before current eligibility checks. The 0.7.1 correction requires explicit rechecking of previous searches, retains their filters, and hides their old cards. A browser upgrade regression now covers this case.
 
 ## Limits and next work
 

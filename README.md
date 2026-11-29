@@ -2,7 +2,7 @@
 
 Public application: https://tribalspamdex.github.io/camping/
 
-Version 0.7.0 strengthens evidence-backed planning. It excludes map-only sleeping permissions and unknown overnight prices from complete recommendations. The national OpenStreetMap snapshot remains a discovery source, not verified accommodation. Verified coverage is still small; in particular, free-only weekends from North Devon can return no complete result.
+Version 0.7.1 strengthens evidence-backed planning. It excludes map-only sleeping permissions and unknown overnight prices from complete recommendations. The national OpenStreetMap snapshot remains a discovery source, not verified accommodation. Verified coverage is still small; in particular, free-only weekends from North Devon can return no complete result.
 
 ## Run and test
 
