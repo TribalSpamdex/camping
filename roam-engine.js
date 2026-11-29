@@ -67,7 +67,63 @@ function createRoamEngine(){
   }
   return {stops,uncovered:(mi-at)*perMile>Math.max(0,level-r.reserve)+1e-8,purchase:stops.reduce((a,x)=>a+x.litres,0),cash:stops.reduce((a,x)=>a+x.cash,0)};
  }
- return {num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+
+ // Discovery is deliberately separate from evidence()/choose(). A map fee tag
+ // or a directory headline never establishes permission or an actual tariff.
+ const cleanName=v=>String(v??'').replace(/&amp;/gi,'&').replace(/&#39;|&apos;/gi,"'").replace(/&quot;/gi,'"').replace(/\s+/g,' ').trim().slice(0,180);
+ const normalizeName=v=>cleanName(v).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ function directoryFeed(raw){
+  if(!Array.isArray(raw)||raw.length>10000)throw Error('Invalid VanStops feed');
+  const found=new Map();
+  for(const x of raw){if(!x||typeof x!=='object')continue;const id=String(x.id??''),name=cleanName(x.name);if(!/^\d{1,12}$/.test(id)||!name)continue;
+   const expected='https://vanstops.uk/map-of-uk-campervan-sites/?markerid='+id;
+   if(x.marker_link!==expected)continue;
+   found.set(id,{id:'vanstops-'+id,name,website:expected,source:'VanStops.uk',evidence:'directory',cost:null,lat:null,lon:null,categoryCode:String(x.region??'').slice(0,30),freeHint:/\bfree\b/i.test(name)});
+  }
+  if(!found.size)throw Error('No valid VanStops records');
+  return [...found.values()];
+ }
+ function discoverable(x,s,date){
+  if(!coord(x)||x.prohibited||x.permission==='Not permitted'||x.evidence==='personal'||(x.evidence==='official'&&!x.conditional&&price(x.cost)!==null))return false;
+  const t=x.tags||{};if(['access','motor_vehicle','vehicle','motorhome','motorcaravan','overnight','camping:overnight','camping'].some(k=>banned(t[k])))return false;
+  if(x.closedMonths?.includes(+date.slice(5,7))||x.closedWeekdays?.includes(new Date(date+'T12:00:00Z').getUTCDay()))return false;
+  if(x.maxWeight&&positive(s.weight)&&+s.weight>=x.maxWeight)return false;
+  for(const [p,k] of [['height','maxheight'],['width','maxwidth'],['length','maxlength']]){const m=String(t[k]??'').match(/^(\d+(?:\.\d+)?)\s*(?:m)?$/);if(m&&positive(s[p])&&+s[p]>+m[1])return false;}
+  return true;
+ }
+ function discover(rows,origin,d,date,mode,f,s,{first=false,limit=12}={}){
+  if(!coord(origin)||!coord(d)||!validDate(date))return [];
+  const radius=Math.min(100,positive(s.stopRadius)||30),maxFirst=price(f.fridayMax)??120,cap=price(f.nightly)??price(s.campBudget)??25,base=road(origin,d),maxDist=price(f.maxDistance)??Infinity;
+  if(base>maxDist+.01)return [];
+  const found=[];
+  for(const x of rows){if(!discoverable(x,s,date))continue;
+   const charge=price(x.cost),tags=x.tags||{},freeTag=charge===0||tags.fee==='no',explicit=['yes','designated'].includes(tags.overnight)||['yes','designated'].includes(tags['camping:overnight']);
+   if(mode==='free'&&(x.requiredPurchase||charge>0||tags.fee==='yes'))continue;
+   if(mode==='cheap'&&charge!==null&&charge>cap)continue;
+   if(mode==='campsite'&&x.kind!=='Campsite')continue;
+   if(distance(d,x)>radius+(first?maxFirst:0))continue;
+   if(first&&distance(origin,x)>maxFirst)continue;
+   const to=road(origin,x),near=road(d,x);
+   if(first&&to>maxFirst+.01)continue;
+   const detour=Math.max(0,to+road(x,d)-base);
+   if(near>radius&&(!first||detour>Math.min(25,radius)))continue;
+   const score=(freeTag?0:charge===null?28:15)+(explicit?0:15)+(x.conditional?12:0)+(first?detour+to*.05:near);
+   found.push({...x,freeTag,explicit,near,fromHome:to,detour,score,chargeHint:charge,verified:false});
+  }
+  found.sort((a,b)=>a.score-b.score||a.id.localeCompare(b.id));
+  const unique=[];for(const x of found){if(unique.some(y=>y.id===x.id||(normalizeName(x.name)===normalizeName(y.name)&&distance(x,y)<.15)))continue;unique.push(x);}
+  return unique.slice(0,Math.max(1,Math.min(30,limit)));
+ }
+ // Only distinctive names can cross-reference a directory listing. Never infer
+ // coordinates or permission from the directory's opaque category/region code.
+ function directoryMatches(directory,place,leads,limit=8){
+  const names=new Set(leads.map(x=>normalizeName(x.name)).filter(n=>n.length>=12&&n.split(' ').length>=2&&!/^(unnamed|car park|parking|layby|rest area|off road|woodland parking)/.test(n)));
+  const keys=[normalizeName(place?.name),normalizeName(place?.county)].filter(n=>n.length>=4);
+  const output=directory.filter(x=>{const n=normalizeName(x.name);return names.has(n)||keys.some(k=>(' '+n+' ').includes(' '+k+' '));});
+  return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
+ }
+
+ return {directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
