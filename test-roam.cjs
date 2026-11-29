@@ -61,4 +61,4 @@ assert.equal(match(fixture,'Toyota','Alhpard',2003).length,3);assert.ok(nodes.ap
 
 assert.ok(match(fixture,'Toyota','Alphard',2003)[0].label.startsWith('2003 Alphard'));assert.equal(typeof ctx.roamFindTrips,'function');
 
-assert.ok(fs.readFileSync('index.html','utf8').includes('p.plan.every(n=>n.stop)'));assert.ok(fs.readFileSync('index.html','utf8').includes('Show alternative overnight stops'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('p.plan.every(n=>n.stop)'));assert.ok(fs.readFileSync('index.html','utf8').includes('Change overnight stop · free &amp; campsites'));
