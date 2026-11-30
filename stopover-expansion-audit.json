@@ -1,32 +1,31 @@
 {
   "checked": "2026-11-30",
   "target": 300,
-  "newRecords": 4,
-  "curatedTotal": 177,
+  "newRecords": 10,
+  "curatedTotal": 187,
   "before": {
-    "confirmedFree": 29,
-    "reportedFree": 112,
-    "other": 32,
-    "campsites": 0,
-    "directory": 0
-  },
-  "coverage": {
     "confirmedFree": 31,
     "reportedFree": 114,
     "other": 32,
     "campsites": 0,
     "directory": 0
   },
+  "coverage": {
+    "confirmedFree": 33,
+    "reportedFree": 122,
+    "other": 32,
+    "campsites": 0,
+    "directory": 0
+  },
   "regionalTests": [],
   "excluded": 4,
-  "notes": "Staged candidate update; counts are catalogue totals, not universal vehicle/date compatibility. Browser regression and deployment not run.",
+  "notes": "Candidate update; exact compatibility and browser regression not yet tested. No bulk third-party source rights obtained.",
   "previousBatch": {
-    "checked": "2026-11-30",
-    "newRecords": 17,
-    "curatedTotal": 173,
+    "newRecords": 4,
+    "curatedTotal": 177,
     "coverage": {
-      "confirmedFree": 29,
-      "reportedFree": 112,
+      "confirmedFree": 31,
+      "reportedFree": 114,
       "other": 32,
       "campsites": 0,
       "directory": 0
@@ -34,56 +33,71 @@
   },
   "newSources": [
     {
-      "id": "verified-naturescot-hermaness",
-      "evidence": "official",
-      "website": "https://www.nature.scot/enjoying-outdoors/visit-our-nature-reserves/hermaness-nnr/hermaness-nnr-visiting-reserve"
+      "id": "verified-cairnfield",
+      "website": "https://www.thecairnfield.co.uk/",
+      "evidence": "official"
     },
     {
-      "id": "verified-naturescot-cairnsmore-viaduct",
-      "evidence": "official",
-      "website": "https://www.nature.scot/enjoying-outdoors/visit-our-nature-reserves/cairnsmore-fleet-nnr/cairnsmore-fleet-nnr-visiting-reserve"
+      "id": "verified-lossie-station",
+      "website": "https://www.lossiemouth.org/stay/",
+      "evidence": "official"
     },
     {
-      "id": "report-annalong-cornmill",
-      "evidence": "community",
-      "website": "https://www.searchforsites.co.uk/markerMobile.php?id=23097"
+      "id": "report-pembroke-b4319",
+      "website": "https://park4night.com/en/place/335209",
+      "evidence": "community"
     },
     {
-      "id": "report-brag-crosshill",
-      "evidence": "community",
-      "website": "https://park4night.com/en/place/340995"
+      "id": "report-newquay-rialton",
+      "website": "https://park4night.com/en/place/484197",
+      "evidence": "community"
+    },
+    {
+      "id": "report-newquay-b3276",
+      "website": "https://park4night.com/en/place/551485",
+      "evidence": "community"
+    },
+    {
+      "id": "report-landsend-a30",
+      "website": "https://park4night.com/en/place/101973",
+      "evidence": "community"
+    },
+    {
+      "id": "report-barnstaple-a39-ex31",
+      "website": "https://park4night.com/en/place/458923",
+      "evidence": "community"
+    },
+    {
+      "id": "report-carmarthen-a40",
+      "website": "https://park4night.com/en/place/378201",
+      "evidence": "community"
+    },
+    {
+      "id": "report-carmarthen-b4312",
+      "website": "https://park4night.com/en/place/310075",
+      "evidence": "community"
+    },
+    {
+      "id": "report-pewsey-north",
+      "website": "https://pewsey-pc.gov.uk/car-parks/",
+      "evidence": "community"
     }
   ],
   "exclusions": [
     {
-      "name": "Burghead Station Road",
-      "reason": "£7 seasonal pilot ends 30 Nov 2026",
-      "source": "https://www.moray.gov.uk/roads-and-transport/parking-and-car-parks/campervan-and-motorhome-overnight-parking-pilot-burghead/"
+      "name": "Lossiemouth West Beach",
+      "reason": "Coastal erosion and possible January 2027 closure; do not include as a reliable stop",
+      "source": "https://lossietrust.org/west-beach-car-park/"
     },
     {
-      "name": "Ferry Road Pitlochry",
-      "reason": "Newer directory reports no overnight parking",
-      "source": "https://www.searchforsites.co.uk/marker.php?id=27190"
+      "name": "Ilfracombe supermarket",
+      "reason": "Traveller reports of being asked to leave",
+      "source": "https://park4night.com/en/place/495518"
     },
     {
-      "name": "Grampian Transport Museum",
-      "reason": "Paid museum admission required; April to October only",
-      "source": "https://www.gtm.org.uk/visit-us/motorhomes-campervans"
-    },
-    {
-      "name": "Dunbeath Harbour",
-      "reason": "Current reports indicate £7 required payment",
-      "source": "https://www.searchforsites.co.uk/marker.php?id=36813"
-    },
-    {
-      "name": "Donaghadee Commons",
-      "reason": "No overnight parking",
-      "source": "https://www.searchforsites.co.uk/marker.php?id=23650"
-    },
-    {
-      "name": "Loch Garten",
-      "reason": "Conflicting recent availability information; confirm with RSPB",
-      "source": "https://www.searchforsites.co.uk/marker.php?id=31963"
+      "name": "Gregory Place Lossiemouth",
+      "reason": "Conflicting closure reports; current operator confirmation needed",
+      "source": "https://www.searchforsites.co.uk/marker.php?id=48685"
     }
   ],
   "discoverySources": [
