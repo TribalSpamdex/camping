@@ -1,56 +1,117 @@
 {
   "checked": "2026-11-30",
   "target": 300,
-  "newRecords": 17,
-  "curatedTotal": 173,
+  "newRecords": 4,
+  "curatedTotal": 177,
   "before": {
-    "confirmedFree": 27,
-    "reportedFree": 97,
-    "other": 32,
-    "campsites": 0,
-    "directory": 0
-  },
-  "coverage": {
     "confirmedFree": 29,
     "reportedFree": 112,
     "other": 32,
     "campsites": 0,
     "directory": 0
   },
-  "regionalTests": [
+  "coverage": {
+    "confirmedFree": 31,
+    "reportedFree": 114,
+    "other": 32,
+    "campsites": 0,
+    "directory": 0
+  },
+  "regionalTests": [],
+  "excluded": 4,
+  "notes": "Staged candidate update; counts are catalogue totals, not universal vehicle/date compatibility. Browser regression and deployment not run.",
+  "previousBatch": {
+    "checked": "2026-11-30",
+    "newRecords": 17,
+    "curatedTotal": 173,
+    "coverage": {
+      "confirmedFree": 29,
+      "reportedFree": 112,
+      "other": 32,
+      "campsites": 0,
+      "directory": 0
+    }
+  },
+  "newSources": [
     {
-      "name": "Dorset",
-      "before": 2,
-      "after": [
-        "Roadside parking near Corfe Castle",
-        "B3351 roadside viewpoint, Swanage"
-      ]
+      "id": "verified-naturescot-hermaness",
+      "evidence": "official",
+      "website": "https://www.nature.scot/enjoying-outdoors/visit-our-nature-reserves/hermaness-nnr/hermaness-nnr-visiting-reserve"
     },
     {
-      "name": "Northumberland",
-      "before": 2,
-      "after": [
-        "The Peth roadside parking, Alnwick",
-        "B1342 roadside parking, Budle Bay"
-      ]
+      "id": "verified-naturescot-cairnsmore-viaduct",
+      "evidence": "official",
+      "website": "https://www.nature.scot/enjoying-outdoors/visit-our-nature-reserves/cairnsmore-fleet-nnr/cairnsmore-fleet-nnr-visiting-reserve"
     },
     {
-      "name": "Pembrokeshire",
-      "before": 1,
-      "after": [
-        "B4582 roadside stop, SA41 3XH",
-        "Feidr Pen-y-Bont roadside parking, Newport"
-      ]
+      "id": "report-annalong-cornmill",
+      "evidence": "community",
+      "website": "https://www.searchforsites.co.uk/markerMobile.php?id=23097"
     },
     {
-      "name": "Somerset",
-      "before": 1,
-      "after": [
-        "Lawyer's Hill roadside lay-by, Somerset",
-        "Roman Road parking, Bleadon"
-      ]
+      "id": "report-brag-crosshill",
+      "evidence": "community",
+      "website": "https://park4night.com/en/place/340995"
     }
   ],
-  "excluded": 4,
-  "notes": "Individually inspected public records; donation sites are not guaranteed availability. Barrow current tourism site notes charges may apply. No bulk redistribution permission acquired."
+  "exclusions": [
+    {
+      "name": "Burghead Station Road",
+      "reason": "£7 seasonal pilot ends 30 Nov 2026",
+      "source": "https://www.moray.gov.uk/roads-and-transport/parking-and-car-parks/campervan-and-motorhome-overnight-parking-pilot-burghead/"
+    },
+    {
+      "name": "Ferry Road Pitlochry",
+      "reason": "Newer directory reports no overnight parking",
+      "source": "https://www.searchforsites.co.uk/marker.php?id=27190"
+    },
+    {
+      "name": "Grampian Transport Museum",
+      "reason": "Paid museum admission required; April to October only",
+      "source": "https://www.gtm.org.uk/visit-us/motorhomes-campervans"
+    },
+    {
+      "name": "Dunbeath Harbour",
+      "reason": "Current reports indicate £7 required payment",
+      "source": "https://www.searchforsites.co.uk/marker.php?id=36813"
+    },
+    {
+      "name": "Donaghadee Commons",
+      "reason": "No overnight parking",
+      "source": "https://www.searchforsites.co.uk/marker.php?id=23650"
+    },
+    {
+      "name": "Loch Garten",
+      "reason": "Conflicting recent availability information; confirm with RSPB",
+      "source": "https://www.searchforsites.co.uk/marker.php?id=31963"
+    }
+  ],
+  "discoverySources": [
+    {
+      "source": "VanStops",
+      "count": 490,
+      "licence": "Attribution required; no GPS or price",
+      "url": "https://vanstops.uk/vanstops-data-api-for-uk-campervan-site-data/"
+    },
+    {
+      "source": "OpenStreetMap",
+      "licence": "ODbL; explicit overnight and fee tags only; no assumption of legal permission",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "source": "CAMpRA",
+      "use": "Discovery and independent operator confirmation",
+      "url": "https://campra.org.uk/campra-aires/"
+    },
+    {
+      "source": "Campercation",
+      "use": "Discovery only; no bulk reuse authorisation established",
+      "url": "https://www.campercation.com/"
+    },
+    {
+      "source": "Vanokay",
+      "use": "Discovery only; no bulk reuse authorisation established",
+      "url": "https://vanokay.co.uk/how-it-works/"
+    }
+  ]
 }
