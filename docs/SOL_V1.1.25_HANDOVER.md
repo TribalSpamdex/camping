@@ -159,3 +159,20 @@ after this document was written. Preserve `roamCampervanV01`, its backups,
 private imports, selected stops and manual conversion dimensions. Use exact
 tested candidate ancestry and a compare-and-swap release check. Keep unknown
 costs out of strict budgets and do not introduce paid services.
+
+## Deployment follow-up
+
+The first release job passed every code/data/browser gate and published the
+candidate, but its six hash checks reused a fixed query URL that had cached
+pre-deployment responses. Pages deployment run 46473870852 succeeded for
+`ebdc2addb13e7686c928a985bd5b78deedee6118`. Fresh unique requests matched the new
+index, version and flexible module. The verification helper now adds a unique
+nonce to every file request, including retries. This tooling-only follow-up
+changes no app shell, modules, data or version. Retain the failed original
+verification as evidence; use the later successful full hash report for live
+status. Do not mislabel the original release job as entirely successful.
+
+Full fresh-nonce verification succeeded on attempt 1 for all 25 checked public
+files. Both browsers passed: 22 corrected supplementary checks, 22 SOL fault/
+race checks and 80 baseline/candidate screenshot captures. The original app
+scenario suite passed 46 groups, and all 112 Node tests passed in CI.

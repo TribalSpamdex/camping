@@ -27,10 +27,11 @@ commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(
 
 
 def check(file):
+    # Each attempt must bypass an edge response cached before Pages deployed.
     expected = Path(file).read_bytes()
     with tempfile.NamedTemporaryFile() as tmp:
         response = subprocess.run(['curl', '--silent', '--show-error', '--fail', '--location',
-                                   '--max-time', '20', BASE+file+'?check='+commit, '-o', tmp.name],
+                                   '--max-time', '20', BASE+file+'?check='+commit+'&nonce='+str(time.time_ns()), '-o', tmp.name],
                                   capture_output=True, text=True)
         live = Path(tmp.name).read_bytes()
     return {'file': file, 'httpSuccess': response.returncode == 0,
