@@ -23,6 +23,7 @@ jobs:
       - run: node --test test-independent.cjs test-audit.cjs
       - run: python -m unittest discover -s scripts -p test_overnight_contract.py
       - run: node scripts/coverage-audit.cjs
+      - run: node scripts/audit-free-coverage.cjs
       - run: npm install --no-save playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - run: node test-browser.cjs
