@@ -1,8 +1,8 @@
 {
   "checked": "2026-11-30",
   "target": 300,
-  "newRecords": 11,
-  "curatedTotal": 188,
+  "newRecords": 14,
+  "curatedTotal": 191,
   "before": {
     "confirmedFree": 31,
     "reportedFree": 114,
@@ -11,15 +11,15 @@
     "directory": 0
   },
   "coverage": {
-    "confirmedFree": 34,
-    "reportedFree": 122,
-    "other": 32,
+    "confirmedFree": 35,
+    "reportedFree": 123,
+    "other": 33,
     "campsites": 0,
     "directory": 0
   },
   "regionalTests": [],
   "excluded": 4,
-  "notes": "Candidate update; current tariff and access still require checking. Scottish roadside-rest OGL leads are stored separately and excluded from these counts.",
+  "notes": "Free-first candidate; excludes uncertain or paid locations. Scottish roadside-rest inventory remains separate.",
   "previousBatch": {
     "newRecords": 4,
     "curatedTotal": 177,
@@ -85,6 +85,21 @@
     {
       "id": "verified-castle-roy",
       "website": "https://castleroy.org.uk/overnight-parking/",
+      "evidence": "official"
+    },
+    {
+      "id": "verified-coalbrookdale-community",
+      "website": "https://cicca.org.uk/index.php/camper-vans/",
+      "evidence": "official"
+    },
+    {
+      "id": "report-helmsdale-harbour",
+      "website": "https://www.campercontact.com/en/united-kingdom/scotland/helmsdale/22844/helmsdale-harbour",
+      "evidence": "community"
+    },
+    {
+      "id": "verified-silecroft-paid",
+      "website": "https://whichamparishcouncil.org.uk/silecroft-beach-car-park/",
       "evidence": "official"
     }
   ],
