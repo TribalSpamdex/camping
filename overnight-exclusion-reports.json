@@ -1,0 +1,82 @@
+[
+  {
+    "lat": 52.7101,
+    "lon": -3.4558,
+    "name": "Welshpool SY21 0QH",
+    "reason": "Reported no overnight sign",
+    "website": "https://park4night.com/en/place/475793",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 54.1918,
+    "lon": -2.0898,
+    "name": "Yorkshire Dales BD23 5JA",
+    "reason": "Reported unoccupied vehicles only",
+    "website": "https://park4night.com/en/place/224316",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 50.598,
+    "lon": -4.4601,
+    "name": "Launceston PL15 7QW",
+    "reason": "Reported currently inaccessible",
+    "website": "https://park4night.com/en/place/332336",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 50.2539,
+    "lon": -5.0401,
+    "name": "Truro TR1 1UE",
+    "reason": "Reported no overnight sign",
+    "website": "https://park4night.com/en/place/156409",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 51.7684,
+    "lon": -5.1153,
+    "name": "Little Haven",
+    "reason": "Reported no overnight parking",
+    "website": "https://park4night.com/en/place/167150",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 51.9401,
+    "lon": -4.7145,
+    "name": "Clynderwen",
+    "reason": "Reported no overnight sign",
+    "website": "https://park4night.com/en/place/278346",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 51.6124,
+    "lon": -4.9979,
+    "name": "Stack Rocks",
+    "reason": "Reported no overnight parking",
+    "website": "https://park4night.com/en/place/323447",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 51.6857,
+    "lon": -5.1074,
+    "name": "Angle",
+    "reason": "Reported no sleeping and charges",
+    "website": "https://park4night.com/en/place/93150",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 51.6436,
+    "lon": -4.7714,
+    "name": "Tenby SA70 7SD",
+    "reason": "Reported no overnight parking",
+    "website": "https://park4night.com/en/place/87860",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 51.6628,
+    "lon": -5.0608,
+    "name": "SA71 5AH coastal parking",
+    "reason": "Reported overnight prohibition",
+    "website": "https://park4night.com/en/place/209759",
+    "checked": "2026-11-30"
+  }
+]
