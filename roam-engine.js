@@ -232,6 +232,22 @@ function createRoamEngine(){
   return {stops,added,skipped};
  }
 
+
+ function regionalQuery(places,radiusMiles=30){
+  const radius=Math.round(Math.min(45,Math.max(10,positive(radiusMiles)||30))*1609.344),picked=[];
+  for(const p of places){if(!coord(p)||p.lat<49||p.lat>61||p.lon<-9||p.lon>3||picked.some(q=>distance(q,p)<radius/1609.344*.7))continue;picked.push(p);if(picked.length>=4)break;}
+  if(!picked.length)return null;
+  const selectors=['[motorhome_stopover~"^(yes|designated)$"]','[caravan_site="motorhome_stopover"]','[overnight~"^(yes|designated)$"]','["camping:overnight"~"^(yes|designated)$"]'];
+  const query='[out:json][timeout:15];('+picked.map(p=>selectors.map(t=>'nwr(around:'+radius+','+Number(p.lat).toFixed(3)+','+Number(p.lon).toFixed(3)+')'+t+';').join('')).join('')+');out center 1500;';
+  return {query,areas:picked.map(p=>p.name||'Destination area')};
+ }
+ function regionalRows(raw){
+  if(!Array.isArray(raw?.elements)||raw.elements.length>20000||raw.remark)throw Error('Regional map response incomplete');
+  const found=new Map();
+  for(const e of raw.elements){if(!e||!['node','way','relation'].includes(e.type)||!Number.isSafeInteger(e.id)||e.id<=0)continue;const x=classify(e);if(x&&x.lat>=49&&x.lat<=61&&x.lon>=-9&&x.lon<=3)found.set(x.id,x);}
+  return [...found.values()];
+ }
+
  function directoryMatches(directory,place,leads,limit=8){
   const names=new Set(leads.map(x=>normalizeName(x.name)).filter(n=>n.length>=12&&n.split(' ').length>=2&&!/^(unnamed|car park|parking|layby|rest area|off road|woodland parking)/.test(n)));
   const keys=[normalizeName(place?.name),normalizeName(place?.county)].filter(n=>n.length>=4);
@@ -239,7 +255,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
