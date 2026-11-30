@@ -239,6 +239,29 @@ function createRoamEngine(){
   for(const p of places){if(!coord(p)||[...visited,...selected].some(q=>distance(q,p)<rad*.7))continue;selected.push(p);if(selected.length===4)break;}
   return selected;
  }
+
+ // A national scan is independent of the large campsite feed. Never infer
+ // overnight permission merely from fee=no or motorhome=yes.
+ function nationalOvernightQuery(){
+  const selectors=['[motorhome_stopover~"^(yes|designated)$"]','[caravan_site="motorhome_stopover"]','[overnight~"^(yes|designated)$"]','["camping:overnight"~"^(yes|designated)$"]'];
+  return '[out:json][timeout:35];area["ISO3166-1"="GB"]["admin_level"="2"]->.gb;('+selectors.map(t=>'nwr(area.gb)'+t+';').join('')+');out center;';
+ }
+ function coverageStats(rows,directory,date,s){
+  const unique=[...new Map(rows.filter(coord).map(x=>[x.id,x])).values()];
+  const groups={confirmedFree:0,reportedFree:0,other:0,campsites:0,directory:directory.length};
+  const occupied=[];
+  for(const x of unique.sort((a,b)=>Number(evidence(b))-Number(evidence(a)))){
+   if(x.kind==='Campsite'){groups.campsites++;continue;}
+   const confirmed=match(x,'free',0)&&fits(x,s,date),reported=draftEligible(x,s,date,'free',0);
+   if(confirmed||reported){if(occupied.some(y=>distance(x,y)<.1))continue;occupied.push(x);groups[confirmed?'confirmedFree':'reportedFree']++;}
+   else groups.other++;
+  }return groups;
+ }
+ function searchDirectory(rows,query,offset=0,limit=25){
+  const words=normalizeName(String(query||'')).split(/\s+/).filter(Boolean);
+  const matches=rows.filter(x=>words.every(w=>normalizeName(x.name).includes(w))).sort((a,b)=>a.name.localeCompare(b.name));
+  return {total:matches.length,items:matches.slice(Math.max(0,offset),Math.max(0,offset)+Math.min(50,Math.max(1,limit)))};
+ }
  function regionalQuery(places,radiusMiles=30){
   const radius=Math.round(Math.min(45,Math.max(10,positive(radiusMiles)||30))*1609.344),picked=[];
   for(const p of places){if(!coord(p)||p.lat<49||p.lat>61||p.lon<-9||p.lon>3||picked.some(q=>distance(q,p)<radius/1609.344*.7))continue;picked.push(p);if(picked.length>=4)break;}
@@ -261,7 +284,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
