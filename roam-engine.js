@@ -165,6 +165,8 @@ function createRoamEngine(){
 
  // All visible complete trips must satisfy each original free night, regardless
  // of whether a later selection, cached result or draft planning mode is used.
+ // A partial itinerary may omit a night, but may never substitute a paid or unknown stop for a free night.
+ function freeNightsCompatible(plan,dates,f){return freeNightsMatch(plan,dates.filter(date=>plan.some(n=>n.date===date&&n.stop)),f);}
  function freeNightsMatch(plan,dates,f){
   return dates.every(date=>{if((f.nightModes?.[date]||f.accommodation||'any')!=='free')return true;const n=plan.find(x=>x.date===date),x=n?.stop;return !!x&&n.mode==='free'&&x.kind!=='Campsite'&&!x.requiredPurchase&&!x.hostTermsUnknown&&x.tags?.fee!=='yes'&&nightCharge(x)===0;});
  }
@@ -237,7 +239,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
