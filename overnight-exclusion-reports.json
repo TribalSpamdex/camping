@@ -166,5 +166,37 @@
     "reason": "Reported operator objections; permission unresolved",
     "website": "https://park4night.com/en/place/617238",
     "checked": "2026-11-30"
+  },
+  {
+    "lat": 51.1224,
+    "lon": 1.0515,
+    "name": "Farthing Common, Folkestone",
+    "reason": "Listing now daytime only; August 2026 report of prohibition",
+    "website": "https://park4night.com/en/place/27609",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 51.8694,
+    "lon": -3.4733,
+    "name": "A470 National Trust car park near Pen y Fan",
+    "reason": "Current listing reports £10 daytime tariff and no overnight camping signs",
+    "website": "https://park4night.com/en/place/65829",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 53.2539,
+    "lon": -1.6999,
+    "name": "Longstone Moor, Moor Road",
+    "reason": "April 2026 report of planned no-overnight signs; unresolved",
+    "website": "https://park4night.com/en/place/87184",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 54.4346,
+    "lon": -3.034,
+    "name": "Lane End, Elterwater",
+    "reason": "Overnight report mentions ambiguous restriction signs; verify exact terms",
+    "website": "https://park4night.com/en/place/164736",
+    "checked": "2026-11-30"
   }
 ]

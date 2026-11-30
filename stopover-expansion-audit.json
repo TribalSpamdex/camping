@@ -1,42 +1,56 @@
 {
   "checked": "2026-11-30",
   "target": 300,
-  "newRecords": 20,
-  "curatedTotal": 156,
-  "coverage": {
+  "newRecords": 17,
+  "curatedTotal": 173,
+  "before": {
     "confirmedFree": 27,
     "reportedFree": 97,
     "other": 32,
     "campsites": 0,
     "directory": 0
   },
+  "coverage": {
+    "confirmedFree": 29,
+    "reportedFree": 112,
+    "other": 32,
+    "campsites": 0,
+    "directory": 0
+  },
   "regionalTests": [
     {
-      "name": "Lincolnshire Wolds",
-      "before": 1,
-      "after": [
-        "Watery Lane lay-by, Wickenby",
-        "Roadside hardstanding near Red Hill, Stenigot"
-      ]
-    },
-    {
-      "name": "Skye",
-      "before": 0,
-      "after": [
-        "A87 lay-by, IV49 9AP",
-        "A855 parking, IV51 9HX"
-      ]
-    },
-    {
-      "name": "Snowdonia",
+      "name": "Dorset",
       "before": 2,
       "after": [
-        "A4086 lay-by, Capel Curig",
-        "A498 lay-by overlooking Llyn Gwynant"
+        "Roadside parking near Corfe Castle",
+        "B3351 roadside viewpoint, Swanage"
+      ]
+    },
+    {
+      "name": "Northumberland",
+      "before": 2,
+      "after": [
+        "The Peth roadside parking, Alnwick",
+        "B1342 roadside parking, Budle Bay"
+      ]
+    },
+    {
+      "name": "Pembrokeshire",
+      "before": 1,
+      "after": [
+        "B4582 roadside stop, SA41 3XH",
+        "Feidr Pen-y-Bont roadside parking, Newport"
+      ]
+    },
+    {
+      "name": "Somerset",
+      "before": 1,
+      "after": [
+        "Lawyer's Hill roadside lay-by, Somerset",
+        "Roman Road parking, Bleadon"
       ]
     }
   ],
-  "exclusionsAdded": 6,
-  "bulkImportFixtureCount": 1000,
-  "notes": "Public reports are not permission. No bulk redistribution rights established for proprietary directories. Government lay-by inventory explicitly does not imply right of use and is not counted as overnight stays. CSV fixture data is synthetic and is not included in the app database."
+  "excluded": 4,
+  "notes": "Individually inspected public records; donation sites are not guaranteed availability. Barrow current tourism site notes charges may apply. No bulk redistribution permission acquired."
 }
