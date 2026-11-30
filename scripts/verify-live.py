@@ -12,6 +12,8 @@ BASE = 'https://tribalspamdex.github.io/camping/'
 FILES = ['index.html', 'sw.js', 'version.json', 'roam-engine.js', 'route-client.js',
          'vehicle-lookup.js', 'photo-data.js', 'overnight-verified.js',
          'overnight-open.json', 'vanstops-public.json']
+if Path('overnight-stopovers.json').exists():
+    FILES.append('overnight-stopovers.json')
 version = json.loads(Path('version.json').read_text())['version']
 commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
 
