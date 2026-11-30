@@ -12,7 +12,7 @@ test('winter price below cap survives discovery even when base price exceeds cap
 });
 test('winter price above cap cannot leak through a cheaper base price',()=>A.equal(discover({...lead,cost:8,seasonalCost:{winter:30,summer:8}},'cheap').length,0));
 test('free seasonal winter tariff survives a paid base tariff',()=>{const x=discover({...lead,seasonalCost:{winter:0,summer:30}},'free');A.equal(x.length,1);A.equal(x[0].freeTag,true);});
-test('unknown winter price is never displayed as free from its base tariff',()=>{const x=discover({...lead,cost:0,seasonalCost:{winter:null,summer:0}},'free');A.equal(x[0].chargeHint,null);A.equal(x[0].freeTag,false);});
+test('unknown winter price is never displayed as free from its base tariff',()=>{const x=discover({...lead,cost:0,seasonalCost:{winter:null,summer:0}},'free');A.equal(x.length,0);const any=discover({...lead,cost:0,seasonalCost:{winter:null,summer:0}},'any');A.equal(any[0].chargeHint,null);A.equal(any[0].freeTag,false);});
 test('required meal charge participates in discovery cap',()=>A.equal(discover({...lead,cost:0,requiredPurchase:true,requiredPurchaseCost:25},'cheap').length,0));
 test('any mode also obeys the nightly cap',()=>A.equal(discover({...lead,cost:25},'any').length,0));
 test('campsite mode also obeys the nightly cap',()=>A.equal(discover({...lead,cost:25,kind:'Campsite'},'campsite').length,0));
@@ -27,7 +27,7 @@ test('distinct nearby official sites still support a two-night trip',()=>{
 test('winter unknowns remain provisional when an unknown-price draft is allowed',()=>{
  const x={...lead,cost:0,seasonalCost:{winter:null,summer:0}};
  const p=E.choose([x],home,dest,[date],{...filters,accommodation:'free'},settings,{},'price-check');
- A.equal(p[0].stop.cost,null);A.ok(E.budget(10,p,{mpg:30,fuel:1.5},filters).unknown.includes('1 overnight cost(s)'));
+ A.equal(p[0].stop,null);A.ok(E.budget(10,p,{mpg:30,fuel:1.5},filters).unknown.includes('1 overnight cost(s)'));
 });
 test('source-backed summer tariff with unknown winter price becomes an unpriced lead',()=>{
  const x={...lead,evidence:'official',cost:8,seasonalCost:{winter:null,summer:8}};

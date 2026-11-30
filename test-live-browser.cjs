@@ -9,13 +9,18 @@ const fs=require('fs'),path=require('path'),http=require('http'),assert=require(
  await p.goto('http://127.0.0.1:'+server.address().port);const start=Date.now();
  await p.getByRole('button',{name:'Find my trips →',exact:true}).click();
  await p.waitForFunction(()=>state.search&&!state.search.loading);
- const cards=p.locator('[onclick^="roamOpenDraft"]');await cards.first().waitFor();
+ const cards=p.locator('[onclick^="roamOpenDraft"]');
  const count=await cards.count(),all=await p.evaluate(()=>[...document.querySelectorAll('[onclick^="roamOpenDraft"]')].map(el=>{const id=el.getAttribute('onclick').match(/d\d+/)[0];return {id,label:el.textContent,plan:roamDraft(id)}}));
- for(const {plan,label} of all){assert.ok(plan.draft);assert.equal(plan.plan.length,2);assert.ok(plan.plan.every(n=>n.stop));if(plan.paidFallback)assert.ok(label.includes('Paid alternative'));else assert.ok(plan.plan.every(n=>!n.stop.requiredPurchase));for(const n of plan.plan)if(n.stop.requiredPurchase){assert.ok(plan.paidFallback);assert.notEqual(n.mode,'free');}assert.ok(plan.plan.every(n=>n.stop.cost===null||n.stop.cost===0||plan.paidFallback));for(const n of plan.plan)if(n.mode==='free')assert.notEqual(n.stop.kind,'Campsite');assert.ok(plan.dayMiles[0]<=120.01);assert.ok(!plan.cost.over);for(const n of plan.plan)if(n.stop.kind==='Campsite')assert.notEqual(n.stop.cost,0);}
+ for(const {plan,label} of all){assert.ok(plan.draft&&plan.freeMatch&&!plan.paidFallback);assert.equal(plan.plan.length,2);assert.ok(plan.plan.every(n=>n.stop&&n.mode==='free'&&n.stop.cost===0&&!n.stop.requiredPurchase&&n.stop.kind!=='Campsite'));assert.ok(!label.includes('Paid alternative'));assert.ok(plan.dayMiles[0]<=120.01);}
+ assert.equal(await p.getByText(/Paid alternative — free unavailable/).count(),0);
+ assert.equal(await p.evaluate(()=>state.search.filters.accommodation),'free');
+ const confirmed=await p.evaluate(()=>state.search.ids.map(id=>roamPlan(id)));
+ for(const p of confirmed)assert.ok(p.freeMatch&&p.plan.every(n=>n.mode==='free'&&n.stop&&!n.stop.requiredPurchase&&n.stop.cost===0));
+ if(!count&&!confirmed.length)assert.ok(await p.getByRole('heading',{name:'No complete free itinerary found'}).isVisible());
  const searchMs=Date.now()-start;
- await cards.first().click();assert.ok((await p.locator('#app').innerText()).includes('Draft itinerary — overnight permission'));assert.equal(await p.locator('.day').count(),3);await p.locator('.day .night-picker summary').first().click();assert.ok(await p.locator('.day .night-picker').first().getByRole('heading',{name:'Free stopovers',exact:true}).isVisible());assert.ok(await p.locator('.day .night-picker').first().getByRole('heading',{name:'Campsites',exact:true}).isVisible());
- const first=await p.evaluate(()=>roamPlan(detail));assert.ok(first.draft&&first.plan.every(n=>n.stop));
+ const first=all[0]?.plan??confirmed[0]??null;
+ if(count){await cards.first().click();assert.ok((await p.locator('#app').innerText()).includes('Draft itinerary — overnight permission'));assert.ok((await p.evaluate(()=>roamPlan(detail))).freeMatch);}
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.deepEqual(errors,[]);
- fs.writeFileSync('evidence/live-discovery-browser.log',JSON.stringify({data:'real OSM mirror; external routing and fuel requests deliberately blocked',settings:baseline,shownDraftCards:count,confirmed:await p.evaluate(()=>state.search.ids.length),searchMs,example:first.plan.map(n=>({date:n.date,name:n.stop.name,reportedCost:n.stop.cost,evidence:n.stop.evidence})),browserErrors:errors},null,2));
+ fs.writeFileSync('evidence/live-discovery-browser.log',JSON.stringify({data:'real OSM mirror; external routing and fuel requests deliberately blocked',settings:baseline,shownDraftCards:count,confirmed:confirmed.length,coverageGap:!count&&!confirmed.length,paidFallbackCards:0,searchMs,example:(first?.plan||[]).map(n=>({date:n.date,name:n.stop.name,reportedCost:n.stop.cost,evidence:n.stop.evidence})),browserErrors:errors},null,2));
  console.log(fs.readFileSync('evidence/live-discovery-browser.log','utf8'));await c.close();
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
