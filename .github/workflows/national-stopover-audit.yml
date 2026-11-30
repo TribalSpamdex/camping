@@ -20,6 +20,7 @@ jobs:
           python-version: '3.12'
       - run: node scripts/audit-national-rest-leads.cjs
       - run: python scripts/stage-authorised-stopovers.py
+      - run: python scripts/import-authorised-park4night.py
       - run: python scripts/discover-highways-sources.py
         continue-on-error: true
       - run: python scripts/audit-highways-layer.py
