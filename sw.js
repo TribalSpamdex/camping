@@ -1,4 +1,4 @@
-const VERSION='1.1.0',CACHE='roam-shell-'+VERSION;
+const VERSION='1.1.1',CACHE='roam-shell-'+VERSION;
 const SHELL=['./','./index.html','./roam-engine.js?v='+VERSION,'./vehicle-lookup.js?v='+VERSION,'./overnight-verified.js?v='+VERSION,'./photo-data.js?v='+VERSION,'./route-client.js?v='+VERSION,'./version.json'];
 // Install atomically: a partial shell never replaces the last working version.
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);try{for(const url of SHELL){const r=await fetch(url,{cache:'reload'});if(!r.ok)throw Error('Shell download failed: '+url);const type=r.headers.get('content-type')||'';if((/\.js(?:\?|$)/.test(url)&&!/javascript|ecmascript/.test(type))||(/\.json(?:\?|$)/.test(url)&&!/json/.test(type)))throw Error('Invalid shell response: '+url);await c.put(url,r);}await self.skipWaiting();}catch(error){await caches.delete(CACHE);throw error;}})()));

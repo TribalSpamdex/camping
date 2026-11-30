@@ -11,7 +11,7 @@ function createRoamEngine(){
   const bridge={lat:51.60,lon:-2.62};return (cross?distance(a,bridge)+distance(bridge,b):distance(a,b))*1.27;}
  const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T12:00:00Z').toISOString().slice(0,10)===v;
  function validTrip(f){return validDate(f.start)&&validDate(f.end)&&f.end>=f.start&&(Date.parse(f.end)-Date.parse(f.start))/86400000<=30;}
- function evidence(x){return !!x&&['official','personal'].includes(x.evidence)&&!x.conditional&&price(x.cost)!==null&&!(x.kind==='Campsite'&&price(x.cost)===0);}
+ function evidence(x){return !!x&&['official','personal'].includes(x.evidence)&&!x.conditional&&nightCharge(x)!==null&&!(x.kind==='Campsite'&&price(x.cost)===0);}
 
  const litres=(mi,mpg)=>num(mi)!==null&&mi>=0&&positive(mpg)?mi/mpg*4.54609:null;
  const price=v=>num(v)!==null&&num(v)>=0?num(v):null;
@@ -100,7 +100,7 @@ function createRoamEngine(){
   return [...found.values()];
  }
  function discoverable(x,s,date){
-  if(!coord(x)||x.prohibited||x.permission==='Not permitted'||x.evidence==='personal'||(x.evidence==='official'&&!x.conditional&&price(x.cost)!==null))return false;
+  if(!coord(x)||x.prohibited||x.permission==='Not permitted'||x.evidence==='personal'||(x.evidence==='official'&&evidence(x)))return false;
   const t=x.tags||{};if(['access','motor_vehicle','vehicle','motorhome','motorcaravan','motorhome_stopover','overnight','camping:overnight','camping'].some(k=>banned(t[k])))return false;
   if(x.closedMonths?.includes(+date.slice(5,7))||x.closedWeekdays?.includes(new Date(date+'T12:00:00Z').getUTCDay()))return false;
   if(x.maxWeight&&positive(s.weight)&&+s.weight>=x.maxWeight)return false;
@@ -135,18 +135,31 @@ function createRoamEngine(){
  // Drafts require an explicitly overnight-related record and a reported price.
  // Ordinary day parking is never promoted to a sleeping recommendation.
  function draftEligible(x,s,date,mode,cap,allowUnknown=false){
-  if(!x||evidence(x)||x.prohibited||!discoverable(x,s,date)||x.requiredPurchase&&price(x.requiredPurchaseCost)===null)return false;
+  if(!x||evidence(x)||x.prohibited||!discoverable(x,s,date)||x.requiredPurchase&&price(x.requiredPurchaseCost)===null&&!x.directHost)return false;
   const t=x.tags||{},explicit=['yes','designated'].includes(t.overnight)||['yes','designated'].includes(t['camping:overnight'])||['yes','designated'].includes(t.motorhome_stopover)||t.caravan_site==='motorhome_stopover';if(mode==='free'&&x.kind==='Campsite')return false;
   const community=x.evidence==='community'&&x.reportedOvernight===true;
-  const powys=x.evidence==='official'&&x.conditional&&/^verified-powys-/.test(x.id)&&x.source==='Powys County Council';
-  if(!(community||powys||(x.evidence==='map'&&!x.conditional&&(explicit||x.kind==='Campsite'))))return false;if(t.caravans==='no'&&t.motorhome!=='yes'&&t.motorcaravan!=='yes')return false;
+  const host=x.evidence==='official'&&x.directHost===true&&!x.hostTermsUnknown&&!x.conditional&&['any','cheap'].includes(mode);const powys=x.evidence==='official'&&x.conditional&&/^verified-powys-/.test(x.id)&&x.source==='Powys County Council';
+  if(!(host||community||powys||(x.evidence==='map'&&!x.conditional&&(explicit||x.kind==='Campsite'))))return false;if(t.caravans==='no'&&t.motorhome!=='yes'&&t.motorcaravan!=='yes')return false;
   if(!fits({...x,conditional:false,requiresConfirmation:false},s,date))return false;
   if(x.requiresConfirmation&&!powys&&!community)return false;
-  const charge=nightCharge(x);if(charge===null)return allowUnknown&&!x.requiredPurchase&&(mode!=='free'||t.fee!=='yes')&&(mode!=='campsite'||x.kind==='Campsite')&&!/^Unnamed/.test(x.name||'');
+  const charge=nightCharge(x);if(charge===null)return allowUnknown&&(!x.requiredPurchase||host)&&(mode!=='free'||t.fee!=='yes')&&(mode!=='campsite'||x.kind==='Campsite')&&!/^Unnamed/.test(x.name||'');
   if(mode==='free')return charge===0&&!x.requiredPurchase&&t.fee!=='yes'&&(!community&&!powys?explicit&&x.kind!=='Campsite':true);
   if(mode==='cheap')return charge>0&&charge<=cap;
   if(mode==='campsite')return x.kind==='Campsite'&&charge<=cap;
   return charge<=cap;
+ }
+
+
+ // Private imports are reports, never verified permission. Ignore imported trust
+ // flags, tariffs, URLs and any embedded markup. The user declares the file category.
+ function importReports(input,category,source){
+  if(!Array.isArray(input)||input.length>2500||!['lead','overnight','free'].includes(category))throw Error('Import up to 2,500 named waypoints at a time');
+  source=cleanName(source).slice(0,80);if(!source)throw Error('Enter the source of this file');
+  const seen=new Map();
+  for(const x of input){if(!x||typeof x!=='object'||!coord(x)||x.lat<49||x.lat>61||x.lon<-9||x.lon>3)continue;const name=cleanName(x.name);if(!name)continue;const lat=Math.round(+x.lat*100000)/100000,lon=Math.round(+x.lon*100000)/100000,id='import-'+lat.toFixed(5)+','+lon.toFixed(5);if(seen.has(id))continue;
+   seen.set(id,{id,name,lat,lon,source,category,kind:'Imported stopover report',cost:category==='free'?0:null,reportedOvernight:category!=='lead',permission:'Imported report; check current signs, owner permission and cost',evidence:category==='lead'?'lead':'community',tags:{},facilities:[]});
+  }
+  if(!seen.size)throw Error('No valid named UK waypoints');return [...seen.values()];
  }
 
  function directoryMatches(directory,place,leads,limit=8){
@@ -156,7 +169,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
