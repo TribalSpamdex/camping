@@ -20,6 +20,18 @@ function createFlexibleParkups(E){
   const unique=[];for(const r of out){if(unique.some(x=>E.distance(x,r)<.10))continue;unique.push(r);if(unique.length===6)break;}return unique;
  }
  function label(r){return r.status==='explicit_map_free_report'?'Map reports free overnight use':r.parkingFeeReported===0&&r.observedOvernight?'Mapped free parking + historical overnight vehicle use':r.parkingFeeReported===0?'Mapped free parking · overnight use unconfirmed':r.status==='overnight_fee_unknown'?'Mapped overnight use · price unknown':'Possible roadside rest · tariff unknown';}
- return {validate,nearby,label};
+ function completePlan(rows,base,home,d,settings,filters,selected={},blocked=[]){
+  if(filters.strictBudget)return base.map(n=>({...n}));
+  const used=base.filter(n=>n.stop).map(n=>n.stop),out=[];
+  for(let i=0;i<base.length;i++){
+   const n=base[i];if(n.stop||n.mode!=='free'){out.push({...n});continue;}
+   const options=nearby(rows,home,d,settings,{...filters,start:n.date},i===0,[...used,...blocked]);
+   const wanted=selected[n.date],pick=wanted?options.find(x=>x.id===wanted):options[0];
+   if(!pick){out.push({...n,flexibleAlternatives:options});continue;}
+   used.push(pick);out.push({...n,stop:{...pick,kind:'Possible park-up',evidence:'lead',permission:label(pick)+'; check current signs, access and overnight tariff',website:pick.source,source:pick.sourceKind==='osm'?'OpenStreetMap':'Transport Scotland',cost:null,flexible:true},alternatives:[],flexibleAlternatives:options.filter(x=>x.id!==pick.id)});
+  }
+  return out;
+ }
+ return {validate,nearby,label,completePlan};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=createFlexibleParkups;else window.RoamFlexible=createFlexibleParkups(RoamEngine);
