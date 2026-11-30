@@ -30,3 +30,20 @@ const excluded=F.completePlan(fixture,base,home,d,s,f,{},[r]);assert.ok(excluded
 const budget=E.budget(20,draft,{mpg:25,fuel:1.5},f);assert.equal(budget.accommodation,0);assert.ok(budget.unknown.includes('2 overnight cost(s)'));
 const chosen=F.completePlan(fixture,base,home,d,s,f,{'2026-12-04':'c'});assert.equal(chosen[0].stop.id,'c');
 console.log('PASS flexible completion, strict budget isolation, known-night preservation, blocked sites and unknown-cost accounting');
+
+ // National stress matrix: vary range, vehicle size, night count, and strict budget.
+ const profiles=[s,{...s,height:3.5,width:2.5,length:7.5,weight:3500},{...s,height:null,width:null,length:null}];
+ let checks=0,fullyResolved=0,unresolved=0;
+ for(const [name,lat,lon] of centres)for(const profile of profiles)for(const radius of [5,15,30])for(const count of [1,2,5]){
+  const centre={lat,lon},settings={...profile,stopRadius:radius},filters={...f,fridayMax:25,maxDistance:100};
+  const nights=Array.from({length:count},(_,i)=>({date:'2026-12-'+String(i+4).padStart(2,'0'),mode:'free',stop:null}));
+  const plan=F.completePlan(rows,nights,centre,centre,settings,filters),stops=plan.filter(n=>n.stop).map(n=>n.stop);
+  assert.equal(plan.length,count);assert.equal(new Set(stops.map(x=>x.id)).size,stops.length);
+  for(let i=0;i<stops.length;i++){const x=stops[i];assert.equal(x.cost,null);assert.equal(E.match(x,'free',0),false);assert.ok(E.road(centre,x)<=radius+.01);assert.ok(E.fits(x,settings,filters.start));for(let j=0;j<i;j++)assert.ok(E.distance(x,stops[j])>=.1);}
+  assert.deepEqual(F.completePlan(rows,nights,centre,centre,settings,{...filters,strictBudget:true}),nights);
+  const blocked=stops.slice(0,1);const again=F.completePlan(rows,nights,centre,centre,settings,filters,{},blocked);assert.ok(again.every(n=>!n.stop||!blocked.some(x=>E.distance(x,n.stop)<.1)));
+  checks++;if(stops.length===count)fullyResolved++;else unresolved++;
+ }
+ const many=F.nearby(rows,home,home,{...s,stopRadius:100},f,false,[],24);assert.ok(many.length>6&&many.length<=24);
+ console.log(JSON.stringify({stressMatrix:checks,fullyResolved,unresolved,strictBudgetIsolation:checks,blockedLocationChecks:checks,expandedResults:many.length}));
+ fs.mkdirSync('evidence',{recursive:true});fs.writeFileSync('evidence/flexible-stress.json',JSON.stringify({stressMatrix:checks,fullyResolved,unresolved,strictBudgetIsolation:checks,blockedLocationChecks:checks,expandedResults:many.length},null,2));
