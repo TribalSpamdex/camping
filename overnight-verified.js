@@ -4312,6 +4312,133 @@ const ROAM_STOPS={
       "permission": "Reported free overnight use; permission and current tariff are not verified. Check signs, safe vehicle fit and owner permission where required. Vehicle disturbance and limited capacity reported; consider alternatives.",
       "availability": "Unconfirmed; verify before travel",
       "priceBasis": "Reported parking charge only"
+    },
+    {
+      "cost": 0,
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "source": "NatureScot",
+      "policySource": "https://www.nature.scot/nnr-faq",
+      "coordinatePrecision": "Approximate named car park; confirm signed designated bays before staying",
+      "permission": "One night, 18:00–10:00; internal toilet required, maximum vehicle length 6m, leave 4m between vehicles. No outside camping or cooking. Suggested voluntary donation £10; no mandatory charge. No water, electricity or waste disposal. Check signs and available space. Online donations only; ferry travel required.",
+      "checked": "2026-11-30",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "priceBasis": "Per vehicle, optional donation excluded",
+      "optionalDonation": 10,
+      "availability": "First come, first served",
+      "tags": {
+        "maxlength": "6"
+      },
+      "selfContained": true,
+      "maxNights": 1,
+      "noReturnHours": 48,
+      "arrival": "18:00",
+      "leave": "10:00",
+      "bbq": false,
+      "sourceLicence": "Independently recorded facts; no source text or images reproduced",
+      "id": "verified-naturescot-hermaness",
+      "name": "Hermaness NNR car park, Unst",
+      "lat": 60.812436,
+      "lon": -0.876576,
+      "website": "https://www.nature.scot/enjoying-outdoors/visit-our-nature-reserves/hermaness-nnr/hermaness-nnr-visiting-reserve",
+      "locationSource": "https://sobt.co.uk/walk-hermaness/",
+      "capacity": 3,
+      "facilities": [
+        "Seasonal public toilets"
+      ]
+    },
+    {
+      "cost": 0,
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "source": "NatureScot",
+      "policySource": "https://www.nature.scot/nnr-faq",
+      "coordinatePrecision": "Approximate named car park; confirm signed designated bays before staying",
+      "permission": "One night, 18:00–10:00; internal toilet required, maximum vehicle length 6m, leave 4m between vehicles. No outside camping or cooking. Suggested voluntary donation £10; no mandatory charge. No water, electricity or waste disposal. Check signs and available space. Viaduct car park ONLY, not visitor centre. Check river flooding and access; location pin approximate.",
+      "checked": "2026-11-30",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "priceBasis": "Per vehicle, optional donation excluded",
+      "optionalDonation": 10,
+      "availability": "First come, first served",
+      "tags": {
+        "maxlength": "6"
+      },
+      "selfContained": true,
+      "maxNights": 1,
+      "noReturnHours": 48,
+      "arrival": "18:00",
+      "leave": "10:00",
+      "bbq": false,
+      "sourceLicence": "Independently recorded facts; no source text or images reproduced",
+      "id": "verified-naturescot-cairnsmore-viaduct",
+      "name": "Cairnsmore of Fleet NNR viaduct car park",
+      "lat": 54.9545,
+      "lon": -4.2512,
+      "website": "https://www.nature.scot/enjoying-outdoors/visit-our-nature-reserves/cairnsmore-fleet-nnr/cairnsmore-fleet-nnr-visiting-reserve",
+      "locationSource": "https://park4night.com/en/place/242754",
+      "capacity": 4,
+      "facilities": []
+    },
+    {
+      "cost": 0,
+      "kind": "Reported overnight parking",
+      "evidence": "community",
+      "reportedOvernight": true,
+      "source": "Public traveller report",
+      "checked": "2026-11-30",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "priceBasis": "Reported parking charge, current tariff not established",
+      "availability": "Unconfirmed; check permission, price and space before travel",
+      "tags": {},
+      "sourceLicence": "Independent factual summary; coordinates derived from OpenStreetMap © contributors, ODbL",
+      "id": "report-annalong-cornmill",
+      "name": "Annalong Cornmill designated motorhome bays",
+      "lat": 54.1094,
+      "lon": -5.89764,
+      "website": "https://www.searchforsites.co.uk/markerMobile.php?id=23097",
+      "permissionSources": [
+        "https://www.visitmournegullionstrangford.com/accommodation/annalong-motorhome-service-point-p704781",
+        "https://www.visitmournegullionstrangford.com/blog/read/2026/06/camping-b283"
+      ],
+      "locationSource": "https://www.openstreetmap.org/way/178638354",
+      "permission": "Tourism authority lists four motorhome service points; community listing reports zero parking charge. Current overnight tariff and permission must be checked; use designated bays, not adjacent seafront parking. Electricity and water tokens are paid extras.",
+      "facilities": [
+        "Water (token)",
+        "Electricity (token)"
+      ],
+      "capacity": 4
+    },
+    {
+      "cost": 0,
+      "kind": "Reported overnight parking",
+      "evidence": "community",
+      "reportedOvernight": true,
+      "source": "Public traveller report",
+      "checked": "2026-11-30",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "priceBasis": "Reported parking charge, current tariff not established",
+      "availability": "Unconfirmed; check permission, price and space before travel",
+      "tags": {},
+      "sourceLicence": "Individual factual reference; no reviews or images reproduced",
+      "id": "report-brag-crosshill",
+      "name": "BRAG Crosshill Community Enterprise Centre",
+      "lat": 56.1522,
+      "lon": -3.3234,
+      "website": "https://park4night.com/en/place/340995",
+      "permissionSources": [
+        "https://www.searchforsites.co.uk/marker.php?id=54805",
+        "https://brag.co.uk/contact/"
+      ],
+      "reportDate": "2024-11-01",
+      "permission": "Traveller reports indicate overnight use with no charge. More recent reports mainly concern water service; contact the centre to confirm permission and designated parking before staying. One space reported; do not obstruct businesses.",
+      "facilities": [
+        "Water reported",
+        "Electricity reported"
+      ]
     }
   ]
 };
