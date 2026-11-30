@@ -190,6 +190,21 @@ function createRoamEngine(){
   return out;
  }
 
+ // Personal verification records a real permission check, not just a map tag
+ // or a successful night without being challenged. Never upgrades shared evidence.
+ function confirmFreeStop(x,s,date,proof,previous=[]){
+  if(!validDate(date)||!coord(x)||!draftEligible(x,s,date,'free',0))throw Error('This is not an eligible reported-free overnight stop');
+  proof=String(proof??'').trim().slice(0,1000);if(proof.length<8)throw Error('Record how you checked that overnight stays are allowed and free');
+  const nearby=previous.filter(y=>coord(y)&&distance(x,y)<.1);
+  if(nearby.some(y=>y.permission==='Not permitted'||y.prohibited))throw Error('A saved restriction conflicts with this location; review your saved stop first');
+  const old=nearby.find(y=>y.roamId&&y.permission==='Permission confirmed at time of visit')||nearby.find(y=>y.permission!=='Not permitted');
+  const roamId=old?.roamId||'personal-confirmed-'+Number(x.lat).toFixed(5)+','+Number(x.lon).toFixed(5);
+  const tags={};for(const k of ['maxheight','maxwidth','maxlength'])if(x.tags?.[k]!=null)tags[k]=x.tags[k];
+  const record={name:x.name,lat:+x.lat,lon:+x.lon,roamId,cost:0,permission:'Permission confirmed at time of visit',notes:[old?.notes,proof].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join('\n'),added:old?.added||date,checked:date,refreshDays:365,verificationMethod:'Personal overnight permission and zero-charge check',verificationNotes:proof,originalSource:x.source||'Overnight report',originalId:x.id,originalWebsite:x.website||'',kind:'Saved stop',tags,facilities:Array.isArray(x.facilities)?x.facilities.slice(0,20):[]};
+  for(const k of ['selfContained','maxWeight','closedMonths','closedWeekdays','closedJune','validFrom','validUntil','maxNights','noReturnHours','arrival','leave','bbq','optionalDonation'])if(x[k]!=null)record[k]=x[k];
+  return {record,stops:[record,...previous.filter(y=>y!==old&&y.roamId!==roamId)]};
+ }
+
  function directoryMatches(directory,place,leads,limit=8){
   const names=new Set(leads.map(x=>normalizeName(x.name)).filter(n=>n.length>=12&&n.split(' ').length>=2&&!/^(unnamed|car park|parking|layby|rest area|off road|woodland parking)/.test(n)));
   const keys=[normalizeName(place?.name),normalizeName(place?.county)].filter(n=>n.length>=4);
@@ -197,7 +212,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
