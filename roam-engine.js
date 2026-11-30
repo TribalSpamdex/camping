@@ -242,6 +242,14 @@ function createRoamEngine(){
 
  // A national scan is independent of the large campsite feed. Never infer
  // overnight permission merely from fee=no or motorhome=yes.
+
+ // Accept only complete national overnight snapshots, never generic parking.
+ function validateNationalSnapshot(raw){
+  if(!raw||!Array.isArray(raw.elements)||!Number.isFinite(Date.parse(raw.updated))||Date.parse(raw.updated)>Date.now()+86400000||!raw.elements.length||raw.elements.length>20000||raw.remark)throw Error('Invalid national overnight snapshot');
+  const explicit=raw.elements.filter(el=>{const t=el?.tags||{};return ['yes','designated'].includes(t.motorhome_stopover)||t.caravan_site==='motorhome_stopover'||['yes','designated'].includes(t.overnight)||['yes','designated'].includes(t['camping:overnight']);});
+  const rows=regionalRows({elements:explicit});if(!rows.length)throw Error('No eligible overnight records');
+  return rows;
+ }
  function nationalOvernightQuery(){
   const selectors=['[motorhome_stopover~"^(yes|designated)$"]','[caravan_site="motorhome_stopover"]','[overnight~"^(yes|designated)$"]','["camping:overnight"~"^(yes|designated)$"]'];
   return '[out:json][timeout:35];area["ISO3166-1"="GB"]["admin_level"="2"]->.gb;('+selectors.map(t=>'nwr(area.gb)'+t+';').join('')+');out center;';
@@ -284,7 +292,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
