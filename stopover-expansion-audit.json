@@ -1,8 +1,8 @@
 {
   "checked": "2026-11-30",
   "target": 300,
-  "newRecords": 10,
-  "curatedTotal": 187,
+  "newRecords": 11,
+  "curatedTotal": 188,
   "before": {
     "confirmedFree": 31,
     "reportedFree": 114,
@@ -11,7 +11,7 @@
     "directory": 0
   },
   "coverage": {
-    "confirmedFree": 33,
+    "confirmedFree": 34,
     "reportedFree": 122,
     "other": 32,
     "campsites": 0,
@@ -19,7 +19,7 @@
   },
   "regionalTests": [],
   "excluded": 4,
-  "notes": "Candidate update; exact compatibility and browser regression not yet tested. No bulk third-party source rights obtained.",
+  "notes": "Candidate update; current tariff and access still require checking. Scottish roadside-rest OGL leads are stored separately and excluded from these counts.",
   "previousBatch": {
     "newRecords": 4,
     "curatedTotal": 177,
@@ -81,6 +81,11 @@
       "id": "report-pewsey-north",
       "website": "https://pewsey-pc.gov.uk/car-parks/",
       "evidence": "community"
+    },
+    {
+      "id": "verified-castle-roy",
+      "website": "https://castleroy.org.uk/overnight-parking/",
+      "evidence": "official"
     }
   ],
   "exclusions": [
