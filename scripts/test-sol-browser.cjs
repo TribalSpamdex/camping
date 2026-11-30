@@ -1,0 +1,43 @@
+// Network responses here are fixtures. Live network checks are separate gates.
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium,webkit}=require('playwright');
+const root=process.cwd(),results=[];
+const baseline={settings:{home:'Barnstaple',lat:51.08,lon:-4.06,mpg:30,fuel:1.5,tank:70,height:2.8,width:1.9,length:5,weight:3000,selfContained:true,parkingBays:1,stopRadius:30},filters:{start:'2026-12-04',end:'2026-12-06',maxDistance:200,fridayMax:120,budget:250,accommodation:'free'},saved:['d0'],visited:[],stops:[{name:'Private regression stop',lat:51.081,lon:-4.061,cost:0,permission:'Permission confirmed at time of visit'}],supplies:[],history:[]};
+const potential=(id,lat,lon,source='https://www.openstreetmap.org/node/123')=>({id,name:id,lat,lon,source,sourceKind:'osm',status:'layby_tariff_unknown',parkingFeeReported:null,cost:null,strictFree:false,tags:{}});
+(async()=>{
+ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html',p=path.resolve(root,name);if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);return res.end();}res.setHeader('content-type',p.endsWith('.js')?'application/javascript':p.endsWith('.json')?'application/json':p.endsWith('.css')?'text/css':'text/html');fs.createReadStream(p).pipe(res);});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const browsers=process.env.ROAM_BROWSER==='chromium'?[['Chromium',chromium]]:[['Chromium',chromium],['WebKit',webkit]];
+ try{for(const [name,type] of browsers){const b=await type.launch(name==='Chromium'&&process.env.ROAM_CHROME?{executablePath:process.env.ROAM_CHROME,args:['--no-sandbox']}:{});
+  try{
+   const c=await b.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:'block'}),errors=[];
+   await c.route(/^https:/,r=>r.abort());await c.addInitScript(data=>{if(!localStorage.getItem('roamCampervanV01'))localStorage.setItem('roamCampervanV01',JSON.stringify(data));},baseline);
+   let mode='failed',requests=0;
+   const exclusions=JSON.parse(fs.readFileSync('overnight-exclusion-reports.json')),paid=JSON.parse(fs.readFileSync('overnight-verified.json')).stops.find(x=>x.cost>0);
+   const fixture=[potential('allowed',51.09,-4.07),potential('unsafe source',51.12,-4.08,'javascript:alert(1)'),potential('global-excluded',exclusions[0].lat,exclusions[0].lon),potential('known-paid',paid.lat,paid.lon),potential('personal-blocked',51.10,-4.08)];
+   await c.route('**/flexible-parkups.json',async r=>{requests++;if(mode==='slow')await new Promise(done=>setTimeout(done,300));if(mode==='failed')return r.fulfill({status:503,body:'unavailable'});if(mode==='corrupt')return r.fulfill({json:{schema:99,records:[]}});return r.fulfill({json:{schema:1,records:fixture}});});
+   const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(15000);
+   await p.goto('http://127.0.0.1:'+server.address().port);
+   const record=test=>{results.push({browser:name,test,status:'PASS'});console.log('PASS',name,test);};
+   const open=async()=>{await p.evaluate(()=>go('stops'));await p.locator('#quickParkQuery').evaluate(e=>e.closest('details').open=true);};
+   const lookup=async query=>{await p.locator('#quickParkQuery').fill(query);await p.getByRole('button',{name:'Find possible park-ups',exact:true}).click();};
+   await open();await lookup('51.08,-4.06');await p.getByText('Possible park-up data unavailable; existing reported stops retained.',{exact:true}).waitFor();assert.ok(await p.locator('#quickParkResults').getByText('Private regression stop',{exact:true}).isVisible());assert.ok(await p.locator('#quickParkResults').getByRole('link',{name:'Navigate',exact:true}).count());assert.ok(await p.locator('#quickParkResults').getByRole('link',{name:'Check Park4night reports nearby',exact:true}).isVisible());record('503 optional data preserves free reports, navigation and source lookup');
+   mode='corrupt';await lookup('51.08,-4.06');await p.getByText('Possible park-up data unavailable; existing reported stops retained.',{exact:true}).waitFor();assert.ok(await p.locator('#quickParkResults').getByText('Private regression stop',{exact:true}).isVisible());record('corrupt optional data preserves usable free reports');
+   await p.evaluate(()=>{state.settings.home='';});await lookup('');await p.locator('#quickParkResults').getByText('Set a departure area or select a destination.',{exact:true}).waitFor();record('unconfigured departure never uses hidden Barnstaple coordinates');
+   mode='slow';await lookup('51.08,-4.06');await p.locator('#quickParkResults .parkup-report').first().waitFor();await p.locator('#quickParkQuery').fill('new query');await p.waitForTimeout(400);assert.equal(await p.locator('#quickParkResults').innerText(),'');record('typing cancels stale async results');
+   // A completed download is cached, so use a fresh page for a navigation race.
+   await p.reload();await open();await lookup('51.08,-4.06');await p.locator('#quickParkResults .parkup-report').first().waitFor();await p.evaluate(()=>go('explore'));await p.waitForTimeout(400);await open();assert.ok(!(await p.locator('#quickParkResults').innerText()).includes('nearby possibilities'));record('leaving the screen cancels pending results');
+   mode='valid';await p.reload();await open();await lookup('51.08,-4.06');await p.locator('#quickParkResults').getByText(/nearby possibilities/).waitFor();assert.equal(await p.locator('#quickParkResults a[href^="javascript:"]').count(),0);record('untrusted source schemes never become active links');
+   for(const width of [320,375,393,430,768]){await p.setViewportSize({width,height:852});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.screenshot({path:'evidence/sol-'+name.toLowerCase()+'-stops-'+width+'.png',fullPage:true});}record('expanded stop results fit 320/375/393/430/768 with actual screenshots');
+   await lookup(exclusions[0].lat+','+exclusions[0].lon);await p.locator('#quickParkResults').getByText(/nearby possibilities/).waitFor();assert.equal(await p.locator('#quickParkResults').getByText('global-excluded',{exact:true}).count(),0);
+   await lookup(paid.lat+','+paid.lon);await p.locator('#quickParkResults').getByText(/nearby possibilities/).waitFor();assert.equal(await p.locator('#quickParkResults').getByText('known-paid',{exact:true}).count(),0);record('global restriction and known paid overlays exclude overlapping potential rows');
+   await p.evaluate(()=>{state.stops.push({name:'Blocked',lat:51.10,lon:-4.08,permission:'Not permitted'});});await lookup('51.08,-4.06');await p.locator('#quickParkResults').getByText(/nearby possibilities/).waitFor();assert.equal(await p.locator('#quickParkResults').getByText('personal-blocked',{exact:true}).count(),0);record('personal exclusions apply after a file has already been cached');
+   // Weather-only drafts must fetch, even with no confirmed free trips.
+   let weatherRequests=0,forecastPoints=0;
+   await c.route('https://api.open-meteo.com/**',r=>{weatherRequests++;forecastPoints=new URL(r.request().url()).searchParams.get('latitude').split(',').length;return r.fulfill({json:Array.from({length:forecastPoints},()=>({daily:{time:['2026-12-04'],temperature_2m_max:[9],precipitation_probability_max:[20],precipitation_sum:[0],wind_speed_10m_max:[4],sunshine_duration:[3600]}}))});});
+   await p.evaluate(()=>{state.settings.home='Barnstaple';state.filters.mode='weather';state.filters.accommodation='free';state.weatherCache={};go('explore');});
+   await p.getByRole('button',{name:'Find my trips →',exact:true}).click();await p.waitForFunction(()=>state.search&&!state.search.loading,null,{timeout:60000});assert.ok(weatherRequests>0);assert.ok(forecastPoints>0);const weather=await p.evaluate(()=>({score:weatherScore(findDest(Object.keys(state.weatherCache)[0])),label:weatherLabel(findDest(Object.keys(state.weatherCache)[0]))}));assert.equal(weather.score,null);assert.match(weather.label,/Partial forecast \(1\/3 days\)/);record('weather searches fetch draft destinations and never rank partial forecasts as complete');
+   assert.deepEqual(errors,[]);assert.ok(requests>=3);record('no uncaught browser errors in fault and race paths');await c.close();
+  }finally{await b.close();}
+ }}finally{server.close();fs.mkdirSync('evidence',{recursive:true});fs.writeFileSync('evidence/sol-browser.json',JSON.stringify(results,null,2));}
+ console.log(results.length+' browser regressions passed');
+})().catch(e=>{console.error(e);process.exit(1);});
