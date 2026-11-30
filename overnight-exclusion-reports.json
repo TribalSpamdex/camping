@@ -198,5 +198,37 @@
     "reason": "Overnight report mentions ambiguous restriction signs; verify exact terms",
     "website": "https://park4night.com/en/place/164736",
     "checked": "2026-11-30"
+  },
+  {
+    "lat": 50.9304,
+    "lon": 0.8129,
+    "name": "Lydd Road lay-by, Camber",
+    "reason": "June 2026 reports new parking prohibition signs; do not recommend overnight",
+    "website": "https://park4night.com/en/place/440789",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 51.3744,
+    "lon": 1.1752,
+    "name": "Bishopstone Lane, Herne Bay",
+    "reason": "September 2026 report says overnight parking prohibited",
+    "website": "https://park4night.com/en/place/617955",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 52.0231,
+    "lon": 1.2459,
+    "name": "Felixstowe Road, Nacton",
+    "reason": "September 2026 report of theft and harassment; exclude from overnight suggestions pending review",
+    "website": "https://park4night.com/en/place/564032",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 54.21853,
+    "lon": -3.35006,
+    "name": "Silecroft Beach car park",
+    "reason": "Mandatory seasonal overnight tariff and advance booking; not free",
+    "website": "https://whichamparishcouncil.org.uk/silecroft-beach-car-park/",
+    "checked": "2026-11-30"
   }
 ]
