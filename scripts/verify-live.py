@@ -14,6 +14,11 @@ FILES = ['index.html', 'sw.js', 'version.json', 'roam-engine.js', 'route-client.
          'overnight-open.json', 'vanstops-public.json']
 if Path('overnight-stopovers.json').exists():
     FILES.append('overnight-stopovers.json')
+if Path('uk-catalogue/manifest.json').exists():
+    FILES.extend(['catalogue-client.js', 'uk-catalogue/manifest.json', 'uk-catalogue/LICENSE.txt'])
+    tiles = json.loads(Path('uk-catalogue/manifest.json').read_text())['tiles']
+    if tiles:
+        FILES.extend('uk-catalogue/'+tiles[i]['path'] for i in sorted({0,len(tiles)//4,len(tiles)//2,3*len(tiles)//4,len(tiles)-1}))
 version = json.loads(Path('version.json').read_text())['version']
 commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
 
