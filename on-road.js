@@ -45,4 +45,4 @@ function createRoamOnRoad(E){
  return {ukPoint,location,navigation,radius,snapshot,restore,library,remember,text,priceText};
 }
 if(typeof module==='object'&&module.exports)module.exports=createRoamOnRoad;
-else window.RoamOnRoad=createRoamOnRoad(window.RoamEngine);
+else window.RoamOnRoad=createRoamOnRoad(RoamEngine);
