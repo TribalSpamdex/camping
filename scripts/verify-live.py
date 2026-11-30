@@ -12,7 +12,7 @@ BASE = 'https://tribalspamdex.github.io/camping/'
 FILES = ['index.html', 'sw.js', 'version.json', 'roam-engine.js', 'route-client.js',
          'vehicle-lookup.js', 'photo-data.js', 'overnight-verified.js',
          'overnight-open.json', 'vanstops-public.json', 'overnight-verified.json', 'overnight-exclusion-reports.json']
-for extra in ['scottish-rest-leads.json', 'scottish-rest-evidence.json', 'flexible-parkups.js', 'flexible-parkups.json', 'flexible-rest-supplement.json']:
+for extra in ['scottish-rest-leads.json', 'scottish-rest-evidence.json', 'flexible-parkups.js', 'flexible-parkups.json', 'flexible-rest-supplement.json', 'on-road.js']:
     if Path(extra).exists():
         FILES.append(extra)
 if Path('overnight-stopovers.json').exists():
