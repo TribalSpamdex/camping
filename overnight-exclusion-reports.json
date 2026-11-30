@@ -118,5 +118,53 @@
     "reason": "Reported flooding and serious vehicle damage",
     "website": "https://park4night.com/en/place/361739",
     "checked": "2026-11-30"
+  },
+  {
+    "lat": 56.4699,
+    "lon": -4.3157,
+    "name": "Killin Station Road",
+    "reason": "Council car park overnight sleeping restriction reported; verify operator terms before restoring",
+    "website": "https://www.visit-lochlomond.com/killin/falls-of-dochart/",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 54.5326,
+    "lon": -3.0684,
+    "name": "Armboth vicinity lay-by",
+    "reason": "Recent report of signed overnight prohibition",
+    "website": "https://park4night.com/en/place/666253",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 54.427,
+    "lon": -3.0102,
+    "name": "Loughrigg lay-by",
+    "reason": "Conflicting overnight restriction and width limits",
+    "website": "https://park4night.com/en/place/302290",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 51.1795,
+    "lon": -3.6204,
+    "name": "Exmoor TA24 8NR",
+    "reason": "Conflicting private land and removal report",
+    "website": "https://park4night.com/en/place/667737",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 55.3859,
+    "lon": -1.6124,
+    "name": "Alnmouth Riverside Road",
+    "reason": "Listing classified daytime only",
+    "website": "https://park4night.com/en/place/234871",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 57.4817,
+    "lon": -4.2457,
+    "name": "Inverness A862 parking",
+    "reason": "Reported operator objections; permission unresolved",
+    "website": "https://park4night.com/en/place/617238",
+    "checked": "2026-11-30"
   }
 ]

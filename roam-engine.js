@@ -152,6 +152,19 @@ function createRoamEngine(){
 
  // Private imports are reports, never verified permission. Ignore imported trust
  // flags, tariffs, URLs and any embedded markup. The user declares the file category.
+
+ // CSV header format: name,lat,lon. Garmin format: longitude,latitude,name.
+ // Do not infer free status from the filename or descriptions.
+ function parseWaypointCsv(raw){
+  if(typeof raw!=='string'||raw.length>4000000)throw Error('Invalid or oversized CSV');
+  raw=raw.replace(/^\uFEFF/,'');const rows=[];let row=[],cell='',quoted=false;
+  for(let i=0;i<raw.length;i++){const c=raw[i];if(quoted){if(c==='"'&&raw[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}else if(c==='"'&&!cell)quoted=true;else if(c===','){row.push(cell);cell='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&raw[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell='';}else cell+=c;}
+  if(quoted)throw Error('Unclosed CSV quote');row.push(cell);if(row.some(x=>x.trim()))rows.push(row);
+  if(!rows.length)throw Error('Empty CSV');const h=rows[0].map(x=>x.trim().toLowerCase()),lat=h.findIndex(x=>['lat','latitude'].includes(x)),lon=h.findIndex(x=>['lon','lng','longitude'].includes(x)),name=h.findIndex(x=>['name','title','label'].includes(x));
+  if(lat>=0&&lon>=0&&name>=0)return rows.slice(1).map(r=>({name:r[name],lat:r[lat],lon:r[lon]}));
+  if(num(rows[0][0])===null||num(rows[0][1])===null)throw Error('CSV needs name, latitude and longitude headers, or Garmin longitude,latitude,name rows');
+  return rows.map(r=>({lon:r[0],lat:r[1],name:r[2]}));
+ }
  function importReports(input,category,source){
   if(!Array.isArray(input)||input.length>2500||!['lead','overnight','free'].includes(category))throw Error('Import up to 2,500 named waypoints at a time');
   source=cleanName(source).slice(0,80);if(!source)throw Error('Enter the source of this file');
@@ -292,7 +305,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;

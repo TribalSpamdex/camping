@@ -1,12 +1,11 @@
 {
   "checked": "2026-11-30",
-  "newRecords": 26,
-  "totalCurated": 136,
-  "sourceBackedFree": 27,
-  "reportedFree": 77,
-  "vehicleEligibleDeduplicated": {
+  "target": 300,
+  "newRecords": 20,
+  "curatedTotal": 156,
+  "coverage": {
     "confirmedFree": 27,
-    "reportedFree": 77,
+    "reportedFree": 97,
     "other": 32,
     "campsites": 0,
     "directory": 0
@@ -14,44 +13,30 @@
   "regionalTests": [
     {
       "name": "Lincolnshire Wolds",
-      "before": 0,
-      "after": [
-        "Watery Lane lay-by, Wickenby",
-        null
-      ]
-    },
-    {
-      "name": "Northumberland",
-      "before": 0,
-      "after": [
-        "B6341 lay-by, Elsdon",
-        "Brewery Road parking, Wooler"
-      ]
-    },
-    {
-      "name": "West Suffolk",
-      "before": 0,
-      "after": [
-        "Roadside lay-by, IP28 6HE",
-        "Smallbridge Entry lay-by, Bures"
-      ]
-    },
-    {
-      "name": "Eden Valley",
       "before": 1,
       "after": [
-        "A686 lay-by, CA11 8TZ",
-        "B6412 lay-by, Great Salkeld"
+        "Watery Lane lay-by, Wickenby",
+        "Roadside hardstanding near Red Hill, Stenigot"
       ]
     },
     {
-      "name": "Cotswolds",
+      "name": "Skye",
       "before": 0,
       "after": [
-        "Painswick Road lay-by, Gloucester",
-        "Roadside lay-by, GL7 5NT"
+        "A87 lay-by, IV49 9AP",
+        "A855 parking, IV51 9HX"
+      ]
+    },
+    {
+      "name": "Snowdonia",
+      "before": 2,
+      "after": [
+        "A4086 lay-by, Capel Curig",
+        "A498 lay-by overlooking Llyn Gwynant"
       ]
     }
   ],
-  "notes": "Published reports are provisional; some are older or listing-author reports of overnight suitability rather than recent independent stays. No legal permission inferred. Lincolnshire Wolds remains incomplete for this test."
+  "exclusionsAdded": 6,
+  "bulkImportFixtureCount": 1000,
+  "notes": "Public reports are not permission. No bulk redistribution rights established for proprietary directories. Government lay-by inventory explicitly does not imply right of use and is not counted as overnight stays. CSV fixture data is synthetic and is not included in the app database."
 }
