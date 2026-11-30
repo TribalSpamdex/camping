@@ -1,0 +1,100 @@
+name: Release V1.1.24 compact dashboard
+on:
+  push:
+    branches: [roam-dashboard-v1.1.24]
+    paths: ['.github/workflows/release-1.1.24.yml']
+permissions:
+  contents: write
+  actions: read
+  pages: write
+concurrency:
+  group: roam-release-1-1-24
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Incorporate exact previous release
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = 83a197d688b1538a4d2185025ba7ed318201fe4c
+          test "$(git rev-parse origin/main^)" = a2af224ec26b7a8eb25b350cc682a85c834f5e89
+          test "$(git diff --name-only origin/main^ origin/main | sort | tr '\n' ' ')" = 'index.html sw.js test-browser.cjs version.json '
+          git merge -s ours --no-edit origin/main
+      - name: Prepare candidate
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for name in ('index.html','sw.js','version.json','test-browser.cjs'):
+              p=Path(name)
+              s=p.read_text()
+              assert '1.1.22' in s,name
+              p.write_text(s.replace('1.1.22','1.1.24'))
+          PY
+          node scripts/test-flexible-parkups.cjs
+          node scripts/audit-uk-catalogue.cjs
+          node scripts/test-uk-catalogue.cjs
+          node scripts/test-catalogue-client.cjs
+          node scripts/test-scottish-rest-leads.cjs
+          node scripts/audit-free-coverage.cjs
+          node test-roam.cjs
+          node --test test-independent.cjs test-audit.cjs
+          python -m unittest discover -s scripts -p test_overnight_contract.py
+          python scripts/import-authorised-park4night.py
+          node scripts/coverage-audit.cjs
+      - run: npm install --no-save playwright@1.62.1
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Browser gates
+        run: |
+          node scripts/test-real-catalogue-browser.cjs
+          node test-browser.cjs
+          node scripts/test-native-webkit.cjs
+          mkdir -p ../baseline
+          git archive 54f8d2e37f525ad90a456d47806069ad77a4cec2 | tar -x -C ../baseline
+          node test-audit-browser.cjs
+          node test-scenarios.cjs
+          node test-live-discovery.cjs
+          node test-live-browser.cjs
+      - name: Publish exact tested candidate
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "83a197d688b1538a4d2185025ba7ed318201fe4c"
+          test "$(git ls-remote origin refs/heads/roam-dashboard-v1.1.24 | cut -f1)" = "$GITHUB_SHA"
+          test "$(node -p "require('./version.json').version")" = 1.1.24
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html sw.js version.json test-browser.cjs
+          git add -f evidence/free-coverage.json
+          git commit -m 'ROAM V1.1.24: compact dashboard, weekend presets and quick park-up access'
+          git push --atomic origin HEAD:refs/heads/roam-dashboard-v1.1.24 HEAD:refs/heads/main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python scripts/verify-live.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roam-1.1.24-release-evidence
+          path: |
+            evidence/*.json
+            evidence/*.log
+            evidence/*.png
+
+# Retry after syntax gate fix.
+
+# Retry with DOM harness guard.
+
+# Retain established Explore tagline.
+
+# Retry after navigation syntax correction.
+
+# Regression retry: scoped location fix, 189 scenario stress matrix and WebKit persistence.
