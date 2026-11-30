@@ -1,4 +1,4 @@
-name: Release V1.1.28 Share App in Settings
+name: Release V1.1.28 mobile cleanup and faster planning
 on:
   push:
     branches: [roam-v1.1.28-share]
@@ -71,7 +71,7 @@ jobs:
           set -euo pipefail
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$BASELINE"
           test "$(git ls-remote origin refs/heads/roam-v1.1.28-share | cut -f1)" = "$GITHUB_SHA"
-          git diff --exit-code -- index.html sw.js roam-engine.js flexible-parkups.js flexible-rest-supplement.json on-road.js version.json
+          git diff --exit-code -- index.html sw.js roam-engine.js route-client.js flexible-parkups.js flexible-rest-supplement.json on-road.js version.json
           git push origin HEAD:refs/heads/main
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
         env:
@@ -87,4 +87,4 @@ jobs:
             evidence/*.log
             evidence/*.png
 
-# Share App release preserves the full previous regression gate.
+# Includes compact night actions, simpler results, shopping, reset and bounded search waits.
