@@ -11,7 +11,7 @@ const fs=require('fs'),path=require('path'),http=require('http'),assert=require(
  await p.waitForFunction(()=>state.search&&!state.search.loading);
  const cards=p.locator('[onclick^="roamOpenDraft"]');
  const count=await cards.count(),all=await p.evaluate(()=>[...document.querySelectorAll('[onclick^="roamOpenDraft"]')].map(el=>{const id=el.getAttribute('onclick').match(/d\d+/)[0];return {id,label:el.textContent,plan:roamDraft(id)}}));
- for(const {plan,label} of all){assert.ok(plan.draft&&plan.freeMatch&&!plan.paidFallback);assert.equal(plan.plan.length,2);assert.ok(plan.plan.every(n=>n.stop&&n.mode==='free'&&RoamEngine.nightCharge(n.stop)===0&&!n.stop.requiredPurchase&&n.stop.kind!=='Campsite'));assert.ok(!label.includes('Paid alternative'));assert.ok(plan.dayMiles[0]<=120.01);}
+ for(const {plan,label} of all){assert.ok(plan.draft&&plan.freeMatch&&!plan.paidFallback);assert.equal(plan.plan.length,2);assert.ok(plan.plan.every(n=>n.stop&&n.mode==='free'&&n.stop.cost===0&&!n.stop.requiredPurchase&&n.stop.kind!=='Campsite'));assert.ok(!label.includes('Paid alternative'));assert.ok(plan.dayMiles[0]<=120.01);}
  assert.equal(await p.getByText(/Paid alternative — free unavailable/).count(),0);
  assert.equal(await p.evaluate(()=>state.search.filters.accommodation),'free');
  const confirmed=await p.evaluate(()=>state.search.ids.map(id=>roamPlan(id)));
