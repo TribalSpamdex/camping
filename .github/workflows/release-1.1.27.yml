@@ -85,3 +85,5 @@ jobs:
             evidence/*.json
             evidence/*.log
             evidence/*.png
+
+# Retry after browser-global binding fix; keep all release gates.
