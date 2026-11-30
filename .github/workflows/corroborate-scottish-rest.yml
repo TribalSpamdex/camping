@@ -1,0 +1,30 @@
+name: Bulk Scottish roadside evidence audit
+on:
+  push:
+    branches: [roam-free-first-v1.1.18]
+    paths:
+      - '.github/workflows/corroborate-scottish-rest.yml'
+      - 'scripts/corroborate-scottish-rest.cjs'
+      - 'scottish-rest-leads.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/corroborate-scottish-rest.cjs
+      - run: node scripts/test-scottish-rest-leads.cjs
+      - run: node scripts/audit-free-coverage.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scottish-bulk-evidence-audit
+          path: |
+            evidence/scottish-corroboration.json
+            evidence/free-coverage.json
+          if-no-files-found: error
