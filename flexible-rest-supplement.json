@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "source": "https://download.geofabrik.de/europe/united-kingdom-latest.osm.pbf",
+  "sourceDate": "2026-11-29T21:21:19Z",
+  "licence": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "warning": "Mapped rest facilities only, no overnight tariff or permission evidence. Never use emergency refuges, passing places or unsafe access. Check signs, vehicle fit and actual charges.",
+  "records": [
+    {
+      "id": "osm-node-5726894123",
+      "name": "Mapped roadside rest area",
+      "lat": 51.69951,
+      "lon": -4.92149,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area"
+      },
+      "source": "https://www.openstreetmap.org/node/5726894123",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "Pembrokeshire",
+      "sourceTile": "uk-catalogue/tiles/103_-10.json",
+      "coordinatePrecision": "mapped_point"
+    },
+    {
+      "id": "osm-way-98467031",
+      "name": "Mapped roadside rest area",
+      "lat": 51.76755,
+      "lon": -4.99194,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area"
+      },
+      "source": "https://www.openstreetmap.org/way/98467031",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "Pembrokeshire",
+      "sourceTile": "uk-catalogue/tiles/103_-10.json",
+      "coordinatePrecision": "approximate_geometry_centre"
+    },
+    {
+      "id": "osm-way-305958751",
+      "name": "Mapped roadside rest area",
+      "lat": 51.80036,
+      "lon": -4.83698,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area"
+      },
+      "source": "https://www.openstreetmap.org/way/305958751",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "Pembrokeshire",
+      "sourceTile": "uk-catalogue/tiles/103_-10.json",
+      "coordinatePrecision": "approximate_geometry_centre"
+    },
+    {
+      "id": "osm-way-305959189",
+      "name": "Mapped roadside rest area",
+      "lat": 51.80436,
+      "lon": -4.86596,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area",
+        "toilets": "no"
+      },
+      "source": "https://www.openstreetmap.org/way/305959189",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "Pembrokeshire",
+      "sourceTile": "uk-catalogue/tiles/103_-10.json",
+      "coordinatePrecision": "approximate_geometry_centre"
+    },
+    {
+      "id": "osm-node-9109504013",
+      "name": "Mapped roadside rest area",
+      "lat": 51.00325,
+      "lon": -3.97193,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area",
+        "capacity": "5",
+        "toilets": "no",
+        "drinking_water": "no",
+        "surface": "asphalt",
+        "operator": "Devon County Council"
+      },
+      "source": "https://www.openstreetmap.org/node/9109504013",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "North Devon",
+      "sourceTile": "uk-catalogue/tiles/102_-8.json",
+      "coordinatePrecision": "mapped_point"
+    },
+    {
+      "id": "osm-way-163420724",
+      "name": "Mapped roadside rest area",
+      "lat": 53.2257,
+      "lon": -4.17433,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area",
+        "toilets": "no"
+      },
+      "source": "https://www.openstreetmap.org/way/163420724",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "North Wales",
+      "sourceTile": "uk-catalogue/tiles/106_-9.json",
+      "coordinatePrecision": "approximate_geometry_centre"
+    },
+    {
+      "id": "osm-way-993428645",
+      "name": "Mapped roadside rest area",
+      "lat": 53.29244,
+      "lon": -4.22593,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "amenity": "parking",
+        "highway": "rest_area"
+      },
+      "source": "https://www.openstreetmap.org/way/993428645",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "North Wales",
+      "sourceTile": "uk-catalogue/tiles/106_-9.json",
+      "coordinatePrecision": "approximate_geometry_centre"
+    },
+    {
+      "id": "osm-way-160469700",
+      "name": "Mapped roadside rest area",
+      "lat": 53.27313,
+      "lon": -3.79692,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area"
+      },
+      "source": "https://www.openstreetmap.org/way/160469700",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "North Wales",
+      "sourceTile": "uk-catalogue/tiles/106_-8.json",
+      "coordinatePrecision": "approximate_geometry_centre"
+    },
+    {
+      "id": "osm-way-167610287",
+      "name": "Mapped roadside rest area",
+      "lat": 53.21349,
+      "lon": -3.84291,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area"
+      },
+      "source": "https://www.openstreetmap.org/way/167610287",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "North Wales",
+      "sourceTile": "uk-catalogue/tiles/106_-8.json",
+      "coordinatePrecision": "approximate_geometry_centre"
+    },
+    {
+      "id": "osm-way-167610289",
+      "name": "Mapped roadside rest area",
+      "lat": 53.21138,
+      "lon": -3.84562,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area"
+      },
+      "source": "https://www.openstreetmap.org/way/167610289",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "North Wales",
+      "sourceTile": "uk-catalogue/tiles/106_-8.json",
+      "coordinatePrecision": "approximate_geometry_centre"
+    },
+    {
+      "id": "osm-node-388222884",
+      "name": "Mapped roadside rest area",
+      "lat": 53.31937,
+      "lon": -4.65211,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area"
+      },
+      "source": "https://www.openstreetmap.org/node/388222884",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "North Wales",
+      "sourceTile": "uk-catalogue/tiles/106_-10.json",
+      "coordinatePrecision": "mapped_point"
+    },
+    {
+      "id": "osm-way-124523756",
+      "name": "Mapped roadside rest area",
+      "lat": 50.72689,
+      "lon": -2.77806,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area"
+      },
+      "source": "https://www.openstreetmap.org/way/124523756",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "Jurassic Coast",
+      "sourceTile": "uk-catalogue/tiles/101_-6.json",
+      "coordinatePrecision": "approximate_geometry_centre"
+    },
+    {
+      "id": "osm-node-1729423572",
+      "name": "Mapped roadside rest area",
+      "lat": 50.61501,
+      "lon": -2.06726,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area",
+        "toilets": "no"
+      },
+      "source": "https://www.openstreetmap.org/node/1729423572",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "Jurassic Coast",
+      "sourceTile": "uk-catalogue/tiles/101_-5.json",
+      "coordinatePrecision": "mapped_point"
+    },
+    {
+      "id": "osm-node-2142168005",
+      "name": "Mapped roadside rest area",
+      "lat": 50.7321,
+      "lon": -2.40154,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area",
+        "toilets": "yes"
+      },
+      "source": "https://www.openstreetmap.org/node/2142168005",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "Jurassic Coast",
+      "sourceTile": "uk-catalogue/tiles/101_-5.json",
+      "coordinatePrecision": "mapped_point"
+    },
+    {
+      "id": "osm-way-384598711",
+      "name": "Mapped roadside rest area",
+      "lat": 50.78625,
+      "lon": -2.02635,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area",
+        "toilets": "no"
+      },
+      "source": "https://www.openstreetmap.org/way/384598711",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "Jurassic Coast",
+      "sourceTile": "uk-catalogue/tiles/101_-5.json",
+      "coordinatePrecision": "approximate_geometry_centre"
+    },
+    {
+      "id": "osm-way-384598712",
+      "name": "Mapped roadside rest area",
+      "lat": 50.78583,
+      "lon": -2.02951,
+      "status": "layby_tariff_unknown",
+      "parkingFeeReported": null,
+      "cost": null,
+      "strictFree": false,
+      "tags": {
+        "highway": "rest_area",
+        "toilets": "no"
+      },
+      "source": "https://www.openstreetmap.org/way/384598712",
+      "sourceKind": "osm",
+      "observedOvernight": false,
+      "region": "Jurassic Coast",
+      "sourceTile": "uk-catalogue/tiles/101_-5.json",
+      "coordinatePrecision": "approximate_geometry_centre"
+    }
+  ]
+}
