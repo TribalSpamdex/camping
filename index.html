@@ -105,6 +105,59 @@ summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #c4
 @media(max-width:350px){.app{padding-inline:9px}.panel{padding:12px}.result{grid-template-columns:76px minmax(0,1fr);gap:9px}.result img,.result .photo-empty{width:76px;height:104px;min-height:104px}.statrow{gap:5px}.stat strong{font-size:14px}.header-btn{min-width:48px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+
+/* ROAM native Explore: contained iOS date/time controls, quiet typography,
+   one visual action per section and a refined glass navigation bar. */
+:root{--native-edge:rgba(194,207,229,.14);--native-soft:#aeb7c5;--native-text:#eff2f7}
+html,body{max-width:100%;overflow-x:clip}
+.app{padding-inline:14px;max-width:780px}
+.native-hero{margin-bottom:18px;padding:25px 20px;background:radial-gradient(ellipse at 95% 5%,#39465b55,transparent 60%),linear-gradient(140deg,#252c38,#13171f 82%)!important}
+.native-hero h1{font-size:clamp(30px,7.8vw,42px);font-weight:730;line-height:1.08;margin:10px 0 6px}
+.native-hero .eyebrow{font-size:10px;letter-spacing:1.65px;color:#aebfd9!important}
+.native-hero p{max-width:260px;font-size:13px}
+.native-search{display:grid;gap:12px;min-width:0}
+.native-search>*{min-width:0;margin:0}
+.native-section{padding:16px!important;background:linear-gradient(150deg,#1b2029,#11151c)!important;border:1px solid var(--native-edge)!important;box-shadow:inset 0 1px 0 #ffffff0a,0 6px 22px #0002!important}
+.native-section-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.native-section-head h2{font-size:19px;font-weight:680;letter-spacing:-.4px;line-height:1.2}
+.native-section-head p{font-size:12px;color:var(--native-soft);margin-top:3px;line-height:1.35}
+.native-icon{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,#344050,#222b37);border:1px solid #b6c8e32c;color:#c4d4ed;font-size:12px;letter-spacing:.7px;font-weight:650;font-variant-numeric:tabular-nums}
+.native-section label{font-size:12px;color:#bcc5d2;margin:9px 0 6px;font-weight:550;line-height:1.35}
+.native-section input:not([type=checkbox]),.native-section select{width:100%;min-width:0;max-width:100%;min-height:47px;height:47px;box-sizing:border-box;padding:10px 12px!important;background:#0d1118!important;border-color:#c1d2ec21!important;box-shadow:inset 0 1px 3px #0003;border-radius:12px;font-size:16px!important;letter-spacing:-.15px}
+.native-section input[type=date],.native-section input[type=time]{display:block;-webkit-appearance:none;appearance:none;text-align:center;padding-inline:6px!important}
+.native-section input::-webkit-date-and-time-value{min-width:0;max-width:100%;width:100%;text-align:center;margin:0}
+.native-section input::-webkit-datetime-edit{min-width:0;max-width:100%;padding:0;overflow:hidden}
+.native-section input::-webkit-datetime-edit-fields-wrapper{padding:0}
+.native-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0;align-items:end}
+.native-field,.native-disclosure,.native-disclosure>div{min-width:0;max-width:100%}
+.native-pair .native-field label{min-height:17px}
+.native-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0 0}
+.native-chips .chip{min-width:0;font-size:12px;line-height:1.2;padding:8px 5px;min-height:43px;border:1px solid #b4c4dc1c!important;background:#ffffff05!important}
+.native-chips .chip.active{background:linear-gradient(150deg,#dce7f7,#a9bddb)!important;border-color:#cfddf0!important}
+.native-disclosure{margin-top:12px;border-top:1px solid #c4d0e319}
+.native-disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:45px;padding:10px 0 2px;font-size:13px;color:#d7e0ef;font-weight:600;list-style:none}
+.native-disclosure summary::-webkit-details-marker{display:none}
+.native-disclosure summary::after{content:'';display:block;flex:0 0 7px;height:7px;border-right:1.5px solid #8e9db3;border-bottom:1.5px solid #8e9db3;transform:rotate(-45deg);margin:0 4px 0 0}
+.native-disclosure[open] summary::after{transform:rotate(45deg)}
+.native-summary-value{margin-left:auto;color:#9ca9bc;font-size:11px;font-weight:500;white-space:nowrap}
+.native-disclosure[open]>summary{margin-bottom:8px}
+.native-disclosure .check{font-size:13px;line-height:1.4;gap:9px}
+.native-disclosure .check input{width:20px;min-width:20px;height:20px;min-height:20px}
+.native-hint{font-size:12px;line-height:1.45;margin-top:7px}
+.native-search-action{padding:5px 1px 3px;text-align:center}
+.native-search-action .btn{width:100%;min-height:54px;font-size:16px;font-weight:700;border-radius:15px}
+.native-search-action p{font-size:11px;margin-top:10px}
+.native-info{background:#12161d!important;padding:13px 15px!important;border-radius:15px!important;box-shadow:none!important}
+.native-info>summary{font-size:13px;min-height:34px!important}
+.native-info p+p{margin-top:9px}
+.nav{padding:7px 12px calc(7px + env(safe-area-inset-bottom));background:#10141cf7!important;border-top:1px solid #b4c4e022!important}
+.navinner{gap:6px}
+.nav button{min-width:0;min-height:54px;padding:6px 2px;border-radius:15px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;letter-spacing:.1px}
+.nav .ico{height:23px;width:23px;display:grid;place-items:center;margin:0}
+.nav .ico svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.nav button.active{color:#e6efff!important;background:linear-gradient(145deg,#c3d7f414,#c3d7f406)!important;border:1px solid #b6cbee18!important}
+@media(max-width:350px){.app{padding-inline:10px}.native-section{padding:12px!important}.native-pair{gap:7px}.native-section input[type=date],.native-section input[type=time]{font-size:15px!important}.native-section-head h2{font-size:17px}.native-section label{font-size:11px}.native-summary-value{font-size:10px}}
+
 </style></head><body><div id="app" class="app"></div><nav class="nav"><div class="navinner" id="nav"></div></nav><script src="./overnight-verified.js?v=1.1.21"></script><script src="./vanstops-index.js?v=1.1.21"></script><script src="./photo-data.js?v=1.1.21"></script><script src="./route-client.js?v=1.1.21"></script><script src="./roam-engine.js?v=1.1.21"></script><script src="./flexible-parkups.js?v=1.1.21"></script><script src="./vehicle-lookup.js?v=1.1.21"></script><script src="./catalogue-client.js?v=1.1.21"></script><script>
 'use strict';
 const VERSION='1.1.21',KEY='roamCampervanV01';
@@ -234,7 +287,7 @@ async function refreshWeather(ids){
  }catch(e){console.warn('Forecast unavailable:',e.message);}finally{busy=false;if(page==='results')render();}
 }
 
-function btn(text,fn,cls=''){return `<button class="btn ${cls}" onclick="${fn}">${text}</button>`}function nav(){let tabs=[['explore','⌕','Explore'],['results','▤','Results'],['saved','♡','Saved'],['stops','⌖','Stops']];$('nav').innerHTML=tabs.map(([id,ico,name])=>`<button class="${page===id?'active':''}" onclick="go('${id}')"><span class="ico">${ico}</span>${name}</button>`).join('')}
+function btn(text,fn,cls=''){return `<button class="btn ${cls}" onclick="${fn}">${text}</button>`}function(){const paths={explore:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',results:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',saved:'<path d="M20.8 8.7c0-4.9-6.1-6.4-8.8-2.5C9.3 2.3 3.2 3.8 3.2 8.7c0 3.9 4.6 7 8.8 10.6 4.2-3.6 8.8-6.7 8.8-10.6Z"/>',stops:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'};const tabs=[['explore','⌕','Explore'],['results','▤','Results'],['saved','♡','Saved'],['stops','⌖','Stops']];$('nav').innerHTML=tabs.map(([id,ico,name])=>`<button aria-label="${ico} ${name}" class="${page===id?'active':''}" onclick="go('${id}')"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${paths[id]}</svg></span>${name}</button>`).join('');}
 function go(p){if(page==='results')scrollPos=window.scrollY;page=p;detail=null;render();window.scrollTo(0,p==='results'?scrollPos:0)}function setFilter(k,v){state.filters[k]=v;if(k==='start'&&state.filters.end<v)state.filters.end=v;save();if((k==='start'||k==='end')&&window.roamUpdateNights)window.roamUpdateNights()}function setMode(mode){state.filters.mode=mode;if(mode==='surprise')state.filters.query='';if(mode==='weather')state.filters.query='';save();render()}
 function form(){let f=state.filters;return `<div class="hero"><div class="eyebrow">Find your next escape</div><h1>Less planning.<br>More exploring.</h1><p>Choose a destination, set your dates and find somewhere to stay.</p></div><div class="panel"><div class="eyebrow">Where shall we go?</div><label for="query">Destination, activity or idea</label><input id="query" placeholder="Beaches, Wales, waterfalls, somewhere quiet…" value="${esc(f.query)}" oninput="state.filters.query=this.value;state.filters.mode='all';save()"><div class="chips"><button class="chip ${f.mode==='surprise'?'active':''}" onclick="setMode('surprise')">✦ Surprise me</button><button class="chip ${f.mode==='weather'?'active':''}" onclick="setMode('weather')">☀ Best weather</button><button class="chip" onclick="state.filters.query='beach';state.filters.mode='all';save();render()">🏖 Beaches</button><button class="chip" onclick="state.filters.query='waterfall';state.filters.mode='all';save();render()">💧 Waterfalls</button></div><div class="fieldrow"><div><label>Departure date</label><input type="date" value="${f.start}" onchange="setFilter('start',this.value)"></div><div><label>Return date</label><input type="date" min="${f.start}" value="${f.end}" onchange="setFilter('end',this.value)"></div></div><p class="small muted" style="margin-top:9px">${nights(f.start,f.end)} nights · ${esc(fmtDate(f.start))} to ${esc(fmtDate(f.end))}</p><div class="fieldrow"><div><label>Max destination distance (miles)</label><input type="number" min="10" max="2000" value="${f.maxDistance}" onchange="setFilter('maxDistance',Math.max(10,+this.value||10))"></div><div><label>First-evening drive (miles)</label><input type="number" min="0" max="1000" value="${f.fridayMax}" onchange="setFilter('fridayMax',Math.max(0,+this.value||0))"></div></div><label>Estimated fuel budget (£, round trip)</label><input type="number" min="0" value="${f.budget}" onchange="setFilter('budget',Math.max(0,+this.value||0))"><div class="actions">${btn('Find my trips →','window.roamFindTrips()','primary')}</div></div><div class="notice">V0.5 uses a curated destination catalogue and approximate driving distances. Live destination forecasts are requested from Open-Meteo when searching. Set your departure postcode in Settings before trusting distance and fuel estimates. Source-backed overnight suggestions are not reservations.</div><details class="panel"><summary>How this works</summary><p class="small muted">Choose any dates. Searches, saved trips, visited places and overnight notes stay on this device. Set your vehicle MPG in Settings.</p></details>`}
 function photoMarkup(d,cover=false){const p=typeof ROAM_PHOTOS!=='undefined'?ROAM_PHOTOS[d.id]:null;if(!p||p.place!==d.name||p.county!==d.county||!p.author||!/^https:\/\/upload.wikimedia.org\//.test(p.url))return `<div class="photo-empty ${cover?'cover':''}" role="img" aria-label="No verified photograph of ${esc(d.name)}">✦<span>No verified photo</span></div>`;
