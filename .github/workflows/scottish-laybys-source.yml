@@ -1,0 +1,31 @@
+name: Inspect licensed Scottish trunk-road layby inventory
+on:
+  push:
+    branches: [roam-free-first-v1.1.18]
+    paths: ['.github/workflows/scottish-laybys-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - name: Inspect Crown copyright OGL source structure
+        run: |
+          curl --fail --location --retry 2 --max-time 45 'https://www.gov.scot/binaries/content/documents/govscot/publications/foi-eir-release/2022/02-a/foi-202100267655/documents/foi202100267655---annex-a/foi202100267655---annex-a/govscot%3Adocument/FOI202100267655%2B-%2BAnnex%2BA.xlsx' -o /tmp/laybys.xlsx
+          python - <<'PY'
+          import openpyxl, json
+          w=openpyxl.load_workbook('/tmp/laybys.xlsx',read_only=True,data_only=True)
+          for s in w:
+              print(json.dumps({'sheet':s.title,'rows':s.max_row,'columns':s.max_column,'first_rows':list(s.iter_rows(max_row=8,values_only=True))},default=str))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scottish-laybys-ogl-source
+          path: /tmp/laybys.xlsx
+          retention-days: 7
