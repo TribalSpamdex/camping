@@ -87,3 +87,5 @@ jobs:
 # Retain established Explore tagline.
 
 # Retry after navigation syntax correction.
+
+# Regression retry: scoped location fix, 189 scenario stress matrix and WebKit persistence.
