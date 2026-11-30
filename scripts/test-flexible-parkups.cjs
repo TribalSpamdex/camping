@@ -14,3 +14,19 @@ const rows=F.validate(JSON.parse(fs.readFileSync('flexible-parkups.json')));
 const centres=[['North Devon',51.08,-4.06],['Jurassic Coast',50.73,-2.76],['Cornwall',50.55,-4.91],['Pembrokeshire',51.8,-4.95],['North Wales',53.12,-4.12],['Lake District',54.6,-3.14],['Scotland',56.82,-5.1]];
 for(const [name,lat,lon] of centres){const d={lat,lon};const a=F.nearby(rows,d,d,s,f,true),b=F.nearby(rows,d,d,s,f,false,a.slice(0,1));assert.ok(a.length>=2,name);assert.ok(b.length>=1,name);assert.ok(!b.some(x=>E.distance(x,a[0])<.1));console.log(name+': '+a.length+' first-night possibilities, '+b.length+' distinct second-night possibilities');}
 console.log('PASS flexible discovery unit tests and seven real regional checks; '+rows.length+' potential locations, not verified free accommodation');
+
+const base=[{date:'2026-12-04',mode:'free',stop:null},{date:'2026-12-05',mode:'free',stop:null}];
+const fixture=[r,{...r,id:'b',lat:51.05},{...r,id:'c',lat:51.09}];
+const draft=F.completePlan(fixture,base,home,d,s,f);
+assert.ok(draft.every(n=>n.stop?.flexible&&n.stop.cost===null&&n.stop.evidence==='lead'));
+assert.notEqual(draft[0].stop.id,draft[1].stop.id);
+assert.equal(E.match(draft[0].stop,'free',0),false);
+assert.deepEqual(F.completePlan(fixture,base,home,d,s,{...f,strictBudget:true}),base);
+assert.equal(F.completePlan(fixture,[{...base[0],mode:'campsite'},base[1]],home,d,s,f)[0].stop,null);
+const known={id:'known',name:'Confirmed fixture',lat:51.05,lon:-4,cost:0,evidence:'official',kind:'Parking'};
+const mixed=F.completePlan(fixture,[base[0],{...base[1],stop:known}],home,d,s,f);
+assert.equal(mixed[1].stop,known);assert.ok(E.distance(mixed[0].stop,known)>=.1);
+const excluded=F.completePlan(fixture,base,home,d,s,f,{},[r]);assert.ok(excluded.every(n=>n.stop?.id!=='test'));
+const budget=E.budget(20,draft,{mpg:25,fuel:1.5},f);assert.equal(budget.accommodation,0);assert.ok(budget.unknown.includes('2 overnight cost(s)'));
+const chosen=F.completePlan(fixture,base,home,d,s,f,{'2026-12-04':'c'});assert.equal(chosen[0].stop.id,'c');
+console.log('PASS flexible completion, strict budget isolation, known-night preservation, blocked sites and unknown-cost accounting');
