@@ -17,7 +17,7 @@ area["ISO3166-1"="GB"]["admin_level"="2"]->.uk;
  nwr["overnight"~"^(yes|designated)$"]["amenity"~"^(parking|pub|restaurant)$"](area.uk);
  nwr["camping:overnight"~"^(yes|designated)$"](area.uk);
 );
-out tags center;'''
+out body center;'''
 ENDPOINT='https://overpass-api.de/api/interpreter'
 KEYS=set('name name:en tourism amenity caravan_site motorhome_stopover access motor_vehicle vehicle motorhome motorcaravan overnight camping:overnight camping access:conditional overnight:conditional motorhome:conditional fee:conditional fee charge fee:amount maxheight maxwidth maxlength caravans tents website contact:website toilets shower showers drinking_water sanitary_dump_station seasonal opening_hours'.split())
 def extract(data):
