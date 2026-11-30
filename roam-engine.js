@@ -169,6 +169,27 @@ function createRoamEngine(){
   return dates.every(date=>{if((f.nightModes?.[date]||f.accommodation||'any')!=='free')return true;const n=plan.find(x=>x.date===date),x=n?.stop;return !!x&&n.mode==='free'&&x.kind!=='Campsite'&&!x.requiredPurchase&&!x.hostTermsUnknown&&x.tags?.fee!=='yes'&&nightCharge(x)===0;});
  }
 
+ // Three genuinely free fallback locations for a reported free night.
+ // Keep all other nights fixed. No tariff or sleeping permission is inferred.
+ function freeBackups(rows,home,d,night,plan,f,s){
+  const primary=night?.stop,date=night?.date;
+  if(!primary||evidence(primary)||nightCharge(primary)!==0||primary.kind==='Campsite'||primary.requiredPurchase||primary.hostTermsUnknown||primary.tags?.fee==='yes'||!validDate(date)||!coord(home)||!coord(d))return [];
+  const first=plan[0]?.date===date,limit=first?(price(f.fridayMax)??120):Infinity,rad=Math.min(100,positive(s.stopRadius)||30),base=road(home,d),cap=price(f.nightly)??price(s.campBudget)??25;
+  const used=plan.filter(n=>n.date!==date&&n.stop).map(n=>n.stop).concat(primary);
+  const eligible=[];
+  for(const raw of rows){
+   const x=pricedStop(raw,date);
+   if(!coord(x)||used.some(y=>y.id===x.id||distance(y,x)<.1))continue;
+   if(!((fits(x,s,date)&&match(x,'free',cap))||draftEligible(x,s,date,'free',cap)))continue;
+   const to=road(first?home:d,x),near=road(d,x);
+   if(to>limit||!(near<=rad+(first?Math.max(0,base-limit):0)||(first&&base>limit&&to>0&&near<base&&Math.max(0,to+near-base)<=Math.min(25,rad))))continue;
+   eligible.push(x);
+  }
+  eligible.sort((a,b)=>Number(evidence(b))-Number(evidence(a))||distance(primary,a)-distance(primary,b)||String(a.id).localeCompare(String(b.id)));
+  const out=[];for(const x of eligible){if(out.some(y=>y.id===x.id||distance(x,y)<.1))continue;out.push(x);if(out.length===3)break;}
+  return out;
+ }
+
  function directoryMatches(directory,place,leads,limit=8){
   const names=new Set(leads.map(x=>normalizeName(x.name)).filter(n=>n.length>=12&&n.split(' ').length>=2&&!/^(unnamed|car park|parking|layby|rest area|off road|woodland parking)/.test(n)));
   const keys=[normalizeName(place?.name),normalizeName(place?.county)].filter(n=>n.length>=4);
@@ -176,7 +197,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
