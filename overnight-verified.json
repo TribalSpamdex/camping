@@ -1700,6 +1700,125 @@
       "facilities": [],
       "tags": {},
       "sourceLicence": "Individually researched factual location reference; no reviews, photos or descriptions reproduced."
+    },
+    {
+      "cost": 0,
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "checked": "2026-11-30",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "priceBasis": "No compulsory parking charge; voluntary contribution separate",
+      "tags": {},
+      "sourceLicence": "Independently researched factual summary; source links retained",
+      "id": "verified-community-glencaple",
+      "name": "Glencaple Quay designated overnight area",
+      "lat": 55.00277,
+      "lon": -3.57401,
+      "source": "Caerlaverock Community Association",
+      "website": "https://www.caerlaverock.org.uk/campervan-rules-and-guidance/",
+      "permissionSources": [
+        "https://www.caerlaverock.org.uk/where-to-stay-in-caerlaverock-and-glencaple/"
+      ],
+      "locationSource": "https://www.campercation.com/place/5101/glencaple-quay",
+      "coordinatePrecision": "Approximate quay location; use permitted hardstanding only",
+      "permission": "Overnight motorhome stays permitted in designated quay-end hardstanding or marked bays 21:00–09:00. Arrive by 22:00; maximum two nights; no awnings or tables, no grass parking. Suggested £10 donation. Recheck capacity and signs.",
+      "optionalDonation": 10,
+      "maxNights": 2,
+      "arrival": "21:00",
+      "leave": "09:00",
+      "facilities": [
+        "Public toilets (no waste disposal)"
+      ],
+      "availability": "First come; check capacity and signs"
+    },
+    {
+      "cost": 0,
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "checked": "2026-11-30",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "priceBasis": "No compulsory parking charge; voluntary contribution separate",
+      "tags": {},
+      "sourceLicence": "Independently researched factual summary; source links retained",
+      "id": "verified-community-castle-corner",
+      "name": "Castle Corner motorhome aire, Caerlaverock",
+      "lat": 54.97208,
+      "lon": -3.53504,
+      "source": "Caerlaverock Community Association",
+      "website": "https://www.caerlaverock.org.uk/campervan-rules-and-guidance/",
+      "permissionSources": [
+        "https://www.caerlaverock.org.uk/where-to-stay-in-caerlaverock-and-glencaple/",
+        "https://caerlaverock.com/stay/"
+      ],
+      "locationSource": "https://www.campercation.com/place/5102/caerlaverock-castle-corner",
+      "coordinatePrecision": "Approximate aire location; not the nearby height-barrier car park",
+      "permission": "Designated motorhome aire; maximum two nights, arrive by 22:00, use marked bays, no tents or open fires. Suggested £10 donation. Check capacity and signs.",
+      "optionalDonation": 10,
+      "maxNights": 2,
+      "facilities": [
+        "Drinking water",
+        "Grey waste disposal",
+        "Chemical waste disposal"
+      ],
+      "availability": "First come; check capacity and signs"
+    },
+    {
+      "cost": 0,
+      "kind": "Farm shop stopover",
+      "evidence": "official",
+      "checked": "2026-11-30",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "priceBasis": "No compulsory parking charge; voluntary contribution separate",
+      "tags": {},
+      "sourceLicence": "Independently researched factual summary; source links retained",
+      "id": "verified-host-carmichael",
+      "name": "Carmichael Estate Farm Shop, Biggar",
+      "lat": 55.630696,
+      "lon": -3.670712,
+      "source": "Carmichael Estate",
+      "website": "https://carmichael.co.uk/9531-2-2/",
+      "permissionSources": [
+        "https://park4night.com/en/place/511938"
+      ],
+      "locationSource": "https://www.getthedata.com/postcode/ML12-6PF",
+      "coordinatePrecision": "Postcode centroid ML12 6PF; confirm farm shop entrance",
+      "directHost": true,
+      "selfContained": true,
+      "permission": "Host offers no-charge overnight parking for fully self-contained vehicles, including when shop closed. Purchases and donations optional; no water, waste disposal, toilets or showers. Check current terms before travelling.",
+      "facilities": [],
+      "availability": "Host listing says no call ahead needed; recheck availability"
+    },
+    {
+      "cost": 0,
+      "kind": "Overnight parking",
+      "evidence": "community",
+      "checked": "2026-11-30",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "priceBasis": "No compulsory parking charge; voluntary contribution separate",
+      "tags": {},
+      "sourceLicence": "Independently researched factual summary; source links retained",
+      "id": "report-boroughbridge-back-lane",
+      "name": "Back Lane designated motorhome bays, Boroughbridge",
+      "lat": 54.09522,
+      "lon": -1.39391,
+      "source": "Traveller and public directory reports",
+      "website": "https://www.searchforsites.co.uk/marker.php?id=36315",
+      "locationSource": "https://www.campercation.com/place/5112/back-lane-car-park-boroughbridge",
+      "permissionSources": [
+        "https://www.boroughbridge.org.uk/Services_42985.aspx"
+      ],
+      "coordinatePrecision": "Approximate car park location; locate designated bays",
+      "reportedOvernight": true,
+      "permission": "Directory reports two overnight motorhome bays with suggested £5 donation; council confirms free general parking but current overnight rules need checking. Use designated bays only.",
+      "optionalDonation": 5,
+      "facilities": [
+        "Public toilets (opening hours unknown)"
+      ],
+      "availability": "Check current signs and capacity"
     }
   ]
 }
