@@ -1,0 +1,13 @@
+// Exercise EVERY real data tile and representative regional searches before release.
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
+const create=require('../catalogue-client.js'),E=require('../roam-engine.js');
+const root='uk-catalogue',read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+(async()=>{const api=create(async p=>read(p)),m=await api.manifest(),ids=new Set(),totals={};let free=0,maxBytes=0;
+ for(const t of m.tiles){const file=path.join(root,t.path),rows=read(t.path);maxBytes=Math.max(maxBytes,fs.statSync(file).size);assert.equal(rows.length,t.count);assert.ok(fs.statSync(file).size<20_000_000,'Oversized tile '+t.id);
+ for(const x of rows){assert.ok(!ids.has(x.id),'Duplicate '+x.id);ids.add(x.id);assert.ok(Number.isFinite(x.lat)&&Number.isFinite(x.lon));assert.equal(Math.floor(x.lat*2)+'_'+Math.floor(x.lon*2),t.id);for(const c of x.categories)totals[c]=(totals[c]||0)+1;if(x.overnightCost===0){free++;assert.equal(x.overnightStatus,'map_reported');assert.ok(x.categories.includes('overnight')&&!x.categories.includes('campsite'));assert.equal(x.tags.fee,'no');assert.ok(!x.tags.charge&&!x.tags['fee:amount']);}if(!x.categories.includes('overnight')&&!x.categories.includes('campsite'))assert.equal(api.overnightRows([x],E).length,0);}
+ }
+ assert.equal(ids.size,m.total);assert.deepEqual(totals,m.totals);assert.equal(free,m.mapReportedZeroPrice);
+ const areas=[['Dorset',50.73,-2.76],['North Devon',51.08,-4.06],['Cornwall',50.42,-5.06],['Pembrokeshire',51.88,-5.02],['North Wales',53.12,-4.12],['Lake District',54.6,-3.14],['Scotland',56.82,-5.1],['Northern Ireland',54.6,-5.93]];
+ const report=[];for(const [name,lat,lon] of areas){const centre={lat,lon},r={name};for(const category of ['parking','campsite','toilets','overnight']){const found=await api.nearby(centre,{category,radiusMiles:20,limit:100});assert.equal(found.failedTiles,0,name+' '+category);assert.ok(found.rows.every(x=>x.categories.includes(category)&&x.miles<=20));if(category!=='overnight')assert.ok(found.total>0,name+' '+category+' coverage');r[category]=found.total;if(category==='parking')assert.ok(api.overnightRows(found.rows.filter(x=>!x.categories.includes('overnight')&&!x.categories.includes('campsite')),E).length===0);}report.push(r);}
+ fs.mkdirSync('evidence',{recursive:true});fs.writeFileSync('evidence/uk-catalogue-audit.json',JSON.stringify({uniqueRecords:ids.size,tiles:m.tiles.length,totals,freeMapTagged:free,maxTileBytes:maxBytes,regional:report},null,2)+'\n');console.log(fs.readFileSync('evidence/uk-catalogue-audit.json','utf8'));
+})().catch(e=>{console.error(e);process.exitCode=1;});
