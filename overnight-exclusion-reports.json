@@ -78,5 +78,45 @@
     "reason": "Reported overnight prohibition",
     "website": "https://park4night.com/en/place/209759",
     "checked": "2026-11-30"
+  },
+  {
+    "lat": 52.168,
+    "lon": 1.6078,
+    "name": "Thorpe Road, near Aldeburgh",
+    "reason": "Construction closure reported 26 August 2026",
+    "website": "https://park4night.com/en/place/163899",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 51.169,
+    "lon": -1.3121,
+    "name": "Sutton Scotney roadside parking",
+    "reason": "Reported £13 overnight charge",
+    "website": "https://park4night.com/en/place/425510",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 52.325,
+    "lon": 1.6767,
+    "name": "The Common, Southwold",
+    "reason": "Listing reports conflicting overnight restriction",
+    "website": "https://park4night.com/en/place/108859",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 51.9335,
+    "lon": -1.7231,
+    "name": "Stow-on-the-Wold council car park",
+    "reason": "Cars-only signs reported; campervan eligibility unclear",
+    "website": "https://park4night.com/en/place/122305",
+    "checked": "2026-11-30"
+  },
+  {
+    "lat": 52.0486,
+    "lon": -2.7345,
+    "name": "Broomy Hill, Hereford",
+    "reason": "Reported flooding and serious vehicle damage",
+    "website": "https://park4night.com/en/place/361739",
+    "checked": "2026-11-30"
   }
 ]
