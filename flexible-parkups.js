@@ -11,12 +11,18 @@ function createFlexibleParkups(E){
  }
  function valid(r){return r&&E.coord(r)&&r.cost===null&&r.strictFree===false&&typeof r.id==='string'&&typeof r.name==='string'&&['explicit_map_free_report','overnight_fee_unknown','layby_map_no_parking_fee','layby_tariff_unknown','scottish_rest_unknown'].includes(r.status)&&(r.parkingFeeReported===null||r.parkingFeeReported===0);}
  function validate(j){if(j?.schema!==1||!Array.isArray(j.records)||j.records.length>15000||!j.records.every(valid)||new Set(j.records.map(r=>r.id)).size!==j.records.length)throw Error('Invalid possible park-up file');return j.records;}
+ // Keep the original snapshot authoritative; never duplicate an existing site.
+ function merge(base,extra){
+  const rows=base.slice(),ids=new Set(rows.map(r=>r.id));
+  for(const r of extra){if(!valid(r)||ids.has(r.id)||rows.some(x=>E.distance(x,r)<.06))continue;rows.push(r);ids.add(r.id);}
+  return rows;
+ }
  function nearby(rows,home,d,settings,filters,first,used=[],maxResults=6){
   if(!E.coord(home)||!E.coord(d))return [];
   const radius=Math.min(100,Math.max(1,+settings.stopRadius||30)),limit=E.price(filters.fridayMax)??120,base=E.road(home,d);
   if(base>(E.price(filters.maxDistance)??Infinity)+.01)return [];
   const out=[];
-  for(const r of localRows(rows,first?home:d,first?limit:radius)){if(used.some(x=>E.distance(x,r)<.10))continue;
+  for(const r of localRows(rows,first?home:d,first?limit:radius)){if(used.some(x=>E.distance(x,r)<.10)||r.tags?.fee==='yes'||r.tags?.charge||r.tags?.['fee:amount']||r.tags?.highway==='motorway')continue;
    if(r.width&&(!E.num(settings.width)||+settings.width+.5>r.width)||r.length&&(!E.num(settings.length)||+settings.length+2>r.length))continue;
    if(!E.fits({ ...r, tags:r.tags||{} },settings,filters.start))continue;
    const near=E.road(d,r),to=E.road(home,r),detour=Math.max(0,to+near-base);
@@ -56,6 +62,6 @@ function createFlexibleParkups(E){
    return {...n,stop:{...pick,kind:'Possible park-up',evidence:'lead',permission:label(pick)+'; check current signs, access and overnight tariff',website:pick.source,source:pick.sourceKind==='osm'?'OpenStreetMap':'Transport Scotland',cost:null,flexible:true},alternatives:[],flexibleAlternatives:alternatives};
   });
  }
- return {validate,nearby,label,completePlan};
+ return {validate,merge,nearby,label,completePlan};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=createFlexibleParkups;else window.RoamFlexible=createFlexibleParkups(RoamEngine);
