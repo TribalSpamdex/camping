@@ -85,3 +85,5 @@ jobs:
 # Retry with DOM harness guard.
 
 # Retain established Explore tagline.
+
+# Retry after navigation syntax correction.
