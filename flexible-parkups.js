@@ -22,4 +22,4 @@ function createFlexibleParkups(E){
  function label(r){return r.status==='explicit_map_free_report'?'Map reports free overnight use':r.parkingFeeReported===0&&r.observedOvernight?'Mapped free parking + historical overnight vehicle use':r.parkingFeeReported===0?'Mapped free parking · overnight use unconfirmed':r.status==='overnight_fee_unknown'?'Mapped overnight use · price unknown':'Possible roadside rest · tariff unknown';}
  return {validate,nearby,label};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports=createFlexibleParkups;else window.RoamFlexible=createFlexibleParkups(window.RoamEngine);
+if(typeof module!=='undefined'&&module.exports)module.exports=createFlexibleParkups;else window.RoamFlexible=createFlexibleParkups(RoamEngine);
