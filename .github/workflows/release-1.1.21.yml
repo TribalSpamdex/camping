@@ -80,3 +80,5 @@ jobs:
             evidence/*.png
 
 # Retry after syntax gate fix.
+
+# Retry with DOM harness guard.
