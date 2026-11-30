@@ -1,0 +1,87 @@
+name: Release V1.1.27 on-road mode and offline trips
+on:
+  push:
+    branches: [roam-v1.1.27-development]
+    paths: ['.github/workflows/release-1.1.27.yml']
+permissions:
+  contents: write
+  actions: read
+  pages: write
+concurrency:
+  group: roam-release-1-1-27
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASELINE: fa06bac1985d5b6f03790a5abd5164c1e8af9b01
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify candidate ancestry and untouched live head
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$BASELINE"
+          git merge-base --is-ancestor "$BASELINE" HEAD
+          test "$(node -p "require('./version.json').version")" = 1.1.27
+          mkdir -p evidence
+      - name: Node, data and coverage gates
+        run: |
+          set -euo pipefail
+          node scripts/test-flexible-parkups.cjs | tee evidence/flexible.log
+          node scripts/audit-uk-catalogue.cjs | tee evidence/catalogue-audit.log
+          node scripts/test-uk-catalogue.cjs | tee evidence/catalogue.log
+          node scripts/test-catalogue-client.cjs | tee evidence/catalogue-client.log
+          node scripts/test-scottish-rest-leads.cjs | tee evidence/scottish.log
+          node scripts/audit-free-coverage.cjs | tee evidence/free-coverage.log
+          node test-roam.cjs | tee evidence/roam.log
+          node --test test-independent.cjs test-audit.cjs scripts/test-sol-regressions.cjs | tee evidence/node.log
+          python -m unittest discover -s scripts -p test_overnight_contract.py 2>&1 | tee evidence/python.log
+          python scripts/import-authorised-park4night.py | tee evidence/import.log
+          node scripts/coverage-audit.cjs | tee evidence/coverage.log
+          node scripts/sol-coverage-benchmark.cjs | tee evidence/sol-coverage.log
+          node scripts/test-v1.1.26.cjs | tee evidence/v1.1.26.log
+          node --test scripts/test-on-road.cjs | tee evidence/on-road.log
+      - run: npm install --no-save playwright@1.62.1
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Responsive, faults, scenarios and upgrade browser gates
+        run: |
+          set -euo pipefail
+          mkdir -p ../baseline
+          git archive 54f8d2e37f525ad90a456d47806069ad77a4cec2 | tar -x -C ../baseline
+          node scripts/test-real-catalogue-browser.cjs | tee evidence/catalogue-browser.log
+          node test-browser.cjs | tee evidence/browser.log
+          node scripts/test-native-webkit.cjs | tee evidence/webkit.log
+          node scripts/test-independent-native-audit.cjs | tee evidence/independent-native.log
+          node scripts/test-sol-browser.cjs | tee evidence/sol-browser.log
+          node scripts/test-on-road-browser.cjs | tee evidence/on-road-browser.log
+          node scripts/test-sol-screenshots.cjs | tee evidence/screenshots.log
+          node test-audit-browser.cjs | tee evidence/audit-browser.log
+          node test-scenarios.cjs | tee evidence/scenarios.log
+          node test-live-discovery.cjs | tee evidence/snapshot-discovery.log
+          node test-live-browser.cjs | tee evidence/live-browser.log
+      - name: Publish the exact tested candidate without overwriting later work
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$BASELINE"
+          test "$(git ls-remote origin refs/heads/roam-v1.1.27-development | cut -f1)" = "$GITHUB_SHA"
+          git diff --exit-code -- index.html sw.js roam-engine.js flexible-parkups.js flexible-rest-supplement.json on-road.js version.json
+          git push origin HEAD:refs/heads/main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Verify public deployed files
+        run: python scripts/verify-live.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roam-1.1.27-independent-release-evidence
+          path: |
+            evidence/*.json
+            evidence/*.log
+            evidence/*.png
