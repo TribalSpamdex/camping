@@ -23,6 +23,7 @@ jobs:
       - run: python scripts/discover-highways-sources.py
         continue-on-error: true
       - run: python scripts/audit-highways-layer.py
+      - run: python scripts/import-english-rest-leads.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -31,4 +32,5 @@ jobs:
             evidence/uk-rest-leads.json
             evidence/highways-source-discovery.json
             evidence/highways-layer-audit.json
+            evidence/english-rest-leads.json
           if-no-files-found: error
