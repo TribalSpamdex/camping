@@ -1,0 +1,94 @@
+name: Release V1.1.19 flexible stopover search
+on:
+  push:
+    branches: [roam-national-free-v1.1.19]
+    paths: ['.github/workflows/release-1.1.19.yml']
+permissions:
+  contents: write
+  actions: read
+  pages: write
+concurrency:
+  group: roam-release-1-1-19
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: national-stopover-audit
+          run-id: 46418067437
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Build real discovery data and prepare release
+        run: |
+          set -euo pipefail
+          node scripts/build-flexible-parkups.cjs
+          node scripts/test-flexible-parkups.cjs
+          python - <<'PY'
+          from pathlib import Path
+          for name in ('index.html','sw.js','version.json','test-browser.cjs'):
+              p=Path(name)
+              s=p.read_text()
+              assert '1.1.18' in s,name
+              s=s.replace('1.1.18','1.1.19')
+              if name=='sw.js':
+                  assert "'./version.json'];" in s
+                  s=s.replace("'./version.json'];","'./flexible-parkups.js?v='+VERSION,'./flexible-parkups.json','./version.json'];")
+              p.write_text(s)
+          PY
+      - name: Data and regression tests
+        run: |
+          node scripts/audit-uk-catalogue.cjs
+          node scripts/test-uk-catalogue.cjs
+          node scripts/test-catalogue-client.cjs
+          node scripts/test-scottish-rest-leads.cjs
+          node scripts/audit-free-coverage.cjs
+          node test-roam.cjs
+          node --test test-independent.cjs test-audit.cjs
+          python -m unittest discover -s scripts -p test_overnight_contract.py
+          python scripts/import-authorised-park4night.py
+          node scripts/coverage-audit.cjs
+      - run: npm install --no-save playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser gates
+        run: |
+          node scripts/test-real-catalogue-browser.cjs
+          node test-browser.cjs
+          mkdir -p ../baseline
+          git archive 54f8d2e37f525ad90a456d47806069ad77a4cec2 | tar -x -C ../baseline
+          node test-audit-browser.cjs
+          node test-scenarios.cjs
+          node test-live-discovery.cjs
+          node test-live-browser.cjs
+      - name: Publish tested candidate if branches unchanged
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "8558558bcebf174372837337a5ee71ef6a0c5a50"
+          test "$(git ls-remote origin refs/heads/roam-national-free-v1.1.19 | cut -f1)" = "$GITHUB_SHA"
+          test "$(node -p "require('./version.json').version")" = 1.1.19
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html sw.js version.json test-browser.cjs
+          git add -f flexible-parkups.json evidence/free-coverage.json
+          git commit -m 'ROAM V1.1.19: practical possible park-up discovery and navigable backups'
+          git push --atomic origin HEAD:refs/heads/roam-national-free-v1.1.19 HEAD:refs/heads/main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python scripts/verify-live.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roam-1.1.19-release-evidence
+          path: |
+            evidence/*.json
+            evidence/*.log
+            evidence/*.png
