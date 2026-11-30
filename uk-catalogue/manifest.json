@@ -1,0 +1,1165 @@
+{
+  "schema": 1,
+  "source": "https://download.geofabrik.de/europe/united-kingdom-latest.osm.pbf",
+  "updated": "2026-11-29T21:21:19Z",
+  "licence": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "licenceURL": "https://www.openstreetmap.org/copyright",
+  "tileDegrees": 0.5,
+  "total": 373916,
+  "totals": {
+    "viewpoint": 5049,
+    "parking": 307180,
+    "campsite": 8625,
+    "rest_area": 4930,
+    "toilets": 14355,
+    "waterfall": 2396,
+    "picnic": 25375,
+    "shower": 570,
+    "beach": 6998,
+    "water": 2464,
+    "waste": 285,
+    "overnight": 40
+  },
+  "overnight": {
+    "unknown": 230761,
+    "conditional": 58152,
+    "campsite": 8121,
+    "restricted": 76849,
+    "map_reported": 33
+  },
+  "mapReportedZeroPrice": 0,
+  "tiles": [
+    {
+      "id": "100_-10",
+      "path": "tiles/100_-10.json",
+      "count": 1106
+    },
+    {
+      "id": "100_-11",
+      "path": "tiles/100_-11.json",
+      "count": 2540
+    },
+    {
+      "id": "100_-12",
+      "path": "tiles/100_-12.json",
+      "count": 369
+    },
+    {
+      "id": "100_-7",
+      "path": "tiles/100_-7.json",
+      "count": 32
+    },
+    {
+      "id": "100_-8",
+      "path": "tiles/100_-8.json",
+      "count": 1257
+    },
+    {
+      "id": "100_-9",
+      "path": "tiles/100_-9.json",
+      "count": 1568
+    },
+    {
+      "id": "101_-1",
+      "path": "tiles/101_-1.json",
+      "count": 3145
+    },
+    {
+      "id": "101_-10",
+      "path": "tiles/101_-10.json",
+      "count": 744
+    },
+    {
+      "id": "101_-11",
+      "path": "tiles/101_-11.json",
+      "count": 44
+    },
+    {
+      "id": "101_-2",
+      "path": "tiles/101_-2.json",
+      "count": 3227
+    },
+    {
+      "id": "101_-3",
+      "path": "tiles/101_-3.json",
+      "count": 9959
+    },
+    {
+      "id": "101_-4",
+      "path": "tiles/101_-4.json",
+      "count": 3572
+    },
+    {
+      "id": "101_-5",
+      "path": "tiles/101_-5.json",
+      "count": 1753
+    },
+    {
+      "id": "101_-6",
+      "path": "tiles/101_-6.json",
+      "count": 928
+    },
+    {
+      "id": "101_-7",
+      "path": "tiles/101_-7.json",
+      "count": 3726
+    },
+    {
+      "id": "101_-8",
+      "path": "tiles/101_-8.json",
+      "count": 1496
+    },
+    {
+      "id": "101_-9",
+      "path": "tiles/101_-9.json",
+      "count": 723
+    },
+    {
+      "id": "101_0",
+      "path": "tiles/101_0.json",
+      "count": 1476
+    },
+    {
+      "id": "101_1",
+      "path": "tiles/101_1.json",
+      "count": 882
+    },
+    {
+      "id": "102_-1",
+      "path": "tiles/102_-1.json",
+      "count": 16931
+    },
+    {
+      "id": "102_-10",
+      "path": "tiles/102_-10.json",
+      "count": 15
+    },
+    {
+      "id": "102_-2",
+      "path": "tiles/102_-2.json",
+      "count": 7875
+    },
+    {
+      "id": "102_-3",
+      "path": "tiles/102_-3.json",
+      "count": 3880
+    },
+    {
+      "id": "102_-4",
+      "path": "tiles/102_-4.json",
+      "count": 1536
+    },
+    {
+      "id": "102_-5",
+      "path": "tiles/102_-5.json",
+      "count": 2686
+    },
+    {
+      "id": "102_-6",
+      "path": "tiles/102_-6.json",
+      "count": 5004
+    },
+    {
+      "id": "102_-7",
+      "path": "tiles/102_-7.json",
+      "count": 4428
+    },
+    {
+      "id": "102_-8",
+      "path": "tiles/102_-8.json",
+      "count": 519
+    },
+    {
+      "id": "102_-9",
+      "path": "tiles/102_-9.json",
+      "count": 628
+    },
+    {
+      "id": "102_0",
+      "path": "tiles/102_0.json",
+      "count": 6089
+    },
+    {
+      "id": "102_1",
+      "path": "tiles/102_1.json",
+      "count": 3005
+    },
+    {
+      "id": "102_2",
+      "path": "tiles/102_2.json",
+      "count": 2481
+    },
+    {
+      "id": "103_-1",
+      "path": "tiles/103_-1.json",
+      "count": 16168
+    },
+    {
+      "id": "103_-10",
+      "path": "tiles/103_-10.json",
+      "count": 1109
+    },
+    {
+      "id": "103_-11",
+      "path": "tiles/103_-11.json",
+      "count": 440
+    },
+    {
+      "id": "103_-2",
+      "path": "tiles/103_-2.json",
+      "count": 4674
+    },
+    {
+      "id": "103_-3",
+      "path": "tiles/103_-3.json",
+      "count": 4829
+    },
+    {
+      "id": "103_-4",
+      "path": "tiles/103_-4.json",
+      "count": 2673
+    },
+    {
+      "id": "103_-5",
+      "path": "tiles/103_-5.json",
+      "count": 3705
+    },
+    {
+      "id": "103_-6",
+      "path": "tiles/103_-6.json",
+      "count": 3278
+    },
+    {
+      "id": "103_-7",
+      "path": "tiles/103_-7.json",
+      "count": 4746
+    },
+    {
+      "id": "103_-8",
+      "path": "tiles/103_-8.json",
+      "count": 1883
+    },
+    {
+      "id": "103_-9",
+      "path": "tiles/103_-9.json",
+      "count": 1451
+    },
+    {
+      "id": "103_0",
+      "path": "tiles/103_0.json",
+      "count": 7444
+    },
+    {
+      "id": "103_1",
+      "path": "tiles/103_1.json",
+      "count": 3226
+    },
+    {
+      "id": "103_2",
+      "path": "tiles/103_2.json",
+      "count": 995
+    },
+    {
+      "id": "104_-1",
+      "path": "tiles/104_-1.json",
+      "count": 3244
+    },
+    {
+      "id": "104_-10",
+      "path": "tiles/104_-10.json",
+      "count": 615
+    },
+    {
+      "id": "104_-11",
+      "path": "tiles/104_-11.json",
+      "count": 9
+    },
+    {
+      "id": "104_-2",
+      "path": "tiles/104_-2.json",
+      "count": 4595
+    },
+    {
+      "id": "104_-3",
+      "path": "tiles/104_-3.json",
+      "count": 2492
+    },
+    {
+      "id": "104_-4",
+      "path": "tiles/104_-4.json",
+      "count": 4969
+    },
+    {
+      "id": "104_-5",
+      "path": "tiles/104_-5.json",
+      "count": 3425
+    },
+    {
+      "id": "104_-6",
+      "path": "tiles/104_-6.json",
+      "count": 857
+    },
+    {
+      "id": "104_-7",
+      "path": "tiles/104_-7.json",
+      "count": 470
+    },
+    {
+      "id": "104_-8",
+      "path": "tiles/104_-8.json",
+      "count": 428
+    },
+    {
+      "id": "104_-9",
+      "path": "tiles/104_-9.json",
+      "count": 916
+    },
+    {
+      "id": "104_0",
+      "path": "tiles/104_0.json",
+      "count": 4477
+    },
+    {
+      "id": "104_1",
+      "path": "tiles/104_1.json",
+      "count": 2116
+    },
+    {
+      "id": "104_2",
+      "path": "tiles/104_2.json",
+      "count": 3712
+    },
+    {
+      "id": "104_3",
+      "path": "tiles/104_3.json",
+      "count": 989
+    },
+    {
+      "id": "105_-1",
+      "path": "tiles/105_-1.json",
+      "count": 2002
+    },
+    {
+      "id": "105_-10",
+      "path": "tiles/105_-10.json",
+      "count": 236
+    },
+    {
+      "id": "105_-2",
+      "path": "tiles/105_-2.json",
+      "count": 1059
+    },
+    {
+      "id": "105_-3",
+      "path": "tiles/105_-3.json",
+      "count": 9513
+    },
+    {
+      "id": "105_-4",
+      "path": "tiles/105_-4.json",
+      "count": 5088
+    },
+    {
+      "id": "105_-5",
+      "path": "tiles/105_-5.json",
+      "count": 6513
+    },
+    {
+      "id": "105_-6",
+      "path": "tiles/105_-6.json",
+      "count": 2060
+    },
+    {
+      "id": "105_-7",
+      "path": "tiles/105_-7.json",
+      "count": 995
+    },
+    {
+      "id": "105_-8",
+      "path": "tiles/105_-8.json",
+      "count": 733
+    },
+    {
+      "id": "105_-9",
+      "path": "tiles/105_-9.json",
+      "count": 989
+    },
+    {
+      "id": "105_0",
+      "path": "tiles/105_0.json",
+      "count": 1208
+    },
+    {
+      "id": "105_1",
+      "path": "tiles/105_1.json",
+      "count": 1104
+    },
+    {
+      "id": "105_2",
+      "path": "tiles/105_2.json",
+      "count": 2692
+    },
+    {
+      "id": "105_3",
+      "path": "tiles/105_3.json",
+      "count": 915
+    },
+    {
+      "id": "106_-1",
+      "path": "tiles/106_-1.json",
+      "count": 758
+    },
+    {
+      "id": "106_-10",
+      "path": "tiles/106_-10.json",
+      "count": 333
+    },
+    {
+      "id": "106_-2",
+      "path": "tiles/106_-2.json",
+      "count": 1652
+    },
+    {
+      "id": "106_-3",
+      "path": "tiles/106_-3.json",
+      "count": 7004
+    },
+    {
+      "id": "106_-4",
+      "path": "tiles/106_-4.json",
+      "count": 2902
+    },
+    {
+      "id": "106_-5",
+      "path": "tiles/106_-5.json",
+      "count": 11028
+    },
+    {
+      "id": "106_-6",
+      "path": "tiles/106_-6.json",
+      "count": 7104
+    },
+    {
+      "id": "106_-7",
+      "path": "tiles/106_-7.json",
+      "count": 3029
+    },
+    {
+      "id": "106_-8",
+      "path": "tiles/106_-8.json",
+      "count": 1235
+    },
+    {
+      "id": "106_-9",
+      "path": "tiles/106_-9.json",
+      "count": 1724
+    },
+    {
+      "id": "106_0",
+      "path": "tiles/106_0.json",
+      "count": 741
+    },
+    {
+      "id": "107_-1",
+      "path": "tiles/107_-1.json",
+      "count": 1876
+    },
+    {
+      "id": "107_-2",
+      "path": "tiles/107_-2.json",
+      "count": 1068
+    },
+    {
+      "id": "107_-3",
+      "path": "tiles/107_-3.json",
+      "count": 4334
+    },
+    {
+      "id": "107_-4",
+      "path": "tiles/107_-4.json",
+      "count": 7573
+    },
+    {
+      "id": "107_-5",
+      "path": "tiles/107_-5.json",
+      "count": 6805
+    },
+    {
+      "id": "107_-6",
+      "path": "tiles/107_-6.json",
+      "count": 3733
+    },
+    {
+      "id": "107_-7",
+      "path": "tiles/107_-7.json",
+      "count": 922
+    },
+    {
+      "id": "107_0",
+      "path": "tiles/107_0.json",
+      "count": 121
+    },
+    {
+      "id": "108_-1",
+      "path": "tiles/108_-1.json",
+      "count": 853
+    },
+    {
+      "id": "108_-11",
+      "path": "tiles/108_-11.json",
+      "count": 60
+    },
+    {
+      "id": "108_-12",
+      "path": "tiles/108_-12.json",
+      "count": 1466
+    },
+    {
+      "id": "108_-13",
+      "path": "tiles/108_-13.json",
+      "count": 2509
+    },
+    {
+      "id": "108_-14",
+      "path": "tiles/108_-14.json",
+      "count": 598
+    },
+    {
+      "id": "108_-15",
+      "path": "tiles/108_-15.json",
+      "count": 302
+    },
+    {
+      "id": "108_-16",
+      "path": "tiles/108_-16.json",
+      "count": 453
+    },
+    {
+      "id": "108_-17",
+      "path": "tiles/108_-17.json",
+      "count": 33
+    },
+    {
+      "id": "108_-2",
+      "path": "tiles/108_-2.json",
+      "count": 901
+    },
+    {
+      "id": "108_-3",
+      "path": "tiles/108_-3.json",
+      "count": 1065
+    },
+    {
+      "id": "108_-4",
+      "path": "tiles/108_-4.json",
+      "count": 1087
+    },
+    {
+      "id": "108_-5",
+      "path": "tiles/108_-5.json",
+      "count": 976
+    },
+    {
+      "id": "108_-6",
+      "path": "tiles/108_-6.json",
+      "count": 3573
+    },
+    {
+      "id": "108_-7",
+      "path": "tiles/108_-7.json",
+      "count": 1527
+    },
+    {
+      "id": "108_-8",
+      "path": "tiles/108_-8.json",
+      "count": 98
+    },
+    {
+      "id": "109_-10",
+      "path": "tiles/109_-10.json",
+      "count": 131
+    },
+    {
+      "id": "109_-11",
+      "path": "tiles/109_-11.json",
+      "count": 217
+    },
+    {
+      "id": "109_-12",
+      "path": "tiles/109_-12.json",
+      "count": 4472
+    },
+    {
+      "id": "109_-13",
+      "path": "tiles/109_-13.json",
+      "count": 1414
+    },
+    {
+      "id": "109_-14",
+      "path": "tiles/109_-14.json",
+      "count": 624
+    },
+    {
+      "id": "109_-15",
+      "path": "tiles/109_-15.json",
+      "count": 655
+    },
+    {
+      "id": "109_-16",
+      "path": "tiles/109_-16.json",
+      "count": 92
+    },
+    {
+      "id": "109_-2",
+      "path": "tiles/109_-2.json",
+      "count": 125
+    },
+    {
+      "id": "109_-3",
+      "path": "tiles/109_-3.json",
+      "count": 2897
+    },
+    {
+      "id": "109_-4",
+      "path": "tiles/109_-4.json",
+      "count": 4429
+    },
+    {
+      "id": "109_-5",
+      "path": "tiles/109_-5.json",
+      "count": 676
+    },
+    {
+      "id": "109_-6",
+      "path": "tiles/109_-6.json",
+      "count": 1502
+    },
+    {
+      "id": "109_-7",
+      "path": "tiles/109_-7.json",
+      "count": 1367
+    },
+    {
+      "id": "109_-8",
+      "path": "tiles/109_-8.json",
+      "count": 515
+    },
+    {
+      "id": "109_-9",
+      "path": "tiles/109_-9.json",
+      "count": 205
+    },
+    {
+      "id": "110_-10",
+      "path": "tiles/110_-10.json",
+      "count": 484
+    },
+    {
+      "id": "110_-11",
+      "path": "tiles/110_-11.json",
+      "count": 67
+    },
+    {
+      "id": "110_-12",
+      "path": "tiles/110_-12.json",
+      "count": 98
+    },
+    {
+      "id": "110_-13",
+      "path": "tiles/110_-13.json",
+      "count": 343
+    },
+    {
+      "id": "110_-14",
+      "path": "tiles/110_-14.json",
+      "count": 656
+    },
+    {
+      "id": "110_-15",
+      "path": "tiles/110_-15.json",
+      "count": 326
+    },
+    {
+      "id": "110_-3",
+      "path": "tiles/110_-3.json",
+      "count": 315
+    },
+    {
+      "id": "110_-4",
+      "path": "tiles/110_-4.json",
+      "count": 1844
+    },
+    {
+      "id": "110_-5",
+      "path": "tiles/110_-5.json",
+      "count": 236
+    },
+    {
+      "id": "110_-6",
+      "path": "tiles/110_-6.json",
+      "count": 599
+    },
+    {
+      "id": "110_-7",
+      "path": "tiles/110_-7.json",
+      "count": 227
+    },
+    {
+      "id": "110_-8",
+      "path": "tiles/110_-8.json",
+      "count": 420
+    },
+    {
+      "id": "110_-9",
+      "path": "tiles/110_-9.json",
+      "count": 268
+    },
+    {
+      "id": "111_-10",
+      "path": "tiles/111_-10.json",
+      "count": 1961
+    },
+    {
+      "id": "111_-11",
+      "path": "tiles/111_-11.json",
+      "count": 366
+    },
+    {
+      "id": "111_-12",
+      "path": "tiles/111_-12.json",
+      "count": 144
+    },
+    {
+      "id": "111_-13",
+      "path": "tiles/111_-13.json",
+      "count": 241
+    },
+    {
+      "id": "111_-14",
+      "path": "tiles/111_-14.json",
+      "count": 16
+    },
+    {
+      "id": "111_-4",
+      "path": "tiles/111_-4.json",
+      "count": 309
+    },
+    {
+      "id": "111_-5",
+      "path": "tiles/111_-5.json",
+      "count": 640
+    },
+    {
+      "id": "111_-6",
+      "path": "tiles/111_-6.json",
+      "count": 1384
+    },
+    {
+      "id": "111_-7",
+      "path": "tiles/111_-7.json",
+      "count": 6987
+    },
+    {
+      "id": "111_-8",
+      "path": "tiles/111_-8.json",
+      "count": 2474
+    },
+    {
+      "id": "111_-9",
+      "path": "tiles/111_-9.json",
+      "count": 5736
+    },
+    {
+      "id": "112_-10",
+      "path": "tiles/112_-10.json",
+      "count": 774
+    },
+    {
+      "id": "112_-11",
+      "path": "tiles/112_-11.json",
+      "count": 395
+    },
+    {
+      "id": "112_-12",
+      "path": "tiles/112_-12.json",
+      "count": 274
+    },
+    {
+      "id": "112_-13",
+      "path": "tiles/112_-13.json",
+      "count": 174
+    },
+    {
+      "id": "112_-14",
+      "path": "tiles/112_-14.json",
+      "count": 87
+    },
+    {
+      "id": "112_-6",
+      "path": "tiles/112_-6.json",
+      "count": 2894
+    },
+    {
+      "id": "112_-7",
+      "path": "tiles/112_-7.json",
+      "count": 4149
+    },
+    {
+      "id": "112_-8",
+      "path": "tiles/112_-8.json",
+      "count": 1837
+    },
+    {
+      "id": "112_-9",
+      "path": "tiles/112_-9.json",
+      "count": 582
+    },
+    {
+      "id": "113_-10",
+      "path": "tiles/113_-10.json",
+      "count": 410
+    },
+    {
+      "id": "113_-11",
+      "path": "tiles/113_-11.json",
+      "count": 570
+    },
+    {
+      "id": "113_-12",
+      "path": "tiles/113_-12.json",
+      "count": 328
+    },
+    {
+      "id": "113_-13",
+      "path": "tiles/113_-13.json",
+      "count": 183
+    },
+    {
+      "id": "113_-14",
+      "path": "tiles/113_-14.json",
+      "count": 58
+    },
+    {
+      "id": "113_-15",
+      "path": "tiles/113_-15.json",
+      "count": 46
+    },
+    {
+      "id": "113_-16",
+      "path": "tiles/113_-16.json",
+      "count": 53
+    },
+    {
+      "id": "113_-5",
+      "path": "tiles/113_-5.json",
+      "count": 393
+    },
+    {
+      "id": "113_-6",
+      "path": "tiles/113_-6.json",
+      "count": 508
+    },
+    {
+      "id": "113_-7",
+      "path": "tiles/113_-7.json",
+      "count": 340
+    },
+    {
+      "id": "113_-8",
+      "path": "tiles/113_-8.json",
+      "count": 592
+    },
+    {
+      "id": "113_-9",
+      "path": "tiles/113_-9.json",
+      "count": 208
+    },
+    {
+      "id": "114_-10",
+      "path": "tiles/114_-10.json",
+      "count": 247
+    },
+    {
+      "id": "114_-11",
+      "path": "tiles/114_-11.json",
+      "count": 163
+    },
+    {
+      "id": "114_-12",
+      "path": "tiles/114_-12.json",
+      "count": 506
+    },
+    {
+      "id": "114_-13",
+      "path": "tiles/114_-13.json",
+      "count": 433
+    },
+    {
+      "id": "114_-14",
+      "path": "tiles/114_-14.json",
+      "count": 110
+    },
+    {
+      "id": "114_-15",
+      "path": "tiles/114_-15.json",
+      "count": 357
+    },
+    {
+      "id": "114_-16",
+      "path": "tiles/114_-16.json",
+      "count": 2
+    },
+    {
+      "id": "114_-4",
+      "path": "tiles/114_-4.json",
+      "count": 86
+    },
+    {
+      "id": "114_-5",
+      "path": "tiles/114_-5.json",
+      "count": 3643
+    },
+    {
+      "id": "114_-6",
+      "path": "tiles/114_-6.json",
+      "count": 386
+    },
+    {
+      "id": "114_-7",
+      "path": "tiles/114_-7.json",
+      "count": 306
+    },
+    {
+      "id": "114_-8",
+      "path": "tiles/114_-8.json",
+      "count": 336
+    },
+    {
+      "id": "114_-9",
+      "path": "tiles/114_-9.json",
+      "count": 736
+    },
+    {
+      "id": "115_-10",
+      "path": "tiles/115_-10.json",
+      "count": 135
+    },
+    {
+      "id": "115_-11",
+      "path": "tiles/115_-11.json",
+      "count": 270
+    },
+    {
+      "id": "115_-12",
+      "path": "tiles/115_-12.json",
+      "count": 281
+    },
+    {
+      "id": "115_-13",
+      "path": "tiles/115_-13.json",
+      "count": 174
+    },
+    {
+      "id": "115_-14",
+      "path": "tiles/115_-14.json",
+      "count": 273
+    },
+    {
+      "id": "115_-15",
+      "path": "tiles/115_-15.json",
+      "count": 351
+    },
+    {
+      "id": "115_-16",
+      "path": "tiles/115_-16.json",
+      "count": 33
+    },
+    {
+      "id": "115_-18",
+      "path": "tiles/115_-18.json",
+      "count": 2
+    },
+    {
+      "id": "115_-4",
+      "path": "tiles/115_-4.json",
+      "count": 75
+    },
+    {
+      "id": "115_-5",
+      "path": "tiles/115_-5.json",
+      "count": 257
+    },
+    {
+      "id": "115_-6",
+      "path": "tiles/115_-6.json",
+      "count": 407
+    },
+    {
+      "id": "115_-7",
+      "path": "tiles/115_-7.json",
+      "count": 746
+    },
+    {
+      "id": "115_-8",
+      "path": "tiles/115_-8.json",
+      "count": 308
+    },
+    {
+      "id": "115_-9",
+      "path": "tiles/115_-9.json",
+      "count": 589
+    },
+    {
+      "id": "116_-10",
+      "path": "tiles/116_-10.json",
+      "count": 70
+    },
+    {
+      "id": "116_-11",
+      "path": "tiles/116_-11.json",
+      "count": 294
+    },
+    {
+      "id": "116_-13",
+      "path": "tiles/116_-13.json",
+      "count": 576
+    },
+    {
+      "id": "116_-14",
+      "path": "tiles/116_-14.json",
+      "count": 245
+    },
+    {
+      "id": "116_-15",
+      "path": "tiles/116_-15.json",
+      "count": 77
+    },
+    {
+      "id": "116_-7",
+      "path": "tiles/116_-7.json",
+      "count": 129
+    },
+    {
+      "id": "116_-8",
+      "path": "tiles/116_-8.json",
+      "count": 73
+    },
+    {
+      "id": "116_-9",
+      "path": "tiles/116_-9.json",
+      "count": 99
+    },
+    {
+      "id": "117_-10",
+      "path": "tiles/117_-10.json",
+      "count": 66
+    },
+    {
+      "id": "117_-11",
+      "path": "tiles/117_-11.json",
+      "count": 2
+    },
+    {
+      "id": "117_-13",
+      "path": "tiles/117_-13.json",
+      "count": 12
+    },
+    {
+      "id": "117_-6",
+      "path": "tiles/117_-6.json",
+      "count": 457
+    },
+    {
+      "id": "117_-7",
+      "path": "tiles/117_-7.json",
+      "count": 367
+    },
+    {
+      "id": "117_-8",
+      "path": "tiles/117_-8.json",
+      "count": 144
+    },
+    {
+      "id": "117_-9",
+      "path": "tiles/117_-9.json",
+      "count": 81
+    },
+    {
+      "id": "118_-12",
+      "path": "tiles/118_-12.json",
+      "count": 2
+    },
+    {
+      "id": "118_-5",
+      "path": "tiles/118_-5.json",
+      "count": 19
+    },
+    {
+      "id": "118_-6",
+      "path": "tiles/118_-6.json",
+      "count": 210
+    },
+    {
+      "id": "118_-7",
+      "path": "tiles/118_-7.json",
+      "count": 172
+    },
+    {
+      "id": "119_-3",
+      "path": "tiles/119_-3.json",
+      "count": 77
+    },
+    {
+      "id": "119_-4",
+      "path": "tiles/119_-4.json",
+      "count": 13
+    },
+    {
+      "id": "120_-2",
+      "path": "tiles/120_-2.json",
+      "count": 31
+    },
+    {
+      "id": "120_-3",
+      "path": "tiles/120_-3.json",
+      "count": 641
+    },
+    {
+      "id": "120_-4",
+      "path": "tiles/120_-4.json",
+      "count": 54
+    },
+    {
+      "id": "120_-5",
+      "path": "tiles/120_-5.json",
+      "count": 4
+    },
+    {
+      "id": "121_-2",
+      "path": "tiles/121_-2.json",
+      "count": 85
+    },
+    {
+      "id": "121_-3",
+      "path": "tiles/121_-3.json",
+      "count": 93
+    },
+    {
+      "id": "121_-4",
+      "path": "tiles/121_-4.json",
+      "count": 2
+    },
+    {
+      "id": "99_-11",
+      "path": "tiles/99_-11.json",
+      "count": 57
+    },
+    {
+      "id": "99_-13",
+      "path": "tiles/99_-13.json",
+      "count": 126
+    }
+  ],
+  "scanned": 736877
+}

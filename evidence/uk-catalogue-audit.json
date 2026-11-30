@@ -1,0 +1,78 @@
+{
+  "uniqueRecords": 373916,
+  "tiles": 226,
+  "totals": {
+    "campsite": 8625,
+    "toilets": 14355,
+    "parking": 307180,
+    "rest_area": 4930,
+    "viewpoint": 5049,
+    "picnic": 25375,
+    "waterfall": 2396,
+    "water": 2464,
+    "beach": 6998,
+    "waste": 285,
+    "shower": 570,
+    "overnight": 40
+  },
+  "freeMapTagged": 0,
+  "maxTileBytes": 4767374,
+  "regional": [
+    {
+      "name": "Dorset",
+      "parking": 1480,
+      "campsite": 125,
+      "toilets": 131,
+      "overnight": 0
+    },
+    {
+      "name": "North Devon",
+      "parking": 634,
+      "campsite": 117,
+      "toilets": 95,
+      "overnight": 0
+    },
+    {
+      "name": "Cornwall",
+      "parking": 2114,
+      "campsite": 253,
+      "toilets": 244,
+      "overnight": 0
+    },
+    {
+      "name": "Pembrokeshire",
+      "parking": 904,
+      "campsite": 238,
+      "toilets": 107,
+      "overnight": 1
+    },
+    {
+      "name": "North Wales",
+      "parking": 1957,
+      "campsite": 282,
+      "toilets": 189,
+      "overnight": 0
+    },
+    {
+      "name": "Lake District",
+      "parking": 2425,
+      "campsite": 173,
+      "toilets": 179,
+      "overnight": 2
+    },
+    {
+      "name": "Scotland",
+      "parking": 416,
+      "campsite": 45,
+      "toilets": 43,
+      "overnight": 0
+    },
+    {
+      "name": "Northern Ireland",
+      "parking": 5732,
+      "campsite": 22,
+      "toilets": 178,
+      "overnight": 0
+    }
+  ]
+}
