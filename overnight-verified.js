@@ -4699,6 +4699,90 @@ const ROAM_STOPS={
       "availability": "Check capacity and current terms; not reserved",
       "coordinatePrecision": "Approximate car park location",
       "capacity": 3
+    },
+    {
+      "checked": "2026-11-30",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "sourceLicence": "Independently recorded factual summary; no copied reviews or images",
+      "availability": "First come, first served; recheck current signs",
+      "tags": {},
+      "facilities": [
+        "Outside water tap"
+      ],
+      "id": "verified-coalbrookdale-community",
+      "name": "Coalbrookdale and Ironbridge Community Centre",
+      "lat": 52.639893,
+      "lon": -2.491523,
+      "cost": 0,
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "source": "Coalbrookdale and Ironbridge Community Centre",
+      "website": "https://cicca.org.uk/index.php/camper-vans/",
+      "locationSource": "https://www.getthedata.com/postcode/TF8-7DX",
+      "coordinatePrecision": "Postcode centroid; enter from Darby Road behind community centre",
+      "permission": "Operator welcomes up to two campervans overnight and requests a donation without specifying a minimum charge. No fires or BBQs; avoid obstructing centre users. Confirm donation terms and space before arrival.",
+      "priceBasis": "No fixed tariff published; donation requested",
+      "capacity": 2
+    },
+    {
+      "checked": "2026-11-30",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "sourceLicence": "Independently recorded factual summary; no copied reviews or images",
+      "availability": "First come, first served; recheck current signs",
+      "tags": {
+        "maxlength": "7"
+      },
+      "facilities": [],
+      "id": "report-helmsdale-harbour",
+      "name": "Helmsdale Harbour, Shore Street",
+      "lat": 58.11505,
+      "lon": -3.65065,
+      "cost": 0,
+      "kind": "Reported roadside overnight",
+      "evidence": "community",
+      "source": "Individual traveller reports; Highland Council harbour information",
+      "website": "https://www.campercontact.com/en/united-kingdom/scotland/helmsdale/22844/helmsdale-harbour",
+      "permissionSources": [
+        "https://www.highland.gov.uk/ferries-harbours/helmsdale-harbour",
+        "https://www.highland.gov.uk/downloads/file/7404/off-st-variation-five-ppo-2026-documents"
+      ],
+      "permission": "July 2026 traveller report describes overnight stay without fixed charge, donation to rescue service requested. Council parking order changes may affect this site; verify current signs, permission and fee. No external camping.",
+      "reportedOvernight": true,
+      "reportDate": "2026-07",
+      "priceBasis": "Reported parking charge",
+      "maxNights": 1
+    },
+    {
+      "checked": "2026-11-30",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "sourceLicence": "Location: OpenStreetMap contributors, ODbL. Independent tariff summary.",
+      "availability": "First come, first served; recheck current signs",
+      "tags": {
+        "maxlength": "8.5"
+      },
+      "facilities": [
+        "24-hour toilets",
+        "Drinking water",
+        "Waste disposal with restrictions"
+      ],
+      "id": "verified-silecroft-paid",
+      "name": "Silecroft Beach designated overnight bays",
+      "lat": 54.21853,
+      "lon": -3.35006,
+      "cost": 10,
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "source": "Whicham Parish Council",
+      "website": "https://whichamparishcouncil.org.uk/silecroft-beach-car-park/",
+      "locationSource": "https://www.openstreetmap.org/way/315095129",
+      "permission": "Advance booking and minimum payment compulsory: £10 October–April, £15 May–September. Five vehicles maximum; three nights maximum; arrive from 13:00, depart by noon; no BBQs or awnings.",
+      "priceBasis": "Mandatory seasonal nightly tariff",
+      "maxNights": 3,
+      "capacity": 5,
+      "conditional": true
     }
   ]
 };
