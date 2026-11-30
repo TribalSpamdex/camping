@@ -4782,7 +4782,13 @@ const ROAM_STOPS={
       "priceBasis": "Mandatory seasonal nightly tariff",
       "maxNights": 3,
       "capacity": 5,
-      "conditional": true
+      "conditional": true,
+      "seasonalCost": {
+        "summer": 15,
+        "winter": 10,
+        "startMonth": 5,
+        "endMonth": 9
+      }
     }
   ]
 };
