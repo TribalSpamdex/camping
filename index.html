@@ -222,6 +222,15 @@ html,body{background:#030507!important}body{font-variant-numeric:tabular-nums;-w
 .parkup-summary strong{font-size:20px;overflow-wrap:anywhere}.parkup-summary span{font-size:13px;color:#bac8dc;line-height:1.5}
 .parkup-report{padding:16px 0}.parkup-report strong{display:block;margin-top:8px;font-size:17px;overflow-wrap:anywhere}
 .parkup-evidence{display:inline-block;color:#c4d8f5;font-size:12px;line-height:1.5;border:1px solid #bed4f02b;border-radius:7px;padding:4px 8px}
+
+/* Result status and scan hierarchy: one destination, one card. */
+.result[data-roam-kind]{border-left:3px solid #527b9e!important}
+.result[data-roam-kind="confirmed"]{border-left-color:#b1d9fa!important}
+.result[data-roam-kind="flexible"],.result[data-roam-kind="partial"]{border-left-color:#c8a56e!important}
+.result[data-roam-kind] .eyebrow{letter-spacing:.65px;font-size:10px;line-height:1.45}
+.result[data-roam-kind] .result-detail{line-height:1.45;color:#c5d0df}
+.result[data-roam-kind] .meta{gap:5px;flex-wrap:wrap}
+.result[data-roam-kind]:focus-visible{outline:2px solid #a5d4ff;outline-offset:3px}
 </style></head><body><div id="app" class="app"></div><nav class="nav"><div class="navinner" id="nav"></div></nav><script src="./overnight-verified.js?v=1.1.26"></script><script src="./vanstops-index.js?v=1.1.26"></script><script src="./photo-data.js?v=1.1.26"></script><script src="./route-client.js?v=1.1.26"></script><script src="./roam-engine.js?v=1.1.26"></script><script src="./flexible-parkups.js?v=1.1.26"></script><script src="./vehicle-lookup.js?v=1.1.26"></script><script src="./catalogue-client.js?v=1.1.26"></script><script>
 'use strict';
 const VERSION='1.1.26',KEY='roamCampervanV01';
