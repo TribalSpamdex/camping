@@ -4673,6 +4673,32 @@
       "permissionSources": [
         "https://www.ukmotorhomes.net/index.php/uk-stopovers/uk-stopover-listings"
       ]
+    },
+    {
+      "id": "verified-castle-roy",
+      "name": "Castle Roy Trust parking, Nethy Bridge",
+      "lat": 57.27645,
+      "lon": -3.64921,
+      "cost": 0,
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "source": "Castle Roy Trust",
+      "website": "https://castleroy.org.uk/overnight-parking/",
+      "locationSource": "https://www.geograph.org.uk/photo/8272656",
+      "permissionSources": [
+        "https://www.visitcairngorms.com/campervan-parking-in-the-cairngorms/"
+      ],
+      "permission": "Trust allows up to three overnight motorhomes and requests an unspecified donation. No fixed tariff published. No waste discharge. Check route weight limits, capacity and signs; use designated car park.",
+      "checked": "2026-11-30",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "priceBasis": "No fixed tariff published; donation requested",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independently recorded factual summary; location approximated from public geotagged car park photo",
+      "availability": "Check capacity and current terms; not reserved",
+      "coordinatePrecision": "Approximate car park location",
+      "capacity": 3
     }
   ]
 }
