@@ -1,0 +1,32 @@
+name: National stopover source and bulk intake audit
+on:
+  push:
+    branches: [roam-national-free-v1.1.19]
+    paths: ['.github/workflows/national-stopover-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  national:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node scripts/audit-national-rest-leads.cjs
+      - run: python scripts/stage-authorised-stopovers.py
+      - run: python scripts/discover-highways-sources.py
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: national-stopover-audit
+          path: |
+            evidence/uk-rest-leads.json
+            evidence/highways-source-discovery.json
+          if-no-files-found: error
