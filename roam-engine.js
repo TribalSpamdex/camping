@@ -149,6 +149,19 @@ function createRoamEngine(){
   return charge<=cap;
  }
 
+
+ // Private imports are reports, never verified permission. Ignore imported trust
+ // flags, tariffs, URLs and any embedded markup. The user declares the file category.
+ function importReports(input,category,source){
+  if(!Array.isArray(input)||input.length>2500||!['lead','overnight','free'].includes(category))throw Error('Import up to 2,500 named waypoints at a time');
+  source=cleanName(source).slice(0,80);if(!source)throw Error('Enter the source of this file');
+  const seen=new Map();
+  for(const x of input){if(!x||typeof x!=='object'||!coord(x)||x.lat<49||x.lat>61||x.lon<-9||x.lon>3)continue;const name=cleanName(x.name);if(!name)continue;const lat=Math.round(+x.lat*100000)/100000,lon=Math.round(+x.lon*100000)/100000,id='import-'+lat.toFixed(5)+','+lon.toFixed(5);if(seen.has(id))continue;
+   seen.set(id,{id,name,lat,lon,source,category,kind:'Imported stopover report',cost:category==='free'?0:null,reportedOvernight:category!=='lead',permission:'Imported report; check current signs, owner permission and cost',evidence:category==='lead'?'lead':'community',tags:{},facilities:[]});
+  }
+  if(!seen.size)throw Error('No valid named UK waypoints');return [...seen.values()];
+ }
+
  function directoryMatches(directory,place,leads,limit=8){
   const names=new Set(leads.map(x=>normalizeName(x.name)).filter(n=>n.length>=12&&n.split(' ').length>=2&&!/^(unnamed|car park|parking|layby|rest area|off road|woodland parking)/.test(n)));
   const keys=[normalizeName(place?.name),normalizeName(place?.county)].filter(n=>n.length>=4);
@@ -156,7 +169,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
