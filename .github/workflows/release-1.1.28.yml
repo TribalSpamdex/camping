@@ -88,3 +88,5 @@ jobs:
             evidence/*.png
 
 # Includes compact night actions, simpler results, shopping, reset and bounded search waits.
+
+# Revalidate after synchronizing browser navigation in reset tests.
