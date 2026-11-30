@@ -205,6 +205,31 @@ function createRoamEngine(){
   return {record,stops:[record,...previous.filter(y=>y!==old&&y.roamId!==roamId)]};
  }
 
+ // Local personal map and historical import. A visit alone is not permission.
+ function personalPins(stops,visited,destinations,today){
+  const out=[],seen=new Set();
+  for(const x of stops){if(!coord(x))continue;const key='stop:'+pointKey(x);if(seen.has(key))continue;seen.add(key);
+   const known=x.permission==='Permission confirmed at time of visit'&&validDate(x.checked)&&validDate(today)&&x.checked<=today&&Date.parse(today)-Date.parse(x.checked)<=(x.refreshDays||365)*86400000;
+   const category=x.permission==='Not permitted'?'restricted':known&&price(x.cost)===0?'free':known&&price(x.cost)>0?'paid':'saved';
+   out.push({id:key,name:cleanName(x.name)||'Saved stop',lat:+x.lat,lon:+x.lon,category,visited:x.visited===true||x.permission==='Previously used, recheck'||x.permission==='Permission confirmed at time of visit',date:x.checked||x.visitDate||x.added||'',cost:price(x.cost),notes:String(x.notes||'').slice(0,1000)});
+  }
+  for(const v of visited){const x=destinations.find(d=>d.id===v.id);if(!coord(x)||seen.has('destination:'+x.id))continue;seen.add('destination:'+x.id);out.push({id:'destination:'+x.id,name:x.name,lat:+x.lat,lon:+x.lon,category:'destination',visited:true,date:v.date||'',destId:x.id});}
+  return out;
+ }
+ function importStayHistory(input,previous,today){
+  if(!Array.isArray(input)||!input.length||input.length>1000||!validDate(today))throw Error('Select a JSON list of 1 to 1,000 personal stays');
+  let stops=previous.slice(),added=0,skipped=0;
+  for(const x of input){
+   if(!x||!coord(x)||x.lat<49||x.lat>61||x.lon<-9||x.lon>3||!cleanName(x.name)){skipped++;continue;}
+   if(stops.some(y=>coord(y)&&distance(x,y)<.1)){skipped++;continue;}
+   const visitDate=validDate(x.visitDate)&&x.visitDate<=today?x.visitDate:'',checked=validDate(x.checked)&&x.checked<=today?x.checked:'',proof=String(x.verificationNotes||'').trim().slice(0,1000),cost=price(x.cost);
+   const verified=x.permissionConfirmed===true&&!!checked&&proof.length>=8&&cost!==null;
+   stops.unshift({name:cleanName(x.name),lat:+x.lat,lon:+x.lon,roamId:'personal-history-'+Number(x.lat).toFixed(5)+','+Number(x.lon).toFixed(5),visited:true,visitDate,added:today,cost,permission:verified?'Permission confirmed at time of visit':'Previously used, recheck',notes:[String(x.notes||'').trim().slice(0,1000),proof].filter(Boolean).join('\n'),...(verified?{checked,refreshDays:365,verificationMethod:'Personal historical permission and tariff check',verificationNotes:proof}:{}),tags:{}});
+   added++;
+  }
+  return {stops,added,skipped};
+ }
+
  function directoryMatches(directory,place,leads,limit=8){
   const names=new Set(leads.map(x=>normalizeName(x.name)).filter(n=>n.length>=12&&n.split(' ').length>=2&&!/^(unnamed|car park|parking|layby|rest area|off road|woodland parking)/.test(n)));
   const keys=[normalizeName(place?.name),normalizeName(place?.county)].filter(n=>n.length>=4);
@@ -212,7 +237,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
