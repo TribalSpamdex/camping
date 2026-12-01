@@ -62,3 +62,15 @@ assert.equal(match(fixture,'Toyota','Alhpard',2003).length,3);assert.ok(nodes.ap
 assert.ok(match(fixture,'Toyota','Alphard',2003)[0].label.startsWith('2003 Alphard'));assert.equal(typeof ctx.roamFindTrips,'function');
 
 assert.ok(fs.readFileSync('index.html','utf8').includes('p.plan.every(n=>n.stop)'));assert.ok(fs.readFileSync('index.html','utf8').includes('Change overnight stop · free &amp; campsites'));
+
+// Regression: a 157-mile trip must not select a park-up 12 miles from home.
+test('long first evening makes meaningful progress towards the destination',()=>{
+ const origin={lat:51,lon:-4},target={lat:52.8,lon:-4},mk=(id,lat)=>({id,name:id,lat,lon:-4,evidence:'official',kind:'Overnight parking',cost:0,tags:{}}),nearHome=mk('near-home',51.14),onRoute=mk('on-route',52.18),nearTarget=mk('near-target',52.65),settings={...s,stopRadius:30},filters={...f,fridayMax:120,maxDistance:200};
+ assert.equal(E.choose([nearHome,onRoute],origin,target,[dt],filters,settings)[0].stop?.id,'on-route');
+ assert.equal(E.choose([nearHome],origin,target,[dt],filters,settings)[0].stop,null);
+ assert.equal(E.choose([nearHome,onRoute,nearTarget],origin,target,[dt],{...filters,fridayMax:200},settings)[0].stop?.id,'near-target');
+ assert.equal(E.choose([nearHome],origin,target,[dt],{...filters,fridayMax:15},settings)[0].stop?.id,'near-home');
+ assert.equal(E.overnightPosition(157,12,145,120,30,true),false);
+ assert.equal(E.overnightPosition(157,115,42,120,30,true),true);
+ assert.equal(E.overnightPosition(157,130,27,120,30,true),false);
+});

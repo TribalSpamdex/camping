@@ -9,6 +9,19 @@ function createRoamEngine(){
  function road(a,b){if(!coord(a)||!coord(b))return Infinity;const cached=routes.get(pointKey(a)+'|'+pointKey(b));if(cached!==undefined)return cached;
   const cross=(a.lat<51.4&&a.lon< -2.9&&b.lat>51.5&&b.lon< -2.9)||(b.lat<51.4&&b.lon< -2.9&&a.lat>51.5&&a.lon< -2.9);
   const bridge={lat:51.60,lon:-2.62};return (cross?distance(a,bridge)+distance(bridge,b):distance(a,b))*1.27;}
+ // For longer trips, use most of the allowed first-evening drive rather than
+ // sleeping near home. Short trips and deliberately short evening caps stay flexible.
+ function overnightPosition(base,to,near,limit,radius,first){
+  if(![base,to,near,radius].every(Number.isFinite))return false;
+  if(!first)return near<=radius;
+  if(to>limit+.001)return false;
+  const target=Math.min(base,limit),progress=base-near;
+  if(target>=60&&progress<target-Math.min(30,target*.35))return false;
+  return near<=radius||base>limit&&to>0&&near<base&&Math.max(0,to+near-base)<=Math.min(25,radius);
+ }
+ function overnightProgressPenalty(base,near,limit,first){
+  return first?Math.max(0,Math.min(base,limit)-(base-near))*2:0;
+ }
  const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T12:00:00Z').toISOString().slice(0,10)===v;
  function validTrip(f){return validDate(f.start)&&validDate(f.end)&&f.end>=f.start&&(Date.parse(f.end)-Date.parse(f.start))/86400000<=30;}
  // Calendar presets use the UK date even when the browser is abroad.
@@ -53,8 +66,8 @@ function createRoamEngine(){
     const x=pricedStop(raw,date);
     if(!((fits(x,s,date)&&match(x,mode,cap))||(allowDraft&&draftEligible(x,s,date,mode,cap,allowDraft==='price-check'))))continue;
     const to=road(prev,x),near=road(d,x),from=road(x,d),charge=nightCharge(x);
-    if(to>limit||!(near<=rad+(i===0?Math.max(0,homeToDest-limit):0)||(i===0&&homeToDest>limit&&to>0&&near<homeToDest&&Math.max(0,to+from-homeToDest)<=Math.min(25,rad))))continue;
-    ranked.push({x,charge,score:to+from-prevToDest+distance(d,x)*(i===0?.25:1)+(charge??0)*1.1+(evidence(x)?-30:45)+(charge===null?100:0)});
+    if(!overnightPosition(homeToDest,to,near,limit,rad,i===0))continue;
+    ranked.push({x,charge,score:to+from-prevToDest+distance(d,x)*(i===0?.25:1) +overnightProgressPenalty(homeToDest,near,limit,i===0)+(charge??0)*1.1+(evidence(x)?-30:45)+(charge===null?100:0)});
    }
    ranked.sort((a,b)=>a.score-b.score);
    let next=[];
@@ -148,8 +161,8 @@ function createRoamEngine(){
    const to=road(origin,x),near=road(d,x);
    if(first&&to>maxFirst+.01)continue;
    const detour=Math.max(0,to+road(x,d)-base);
-   if(near>radius&&(!first||base<=maxFirst||to<=0||near>=base||detour>Math.min(25,radius)))continue;
-   const score=(freeTag?0:charge===null?28:15)+(explicit?0:15)+(x.conditional?12:0)+(first?detour+to*.05:near);
+   if(!overnightPosition(base,first?to:near,near,maxFirst,radius,first))continue;
+   const score=(freeTag?0:charge===null?28:15)+(explicit?0:15)+(x.conditional?12:0)+(first?detour+overnightProgressPenalty(base,near,maxFirst,true):near);
    found.push({...x,freeTag,explicit,near,fromHome:to,detour,score,chargeHint:charge,verified:false});
   }
   found.sort((a,b)=>a.score-b.score||a.id.localeCompare(b.id));
@@ -224,7 +237,7 @@ function createRoamEngine(){
    if(!coord(x)||used.some(y=>y.id===x.id||distance(y,x)<.1))continue;
    if(!((fits(x,s,date)&&match(x,'free',cap))||draftEligible(x,s,date,'free',cap)))continue;
    const to=road(first?home:d,x),near=road(d,x);
-   if(to>limit||!(near<=rad+(first?Math.max(0,base-limit):0)||(first&&base>limit&&to>0&&near<base&&Math.max(0,to+near-base)<=Math.min(25,rad))))continue;
+   if(!overnightPosition(base,to,near,limit,rad,first))continue;
    eligible.push(x);
   }
   eligible.sort((a,b)=>Number(evidence(b))-Number(evidence(a))||distance(primary,a)-distance(primary,b)||String(a.id).localeCompare(String(b.id)));
@@ -332,7 +345,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {weekendDates,parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {overnightPosition,overnightProgressPenalty,weekendDates,parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;

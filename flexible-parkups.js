@@ -27,9 +27,9 @@ function createFlexibleParkups(E){
    if(!E.fits({ ...r, tags:r.tags||{} },settings,filters.start))continue;
    const near=E.road(d,r),to=E.road(home,r),detour=Math.max(0,to+near-base);
    if(first&&to>limit+.01)continue;
-   if(near>radius&&!(first&&base>limit&&to>0&&near<base&&detour<=Math.min(25,radius)))continue;
+   if(!E.overnightPosition(base,to,near,limit,radius,first))continue;
    const quality=r.status==='explicit_map_free_report'?0:r.parkingFeeReported===0&&r.observedOvernight?8:r.parkingFeeReported===0?18:r.status==='overnight_fee_unknown'?32:55;
-   out.push({...r,near,to,score:quality+(first?detour+to*.1:near)});
+   out.push({...r,near,to,score:quality+(first?detour+E.overnightProgressPenalty(base,near,limit,true):near)});
   }
   out.sort((a,b)=>a.score-b.score||a.id.localeCompare(b.id));
   const unique=[];for(const r of out){if(unique.some(x=>E.distance(x,r)<.10))continue;unique.push(r);if(unique.length>=Math.max(1,Math.min(30,Number(maxResults)||6)))break;}return unique;
