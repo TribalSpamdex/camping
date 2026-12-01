@@ -1,0 +1,36 @@
+name: Publish ROAM main
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'sw.js'
+      - 'version.json'
+      - '.github/workflows/publish-main.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+concurrency:
+  group: roam-main-publication
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Request Pages rebuild for current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify deployed shell matches this commit
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4; do
+            if python scripts/verify-live.py; then exit 0; fi
+          done
+          exit 1
