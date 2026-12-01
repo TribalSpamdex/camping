@@ -65,7 +65,7 @@ assert.ok(fs.readFileSync('index.html','utf8').includes('p.plan.every(n=>n.stop)
 
 // Regression: a 157-mile trip must not select a park-up 12 miles from home.
 test('long first evening makes meaningful progress towards the destination',()=>{
- const origin={lat:51,lon:-4},target={lat:52.8,lon:-4},mk=(id,lat)=>({id,name:id,lat,lon:-4,evidence:'official',kind:'Overnight parking',cost:0,tags:{}}),nearHome=mk('near-home',51.14),onRoute=mk('on-route',52.18),nearTarget=mk('near-target',52.65),settings={...s,stopRadius:30},filters={...f,fridayMax:120,maxDistance:200};
+ const origin={lat:51,lon:-2},target={lat:52.8,lon:-2},mk=(id,lat)=>({id,name:id,lat,lon:-2,evidence:'official',kind:'Overnight parking',cost:0,tags:{}}),nearHome=mk('near-home',51.14),onRoute=mk('on-route',52.18),nearTarget=mk('near-target',52.65),settings={...s,stopRadius:30},filters={...f,fridayMax:120,maxDistance:200};
  assert.equal(E.choose([nearHome,onRoute],origin,target,[dt],filters,settings)[0].stop?.id,'on-route');
  assert.equal(E.choose([nearHome],origin,target,[dt],filters,settings)[0].stop,null);
  assert.equal(E.choose([nearHome,onRoute,nearTarget],origin,target,[dt],{...filters,fridayMax:200},settings)[0].stop?.id,'near-target');
