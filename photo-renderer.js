@@ -49,8 +49,8 @@
   function credits(choice){
     if(choice.illustration)return 'Illustration · no photograph available';
     const l=label(choice);
-    return '<span class="photo-label">'+(l?escape(l)+' · ':'')+escape(choice.subject)+'</span>'+
-      '<a href="'+escape(choice.source)+'" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()" target="_blank" rel="noopener">'+escape(choice.author)+'</a> · <a href="'+escape(choice.licenceUrl)+'" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()" target="_blank" rel="noopener">'+escape(choice.licence)+'</a> · '+escape(choice.changes);
+    return (l?'<span class="photo-label">'+escape(l)+' · '+escape(choice.subject)+'</span>':'')+
+      '<details class="photo-attribution" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"><summary>Photo credits</summary><div class="photo-credit-detail">'+escape(choice.subject)+'<br><a href="'+escape(choice.source)+'" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()" target="_blank" rel="noopener">'+escape(choice.author)+'</a> · <a href="'+escape(choice.licenceUrl)+'" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()" target="_blank" rel="noopener">'+escape(choice.licence)+'</a> · '+escape(choice.changes)+'</div></details>';
   }
   function markup(d,records,cover=false){
     const options=chain(d,records,cover), first=options[0];

@@ -3,11 +3,11 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),
 const root=process.cwd(),baseline=process.env.ROAM_PHOTO_BASELINE||'/photo-baseline',results=[];
 const manifest=JSON.parse(fs.readFileSync('photos/cache-manifest.json'));
 const version=JSON.parse(fs.readFileSync('version.json')).version;
-let serving=root,failPath=null,corrupt=false;
+let serving=root,failPath=null,corrupt=false,failRequests=0;
 const server=http.createServer((req,res)=>{try{
  const rel=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html',file=path.resolve(serving,rel);
  if(!file.startsWith(serving+path.sep)||!fs.statSync(file).isFile())throw Error('Missing');
- if(rel===failPath){res.writeHead(corrupt?200:404,{'Content-Type':'image/webp'});return res.end(corrupt?'not a WebP':'');}
+ if(rel===failPath){failRequests++;res.writeHead(corrupt?200:404,{'Content-Type':'image/webp'});return res.end(corrupt?'not a WebP':'');}
  const type=file.endsWith('.webp')?'image/webp':file.endsWith('.js')?'application/javascript':file.endsWith('.json')?'application/json':file.endsWith('.css')?'text/css':'text/html';
  res.setHeader('Content-Type',type);res.setHeader('Cache-Control','no-store');res.end(fs.readFileSync(file));
 }catch{res.writeHead(404);res.end();}});
@@ -47,12 +47,16 @@ async function imageReady(p,selector='figure.place-photo img'){
  await p.setViewportSize({width:393,height:852});await p.screenshot({path:'evidence/photo-saved-'+name+'.png',fullPage:true});record(name,'saved destination photographs fit five mobile/tablet widths');
  const direct=await p.evaluate(()=>ROAM_PHOTOS.d3.card.path);
  for(const bad of [false,true]){
-  failPath=direct;corrupt=bad;await p.evaluate(()=>{go('saved');});
-  await p.waitForFunction(()=>{const f=document.querySelector('figure.place-photo');return f?.dataset.photoIndex!=='0'&&f?.querySelector('img').complete&&f?.querySelector('img').naturalWidth>0;});
-  const x=await p.evaluate(()=>{const f=document.querySelector('figure.place-photo'),i=f.querySelector('img'),choices=JSON.parse(f.dataset.photoChain),choice=choices[Number(f.dataset.photoIndex)];return {alt:i.alt,expected:choice.subject,credit:f.querySelector('figcaption').textContent,source:choice.source};});
-  A.equal(x.alt,x.expected);A.match(x.credit,/Representative image/);
-  record(name,bad?'corrupt image switches both photograph and credits':'404 switches both photograph and credits');
-  failPath=null;
+  failPath=direct;corrupt=bad;failRequests=0;
+  const [faultContext,faultPage]=await fixture(browser,{serviceWorkers:'block'});
+  try{
+   await faultPage.goto(url);
+   await faultPage.evaluate(()=>go('saved'));
+   await faultPage.waitForFunction(()=>{const f=document.querySelector('figure.place-photo');return f?.dataset.photoIndex!=='0'&&f?.querySelector('img').complete&&f?.querySelector('img').naturalWidth>0;});
+   const x=await faultPage.evaluate(()=>{const f=document.querySelector('figure.place-photo'),i=f.querySelector('img'),choices=JSON.parse(f.dataset.photoChain),choice=choices[Number(f.dataset.photoIndex)];return {alt:i.alt,expected:choice.subject,credit:f.querySelector('figcaption').textContent,source:choice.source};});
+   A.ok(failRequests>0,'fault fixture must actually serve a failed image');A.equal(x.alt,x.expected);A.match(x.credit,/Representative image/);
+   record(name,bad?'corrupt image switches both photograph and credits':'404 switches both photograph and credits');
+  }finally{await faultContext.close();failPath=null;}
  }
  await p.evaluate(()=>{go('saved');const i=document.querySelector('figure.place-photo img');i.remove();RoamPhotography.fail(i);});
  A.deepEqual(externalImages,[]);A.deepEqual(errors,[]);record(name,'no external image requests and detached handler is safe');await c.close();

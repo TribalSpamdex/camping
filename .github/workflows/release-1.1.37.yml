@@ -132,3 +132,5 @@ jobs:
             evidence/*.png
 
 # The workflow cannot publish a candidate that fails any photo or prior release gate.
+
+# Retry 2: independent fresh-context fault fixtures, compact accessible attribution and cache hash checks.
