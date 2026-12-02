@@ -34,11 +34,11 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: roam-photo-review-candidates
-          run-id: 46861082808
+          run-id: 46862677924
           github-token: ${{ github.token }}
           path: evidence
       - name: Acquire candidates and visual review sheets
-        run: python scripts/collect-photo-candidates.py
+        run: python scripts/collect-photo-candidates.py --scenic
       - name: Confirm production assets unchanged
         if: always()
         run: git diff --exit-code -- index.html sw.js version.json photo-data.js photo-data.json
