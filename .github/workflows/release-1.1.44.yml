@@ -131,3 +131,5 @@ jobs:
             scripts/destination-visit-review.json
 
 # Rerun after correcting the version expectations in the actual prior-release upgrade fixture.
+
+# Rerun all release gates after replacing obsolete banner expectations with the approved clean UI and preserving overnight evidence checks.
