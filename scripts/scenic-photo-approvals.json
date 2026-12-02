@@ -1,0 +1,77 @@
+{
+  "run": 46891645812,
+  "artifact": 15609362595,
+  "reviewDate": "2026-12-02",
+  "approved": {
+    "d104": {
+      "preview": "previews/d104-2.webp",
+      "previewSha256": "e0935daf9cc9124f816f757dbd9c3cecb57e9426cadb001ec4ca84bd9deeabb2",
+      "file": "File:Pembrokeshire Coast National Park 06.jpg",
+      "subject": "Marloes Sands from the cliffs above the beach",
+      "precision": "place"
+    },
+    "d105": {
+      "preview": "previews/d105-1.webp",
+      "previewSha256": "c1d2e3c718343b85a8f2a824085669a457532ec00a84e80c8849430390bdd90a",
+      "file": "File:Martin's Haven - geograph.org.uk - 185040.jpg",
+      "subject": "Martin's Haven cove and boat landing",
+      "precision": "place"
+    },
+    "d106": {
+      "preview": "previews/d106-4.webp",
+      "previewSha256": "4c110acb60217f21f1310c165be31865641dac23cf2bb0ae2643ae2e7a24f821",
+      "file": "File:Newgale Sands - geograph.org.uk - 3160315.jpg",
+      "subject": "Newgale Sands and the coastal landscape",
+      "precision": "place"
+    },
+    "d107": {
+      "preview": "previews/d107-1.webp",
+      "previewSha256": "5776176f54eb78a2123303e54064eb54726d32959732ae8197984f9ff0afaf81",
+      "file": "File:Porth Mawr (Whitesands Bay) near Tyddewi (St David's), Sir Benfro, Cymru, Wales 15.jpg",
+      "subject": "Whitesands Bay near St Davids",
+      "precision": "place"
+    },
+    "d108": {
+      "preview": "previews/d108-1.webp",
+      "previewSha256": "8a4a9ecdff8145035f4656842b4e430eb6c4cc051b0f8ebae82d019fd8acd3c1",
+      "file": "File:Manorbier Beach - geograph.org.uk - 3149566.jpg",
+      "subject": "Manorbier Beach and the bay",
+      "precision": "place"
+    },
+    "d109": {
+      "preview": "previews/d109-1.webp",
+      "previewSha256": "4f12f4e25e6299ee09fd51d42620dbf736418bd4300ed88fd8ed893150ffb203",
+      "file": "File:Beach, West Angle Bay - geograph.org.uk - 3830202.jpg",
+      "subject": "Beach at West Angle Bay",
+      "precision": "place"
+    },
+    "d110": {
+      "preview": "previews/d110-2.webp",
+      "previewSha256": "3c776420e2e3a6cc6b261f48ec0f307cacad9635c91aa3aaf0b7e02920912950",
+      "file": "File:Coed y Brenin forest track - geograph.org.uk - 1232975.jpg",
+      "subject": "Coed y Brenin forest track and surrounding hills",
+      "precision": "place"
+    },
+    "d111": {
+      "preview": "previews/d111-1.webp",
+      "previewSha256": "3b4920859ef7a3cc3ea3ff2f00da380ec62dd64069e1702808e5ccb78abee934",
+      "file": "File:Ham Wall reedbeds.jpg",
+      "subject": "Reedbeds and open water at Ham Wall nature reserve",
+      "precision": "place"
+    },
+    "d112": {
+      "preview": "previews/d112-4.webp",
+      "previewSha256": "c9c47e98b5e6d3ac1d92beeb5dd56745b930121b85d98f69752f4d0db07bc59f",
+      "file": "File:Birch trees, on Aylesbeare Common - geograph.org.uk - 1130119.jpg",
+      "subject": "Birch trees on Aylesbeare Common heathland",
+      "precision": "place"
+    },
+    "d113": {
+      "preview": "previews/d113-1.webp",
+      "previewSha256": "217953dcedb1617f390c148ee219170ac60975679ffe6df45daeb9ae7138fa26",
+      "file": "File:Poppit Sands - geograph.org.uk - 4779102.jpg",
+      "subject": "Poppit Sands beach and estuary",
+      "precision": "place"
+    }
+  }
+}
