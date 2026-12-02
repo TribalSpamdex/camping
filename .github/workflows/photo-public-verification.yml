@@ -1,0 +1,34 @@
+name: Verify deployed V1.1.37 exact public bytes
+on:
+  push:
+    branches: [audit/v1.1.37-public-verification]
+    paths: ['.github/workflows/photo-public-verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d3c37e267c8950a912f3fa7096af1e05a9ce25b4
+          fetch-depth: 0
+      - name: Verify every published byte against the tested release
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "d3c37e267c8950a912f3fa7096af1e05a9ce25b4"
+          test "$(git rev-parse HEAD)" = "d3c37e267c8950a912f3fa7096af1e05a9ce25b4"
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('scripts/verify-live.py')
+          s=p.read_text().replace("'--max-time', '20',", "'--retry', '4', '--retry-all-errors', '--retry-delay', '1', '--max-time', '20',")
+          assert "'--retry-all-errors'" in s
+          exec(compile(s,str(p),'exec'))
+          PY
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "d3c37e267c8950a912f3fa7096af1e05a9ce25b4"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roam-v1.1.37-deployment-hashes
+          path: evidence/deployed-hashes.json
