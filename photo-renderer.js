@@ -49,7 +49,7 @@
   function credits(choice){
     if(choice.illustration)return 'Illustration · no photograph available';
     const l=label(choice);
-    return (l?'<span class="photo-label">'+escape(l)+' · '+escape(choice.subject)+'</span>':'')+
+    return '<span class="photo-label">'+(l?escape(l)+' · ':'')+escape(choice.subject)+'</span>'+
       '<a href="'+escape(choice.source)+'" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()" target="_blank" rel="noopener">'+escape(choice.author)+'</a> · <a href="'+escape(choice.licenceUrl)+'" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()" target="_blank" rel="noopener">'+escape(choice.licence)+'</a> · '+escape(choice.changes);
   }
   function markup(d,records,cover=false){
