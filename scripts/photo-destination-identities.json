@@ -726,5 +726,75 @@
     "county": "Pembrokeshire",
     "lat": 52.0196,
     "lon": -4.8258
+  },
+  {
+    "id": "d104",
+    "place": "Marloes Sands",
+    "county": "Pembrokeshire",
+    "lat": 51.728876,
+    "lon": -5.216809
+  },
+  {
+    "id": "d105",
+    "place": "Martin's Haven",
+    "county": "Pembrokeshire",
+    "lat": 51.734443,
+    "lon": -5.243279
+  },
+  {
+    "id": "d106",
+    "place": "Newgale Beach",
+    "county": "Pembrokeshire",
+    "lat": 51.852842,
+    "lon": -5.122531
+  },
+  {
+    "id": "d107",
+    "place": "Whitesands Bay",
+    "county": "Pembrokeshire",
+    "lat": 51.896725,
+    "lon": -5.294217
+  },
+  {
+    "id": "d108",
+    "place": "Manorbier Beach",
+    "county": "Pembrokeshire",
+    "lat": 51.639589,
+    "lon": -4.805743
+  },
+  {
+    "id": "d109",
+    "place": "West Angle Bay",
+    "county": "Pembrokeshire",
+    "lat": 51.685971,
+    "lon": -5.106684
+  },
+  {
+    "id": "d110",
+    "place": "Coed y Brenin",
+    "county": "Gwynedd",
+    "lat": 52.824018,
+    "lon": -3.895876
+  },
+  {
+    "id": "d111",
+    "place": "Ham Wall",
+    "county": "Somerset",
+    "lat": 51.152443,
+    "lon": -2.788407
+  },
+  {
+    "id": "d112",
+    "place": "Aylesbeare Common",
+    "county": "Devon",
+    "lat": 50.699712,
+    "lon": -3.337343
+  },
+  {
+    "id": "d113",
+    "place": "Poppit Sands",
+    "county": "Pembrokeshire",
+    "lat": 52.104346,
+    "lon": -4.699021
   }
 ]

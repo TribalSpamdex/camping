@@ -2494,5 +2494,245 @@
       "bytes": 47906,
       "sha256": "d6d9a8bfd96ca4818f405098018af0a1eecf6e5c81bc3699da2092cd465cdf2c"
     }
+  },
+  "d104": {
+    "assetId": "asset-e0935daf9cc9124f816f757d",
+    "subject": "Marloes Sands from the cliffs above the beach",
+    "file": "File:Pembrokeshire Coast National Park 06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pembrokeshire_Coast_National_Park_06.jpg",
+    "author": "Manfred Heyde",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/6f308e8ecd605712afba9315-card.webp",
+      "width": 360,
+      "height": 232,
+      "bytes": 23168,
+      "sha256": "6f308e8ecd605712afba9315d5c7559520127d99d40470b981ffb9909ba09ab2"
+    },
+    "detail": {
+      "path": "photos/1088acb3d5331b8c16c981b4-detail.webp",
+      "width": 800,
+      "height": 516,
+      "bytes": 122806,
+      "sha256": "1088acb3d5331b8c16c981b4a77b2e001fac9606698344150f6bfa1d8fb95567"
+    }
+  },
+  "d105": {
+    "assetId": "asset-c1d2e3c718343b85a8f2a824",
+    "subject": "Martin's Haven cove and boat landing",
+    "file": "File:Martin's Haven - geograph.org.uk - 185040.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Martin%27s_Haven_-_geograph.org.uk_-_185040.jpg",
+    "author": "Bob Jones",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/03f43eba0d4f177086f40e43-card.webp",
+      "width": 360,
+      "height": 266,
+      "bytes": 12102,
+      "sha256": "03f43eba0d4f177086f40e43f000b490edfd88905a1b206db424f6148cefc5c2"
+    },
+    "detail": {
+      "path": "photos/279af2a567be2ba69ba61ee9-detail.webp",
+      "width": 640,
+      "height": 472,
+      "bytes": 38300,
+      "sha256": "279af2a567be2ba69ba61ee95161b8be7ed1589696c4dd1dc878c15c1fc71b17"
+    }
+  },
+  "d106": {
+    "assetId": "asset-4c110acb60217f21f1310c16",
+    "subject": "Newgale Sands and the coastal landscape",
+    "file": "File:Newgale Sands - geograph.org.uk - 3160315.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Newgale_Sands_-_geograph.org.uk_-_3160315.jpg",
+    "author": "Oliver Dixon",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/253869f21cd1e6ea8fc8c49a-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 23188,
+      "sha256": "253869f21cd1e6ea8fc8c49a6d2fe6014983233f116f633b33957251c81d0694"
+    },
+    "detail": {
+      "path": "photos/a2e15a6fde87bfa1ea84188d-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 60442,
+      "sha256": "a2e15a6fde87bfa1ea84188d4e04343a37e7589b79444232becec9d553340060"
+    }
+  },
+  "d107": {
+    "assetId": "asset-5776176f54eb78a2123303e5",
+    "subject": "Whitesands Bay near St Davids",
+    "file": "File:Porth Mawr (Whitesands Bay) near Tyddewi (St David's), Sir Benfro, Cymru, Wales 15.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Porth_Mawr_(Whitesands_Bay)_near_Tyddewi_(St_David%27s),_Sir_Benfro,_Cymru,_Wales_15.jpg",
+    "author": "Llywelyn2000",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/8a5c96a01ef8ddf5804aef98-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 18668,
+      "sha256": "8a5c96a01ef8ddf5804aef982bfbd03bc5a129f3c0f76bd332199549615d5871"
+    },
+    "detail": {
+      "path": "photos/3edace9999b33c5bd4991bb9-detail.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 84380,
+      "sha256": "3edace9999b33c5bd4991bb9991a1d6bc7fbe7f788799534c39332496f02250a"
+    }
+  },
+  "d108": {
+    "assetId": "asset-8a4a9ecdff8145035f465684",
+    "subject": "Manorbier Beach and the bay",
+    "file": "File:Manorbier Beach - geograph.org.uk - 3149566.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Manorbier_Beach_-_geograph.org.uk_-_3149566.jpg",
+    "author": "Pam Goodey",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/6668117a772edf1ff31353fc-card.webp",
+      "width": 360,
+      "height": 240,
+      "bytes": 15662,
+      "sha256": "6668117a772edf1ff31353fc2839e4739d4cc9f1356882ffd85b1449c1a7ae33"
+    },
+    "detail": {
+      "path": "photos/f2ccf1e4e41f215c3315dbcb-detail.webp",
+      "width": 800,
+      "height": 533,
+      "bytes": 73800,
+      "sha256": "f2ccf1e4e41f215c3315dbcbd9b1b5dce6bb2eb4a4d81f4eecf3eb4e9ba656c0"
+    }
+  },
+  "d109": {
+    "assetId": "asset-4f12f4e25e6299ee09fd51d4",
+    "subject": "Beach at West Angle Bay",
+    "file": "File:Beach, West Angle Bay - geograph.org.uk - 3830202.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Beach,_West_Angle_Bay_-_geograph.org.uk_-_3830202.jpg",
+    "author": "N Chadwick",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/b384c889aadd7c5768daada0-card.webp",
+      "width": 360,
+      "height": 242,
+      "bytes": 18688,
+      "sha256": "b384c889aadd7c5768daada07e76af45a63432397f6e7aa0960fc812d1cd8eed"
+    },
+    "detail": {
+      "path": "photos/7b67699f6b00c9893a41a6b7-detail.webp",
+      "width": 640,
+      "height": 430,
+      "bytes": 57346,
+      "sha256": "7b67699f6b00c9893a41a6b7829551d0cfec9ef75b256863d8f9fd7cce71cd4c"
+    }
+  },
+  "d110": {
+    "assetId": "asset-3c776420e2e3a6cc6b261f48",
+    "subject": "Coed y Brenin forest track and surrounding hills",
+    "file": "File:Coed y Brenin forest track - geograph.org.uk - 1232975.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Coed_y_Brenin_forest_track_-_geograph.org.uk_-_1232975.jpg",
+    "author": "Bryan Pready",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/0aa1a039e36eb3fc4207317a-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 17438,
+      "sha256": "0aa1a039e36eb3fc4207317a00338d8311cb6d136a19a1970d0e8f8756709d8f"
+    },
+    "detail": {
+      "path": "photos/aa7eb4f9afb73a8a42924469-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 46910,
+      "sha256": "aa7eb4f9afb73a8a42924469e22f506c55b0a7eaba5974575af5aa79e3d91e16"
+    }
+  },
+  "d111": {
+    "assetId": "asset-3b4920859ef7a3cc3ea3ff2f",
+    "subject": "Reedbeds and open water at Ham Wall nature reserve",
+    "file": "File:Ham Wall reedbeds.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ham_Wall_reedbeds.jpg",
+    "author": "Celuici",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/47b7bd103ac568623cd34f47-card.webp",
+      "width": 360,
+      "height": 240,
+      "bytes": 12584,
+      "sha256": "47b7bd103ac568623cd34f47355b8bd29729dbb7adbe172810f6d7d4207226e9"
+    },
+    "detail": {
+      "path": "photos/cdf45ef0b0004641a5c7a210-detail.webp",
+      "width": 800,
+      "height": 533,
+      "bytes": 66340,
+      "sha256": "cdf45ef0b0004641a5c7a2100c5c81b8b1c1f04800a176b4313fb90c74827524"
+    }
+  },
+  "d112": {
+    "assetId": "asset-c9c47e98b5e6d3ac1d92beeb",
+    "subject": "Birch trees on Aylesbeare Common heathland",
+    "file": "File:Birch trees, on Aylesbeare Common - geograph.org.uk - 1130119.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Birch_trees,_on_Aylesbeare_Common_-_geograph.org.uk_-_1130119.jpg",
+    "author": "Roger Cornfoot",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/f3d2c35fa2e51dedb29224bd-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 25454,
+      "sha256": "f3d2c35fa2e51dedb29224bd78f1fc24b87a49fa3ec8e6fa3dd5e95df84d4f05"
+    },
+    "detail": {
+      "path": "photos/7bf1344b6cb748c3d03eaf8f-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 82964,
+      "sha256": "7bf1344b6cb748c3d03eaf8f05b819f65dacf4d4baccefc0c436a7596aedd3bf"
+    }
+  },
+  "d113": {
+    "assetId": "asset-217953dcedb1617f390c148e",
+    "subject": "Poppit Sands beach and estuary",
+    "file": "File:Poppit Sands - geograph.org.uk - 4779102.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Poppit_Sands_-_geograph.org.uk_-_4779102.jpg",
+    "author": "Jonathan Thacker",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/b7a696b91372a45c53ff05bc-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 6208,
+      "sha256": "b7a696b91372a45c53ff05bccbd4f15c54a9b8b2673a45c71079fab3a079261f"
+    },
+    "detail": {
+      "path": "photos/4580776de132b80f0988ead3-detail.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 22158,
+      "sha256": "4580776de132b80f0988ead3849ccda01bf2c8a273b6f57bde06fc361c30e177"
+    }
   }
 }
