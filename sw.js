@@ -1,4 +1,4 @@
-const VERSION='1.1.41',CACHE='roam-shell-'+VERSION;
+const VERSION='1.1.42',CACHE='roam-shell-'+VERSION;
 const PHOTO_CACHE='roam-photographs-'+VERSION,PHOTO_LIMIT=15*1024*1024,PHOTO_COUNT=160;
 const photoPattern=/^photos\/[0-9a-f]{24}-(card|detail)\.webp$/;
 let photoManifestPromise=null,photoWrites=Promise.resolve();
