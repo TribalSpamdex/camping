@@ -8,7 +8,8 @@ r=log(loc,r.stops,'2026-12-01','12');A.equal(r.stops.length,1);A.equal(r.record.
 r=log(loc,r.stops,'2026-12-01','12','Updated notes');A.equal(r.record.stayHistory.length,2);A.equal(r.record.stayHistory[0].note,'Updated notes');
 r=log(loc,r.stops,'2026-11-29','');A.equal(r.record.lastPaid,12);A.equal(r.record.visitDate,'2026-12-01');A.equal(r.record.stayHistory[1].paid,null);
 let verified={...r.record,permission:'Permission confirmed at time of visit',checked:'2026-11-28',cost:0,verificationMethod:'sign checked'};
-let v=log(loc,[verified],now,'15');A.equal(v.record.cost,0);A.equal(v.record.checked,'2026-11-28');A.equal(v.record.lastPaid,15);A.equal(v.record.verificationMethod,'sign checked');
+let v=log(loc,[verified],now,'15');A.equal(v.record.cost,null);A.equal(v.record.checked,'2026-11-28');A.equal(v.record.lastPaid,15);A.equal(v.record.verificationMethod,'sign checked');A.equal(v.record.permission,'Previously used, recheck');A.equal(v.record.previousTariffCheck.cost,0);
+let same=log(loc,[verified],now,'0');A.equal(same.record.cost,0);A.equal(same.record.permission,'Permission confirmed at time of visit');
 let restricted=log(loc,[{...verified,permission:'Not permitted'}]);A.equal(restricted.record.permission,'Not permitted');
 let campsite=log({...loc,kind:'Campsite'},[],now,'0');A.equal(campsite.record.stayKind,'Campsite');A.equal(campsite.record.cost,null);
 A.throws(()=>log(loc,[],'2026-12-03','0'));A.throws(()=>log(loc,[],now,'-1'));A.throws(()=>log({...loc,lat:999},[]));

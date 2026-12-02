@@ -279,7 +279,7 @@ function createRoamEngine(){
   const old=nearby.find(y=>y.roamId&&y.permission==='Permission confirmed at time of visit')||nearby.find(y=>y.permission!=='Not permitted');
   const roamId=old?.roamId||'personal-confirmed-'+Number(x.lat).toFixed(5)+','+Number(x.lon).toFixed(5);
   const tags={};for(const k of ['maxheight','maxwidth','maxlength'])if(x.tags?.[k]!=null)tags[k]=x.tags[k];
-  const record={name:x.name,lat:+x.lat,lon:+x.lon,roamId,cost:0,permission:'Permission confirmed at time of visit',notes:[old?.notes,proof].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join('\n'),added:old?.added||date,checked:date,refreshDays:365,verificationMethod:'Personal overnight permission and zero-charge check',verificationNotes:proof,originalSource:x.source||'Overnight report',originalId:x.id,originalWebsite:x.website||'',kind:'Saved stop',tags,facilities:Array.isArray(x.facilities)?x.facilities.slice(0,20):[]};
+  const record={...(old?.stayHistory?{stayHistory:old.stayHistory,visited:true,visitDate:old.visitDate,lastPaid:old.lastPaid,sourceStopId:old.sourceStopId}:{}),name:x.name,lat:+x.lat,lon:+x.lon,roamId,cost:0,permission:'Permission confirmed at time of visit',notes:[old?.notes,proof].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join('\n'),added:old?.added||date,checked:date,refreshDays:365,verificationMethod:'Personal overnight permission and zero-charge check',verificationNotes:proof,originalSource:x.source||'Overnight report',originalId:x.id,originalWebsite:x.website||'',kind:'Saved stop',tags,facilities:Array.isArray(x.facilities)?x.facilities.slice(0,20):[]};
   for(const k of ['selfContained','maxWeight','closedMonths','closedWeekdays','closedJune','validFrom','validUntil','maxNights','noReturnHours','arrival','leave','bbq','optionalDonation'])if(x[k]!=null)record[k]=x[k];
   return {record,stops:[record,...previous.filter(y=>y!==old&&y.roamId!==roamId)]};
  }
@@ -290,7 +290,7 @@ function createRoamEngine(){
   for(const x of stops){if(!coord(x))continue;const key='stop:'+pointKey(x);if(seen.has(key))continue;seen.add(key);
    const known=x.permission==='Permission confirmed at time of visit'&&validDate(x.checked)&&validDate(today)&&x.checked<=today&&Date.parse(today)-Date.parse(x.checked)<=(x.refreshDays||365)*86400000;
    const category=x.permission==='Not permitted'?'restricted':known&&price(x.cost)===0?'free':known&&price(x.cost)>0?'paid':'saved';
-   out.push({id:key,name:cleanName(x.name)||'Saved stop',lat:+x.lat,lon:+x.lon,category,visited:x.visited===true||x.permission==='Previously used, recheck'||x.permission==='Permission confirmed at time of visit',date:x.visitDate||x.checked||x.added||'',cost:price(x.cost),notes:String(x.notes||'').slice(0,1000)});
+   out.push({id:key,name:cleanName(x.name)||'Saved stop',lat:+x.lat,lon:+x.lon,category,visited:x.visited===true||x.permission==='Previously used, recheck'||x.permission==='Permission confirmed at time of visit',date:x.visitDate||x.checked||x.added||'',cost:price(x.cost),lastPaid:price(x.lastPaid),visitCount:Array.isArray(x.stayHistory)?x.stayHistory.length:0,notes:String(x.notes||'').slice(0,1000)});
   }
   for(const v of visited){const x=destinations.find(d=>d.id===v.id);if(!coord(x)||seen.has('destination:'+x.id))continue;seen.add('destination:'+x.id);out.push({id:'destination:'+x.id,name:x.name,lat:+x.lat,lon:+x.lon,category:'destination',visited:true,date:v.date||'',destId:x.id});}
   return out;
@@ -319,10 +319,11 @@ function createRoamEngine(){
   const latest=stayHistory[0];
   const r={...(old||{name,lat:+location.lat,lon:+location.lon,roamId:'personal-stay-'+Number(location.lat).toFixed(5)+','+Number(location.lon).toFixed(5),added:today,cost:null,notes:'',tags:location.tags||{}}),
    permission,visited:true,visitDate:latest.date,stayHistory,stayKind:type,lastPaid:latest.paid,sourceStopId:old?.sourceStopId||sourceStopId};
+  if(old?.permission==='Permission confirmed at time of visit'&&validDate(old.checked)&&latest.date>=old.checked&&latest.paid!==null&&price(old.cost)!==null&&latest.paid!==price(old.cost)){r.previousTariffCheck={cost:old.cost,checked:old.checked,notes:old.verificationNotes||''};r.cost=null;if(r.permission!=='Not permitted')r.permission='Previously used, recheck';}
   if(location.requiredPurchase)r.requiredPurchase=true;
   if(location.hostTermsUnknown)r.hostTermsUnknown=true;
   const stops=previous.slice();if(index<0)stops.unshift(r);else stops[index]=r;
-  return {stops,record:r,added:index<0,updated:entries.has(date)};
+  return {stops,record:r,added:index<0};
  }
 
  function importStayHistory(input,previous,today){
