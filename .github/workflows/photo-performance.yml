@@ -1,0 +1,28 @@
+name: Independent V1.1.37 photo performance and cache audit
+on:
+  push:
+    branches: [audit/v1.1.37-photo-performance]
+    paths: ['.github/workflows/photo-performance.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p evidence ../photo-baseline
+          git archive e51f99dd46ccc562983383d80429ab531d6502f8 | tar -x -C ../photo-baseline
+          npm install --no-save playwright@1.62.1
+          docker run --rm --ipc=host --user "$(id -u):$(id -g)" -e HOME=/tmp -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright -v "$GITHUB_WORKSPACE:/work" -v "$GITHUB_WORKSPACE/../photo-baseline:/photo-baseline:ro" -w /work mcr.microsoft.com/playwright:v1.62.1-noble node scripts/test-photo-performance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roam-photo-performance-evidence
+          path: evidence/photo-*.*
