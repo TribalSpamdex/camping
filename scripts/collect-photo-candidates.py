@@ -52,6 +52,38 @@ ALIAS = {
     "Harlech Coast": "Harlech",
     "Newport, Pembrokeshire": "Newport, Pembrokeshire",
 }
+SCENIC = {
+    "d3": "Lynmouth harbour",
+    "d4": "Clovelly harbour",
+    "d5": "Dartmoor Haytor",
+    "d7": "Salcombe estuary",
+    "d9": "Beer beach Devon",
+    "d19": "Studland beach Dorset",
+    "d25": "Sgwd yr Eira waterfall",
+    "d31": "Barmouth estuary beach",
+    "d32": "Betws-y-Coed river bridge",
+    "d36": "Porlock Weir harbour",
+    "d38": "Forest of Dean woodland",
+    "d40": "River Wye valley Tintern",
+    "d41": "Cotswold Water Park lake",
+    "d42": "Malvern Hills Worcestershire Beacon",
+    "d47": "Glencoe Three Sisters",
+    "d49": "Skye Quiraing landscape",
+    "d51": "Morton Lochs Tentsmuir",
+    "d58": "Padstow harbour",
+    "d63": "Exmouth beach estuary",
+    "d64": "Budleigh Salterton beach",
+    "d66": "Tarr Steps bridge",
+    "d72": "Glencaple Nith estuary",
+    "d77": "North York Moors heather landscape",
+    "d84": "Holkham beach Norfolk",
+    "d85": "Happisburgh beach cliffs",
+    "d87": "Llyn Gwynant lake",
+    "d91": "Northumberland National Park Cheviot landscape",
+    "d94": "Dedham Vale river Stour photograph",
+    "d98": "Harlech beach dunes",
+    "d103": "Newport Pembrokeshire estuary beach",
+}
 LICENCE = re.compile(r"^(CC BY(?:-SA)? (?:1\.0|2\.0|2\.5|3\.0|4\.0)|CC0|CC0 1\.0|Public domain)$")
 INFO = "url|size|mime|extmetadata"
 
@@ -132,7 +164,7 @@ def file_page(file):
                iiprop=INFO, iiurlwidth=960).get("pages", [])
 
 
-def candidates(row, existing):
+def candidates(row, existing, scenic=False):
     name, county = row["place"], row["county"]
     article = ALIAS.get(name, name)
     found, errors = [], []
@@ -150,6 +182,12 @@ def candidates(row, existing):
             add(func(), method)
         except Exception as error:
             errors.append(dict(method=method, reason=str(error)))
+    if scenic:
+        query = SCENIC[row["id"]]
+        for q in (query, '"'+query.split(" ")[0]+'" '+ " ".join(query.split(" ")[1:])):
+            try_query("scenic search: "+q, lambda: api(COMMONS, action="query", generator="search", gsrsearch=q, gsrnamespace=6, gsrlimit=12, prop="imageinfo", iiprop=INFO, iiurlwidth=960).get("pages", []))
+        try_query("nearby geographic search", lambda: api(COMMONS, action="query", generator="geosearch", ggscoord=f'{row["lat"]}|{row["lon"]}', ggsradius=10000, ggsnamespace=6, ggslimit=15, prop="imageinfo", iiprop=INFO, iiurlwidth=960).get("pages", []))
+        return found[:12], errors
     if existing:
         try_query("existing record", lambda: file_page(existing["file"]))
     try:
@@ -220,6 +258,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default="evidence/photo-review")
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--scenic", action="store_true")
     args = parser.parse_args()
     output = ROOT / args.output
     directory = output / "previews"
@@ -234,25 +273,30 @@ def main():
         "destinations": {}, "baselineCount": len(rows)}
     for row in (rows[:args.limit] if args.limit else rows):
         key = row["id"]
+        if args.scenic and key not in SCENIC:
+            continue
         existing = manifest["destinations"].get(key)
-        if existing and existing["place"] == row["place"] and existing["county"] == row["county"]:
+        if not args.scenic and existing and existing["place"] == row["place"] and existing["county"] == row["county"]:
             if existing["candidates"] and all(
                 (output / c["preview"]).is_file()
                 and hashlib.sha256((output / c["preview"]).read_bytes()).hexdigest() == c["previewSha256"]
                 for c in existing["candidates"]):
                 continue
-        found, errors = candidates(row, records.get(key))
-        good = []
+        found, errors = candidates(row, records.get(key), args.scenic)
+        good = list(existing["candidates"]) if args.scenic and existing else []
+        original_count = len(good)
         for candidate in found:
             try:
+                if any(c["file"] == candidate["file"] for c in good):
+                    continue
                 preview(candidate, directory, f"{key}-{len(good) + 1}")
                 good.append(candidate)
             except Exception as error:
                 errors.append(dict(file=candidate["file"], reason=str(error)))
-            if len(good) >= 3:
+            if len(good) >= original_count + (4 if args.scenic else 3):
                 break
         manifest["destinations"][key] = dict(id=key, place=row["place"], county=row["county"],
-                                            candidates=good, rejected=errors)
+                                            candidates=good, rejected=(existing.get("rejected", []) if args.scenic and existing else []) + errors)
         write_json(path, manifest)
         print(key, row["place"], len(good), "unreviewed candidates", flush=True)
     contact_sheets(manifest, output)
