@@ -20,7 +20,8 @@ Read the latest conversation recovery covering the dark-blue redesign, failed up
 4. Update App refuses an older semantic version returned during publication/cache propagation, retaining the installed version and showing an explanation. Existing verified backup and atomic service-worker installation remain intact.
 5. Flexible itineraries showed activity controls but rejected every selection because validAlternative immediately returned false for them. Valid changes now work, including partial plans when the filled-night count is retained. Validation preserves selected nights, free-night rules, strict budget, cost and first-evening limits; Undo remains available.
 6. Main publication workflow now watches root HTML, JavaScript and JSON plus UK catalogue data, instead of only index.html/sw.js/version.json. Module/data-only updates no longer miss that explicit publication/verification workflow. GitHub Pages may independently build; this broadens the additional gate.
-7. New targeted browser regression runs in Chromium and WebKit in the release workflow. Version markers/cache and exact-version upgrade tests advanced together. No stopover data was added or relabelled.
+7. Corrected a stale benchmark that compared current route ranking with historical 1.1.24 ranking. Index parity now compares the same current algorithm with and without spatial pruning; historical coverage remains a separate before reference. Includes same-centre and fixed-origin comparisons. The first release attempt failed this old assertion and published nothing.
+8. New targeted browser regression runs in Chromium and WebKit in the release workflow. Version markers/cache and exact-version upgrade tests advanced together. No stopover data was added or relabelled.
 
 ## Verification provenance
 

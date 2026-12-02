@@ -88,4 +88,5 @@ jobs:
             evidence/*.log
             evidence/*.png
 
+# Benchmark compares current index and current full scan.
 # Existing release gates plus weather, downgrade and flexible-activity regressions.
