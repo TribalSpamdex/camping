@@ -1,5 +1,6 @@
 """Verify every committed image byte and its relation to the pinned reviewed artifact."""
 import hashlib
+import base64
 import json
 import re
 from pathlib import Path
@@ -51,6 +52,13 @@ for row in rows:
         assets[path]=a
 assert {p.name for p in (ROOT/"photos").glob("*.webp")}=={Path(p).name for p in assets}
 assert cache["assets"]=={p:v["bytes"] for p,v in assets.items()}
+bundle_source=(ROOT/"photo-fallbacks.js").read_text()
+bundle=json.loads(bundle_source.split("const ROAM_PHOTO_FALLBACKS=",1)[1].rstrip().removesuffix(";"))
+assert set(bundle)==set(cache["essential"])
+for name,data_url in bundle.items():
+    assert data_url.startswith("data:image/webp;base64,")
+    assert base64.b64decode(data_url.split(",",1)[1],validate=True)==(ROOT/name).read_bytes()
+assert len(bundle_source.encode())<512*1024
 assert all(records[k]["card"]["path"] in cache["essential"] and k in approvals["approved"] for k in cache["categories"].values())
 card=sum(a["bytes"] for p,a in assets.items() if p.endswith("-card.webp"))
 detail=sum(a["bytes"] for p,a in assets.items() if p.endswith("-detail.webp"))

@@ -89,6 +89,14 @@
     const index=Number(parent.dataset.photoIndex);
     if(!Array.isArray(choices)||!choices[index])return;
     if(parent.dataset.photoCachePending===String(index))return;
+    // The shell includes only the twelve small reviewed emergency photographs.
+    // This remains usable if WebKit's separate photo cache becomes unavailable.
+    if(index>0&&typeof ROAM_PHOTO_FALLBACKS!=='undefined'&&parent.dataset.photoEmbeddedTried!==String(index)){
+      const embedded=ROAM_PHOTO_FALLBACKS[choices[index].src.replace(/^\.\//,'')];
+      if(typeof embedded==='string'&&embedded.startsWith('data:image/webp;base64,')){
+        parent.dataset.photoEmbeddedTried=String(index);img.src=embedded;return;
+      }
+    }
     if(typeof navigator!=='undefined'&&navigator.serviceWorker?.controller&&typeof caches!=='undefined'&&parent.dataset.photoCacheTried!==String(index)&&!choices[index].illustration){
       parent.dataset.photoCacheTried=String(index);
       parent.dataset.photoCachePending=String(index);

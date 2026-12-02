@@ -49,11 +49,12 @@ jobs:
           python -m unittest discover -s scripts -p test_photo_inventory.py
           python -c "import json; a=json.load(open('scripts/photo-approvals.json')); assert a['reviewedRun']==46863163682 and a['reviewedArtifact']==15592619988"
           if test ! -f photos/cache-manifest.json; then python scripts/build-local-photos.py | tee evidence/photo-build.log; fi
+          python scripts/build-photo-fallbacks.py
           python scripts/verify-local-photos.py | tee evidence/photo-verify.log
           python scripts/photo_inventory.py > evidence/photo-final-inventory.json
           git config user.name 'ROAM release automation'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add photos photo-data.js photo-data.json
+          git add photos photo-data.js photo-data.json photo-fallbacks.js
           if ! git diff --cached --quiet; then
             git commit -m 'Build V1.1.37 reviewed local destination photographs'
           fi
@@ -116,7 +117,7 @@ jobs:
           test "$current" = "$BASELINE"
           git merge-base --is-ancestor "$current" HEAD
           test "$(git ls-remote origin refs/heads/dev/v1.1.37-destination-photography | cut -f1)" = "$(git rev-parse HEAD)"
-          git diff --exit-code -- index.html sw.js roam-engine.js route-client.js flexible-parkups.js flexible-rest-supplement.json catalogue-client.js on-road.js version.json photo-data.js photo-data.json photo-renderer.js photos
+          git diff --exit-code -- index.html sw.js roam-engine.js route-client.js flexible-parkups.js flexible-rest-supplement.json catalogue-client.js on-road.js version.json photo-data.js photo-data.json photo-renderer.js photo-fallbacks.js photos
           git push origin HEAD:refs/heads/main
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
         env:
@@ -143,3 +144,5 @@ jobs:
 # Retry 5: defend WebKit cached images with verified direct cache recovery and reconstructed cached responses.
 
 # Retry 6: verify the whole detail-photo fallback sequence, including smaller same-subject card before representative scenery.
+
+# Retry 7: deterministic shell-bundled emergency photographs, verified byte-for-byte against reviewed local assets.

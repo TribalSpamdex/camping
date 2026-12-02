@@ -23,7 +23,7 @@ if Path('uk-catalogue/manifest.json').exists():
     if tiles:
         FILES.extend('uk-catalogue/'+tiles[i]['path'] for i in sorted({0,len(tiles)//4,len(tiles)//2,3*len(tiles)//4,len(tiles)-1}))
 if Path('photos/cache-manifest.json').exists():
-    FILES.extend(['photo-data.json','photo-renderer.js','photos/cache-manifest.json','photos/licences.json'])
+    FILES.extend(['photo-data.json','photo-renderer.js','photo-fallbacks.js','photos/cache-manifest.json','photos/licences.json'])
     photo_assets = json.loads(Path('photos/cache-manifest.json').read_text())['assets']
     FILES.extend(sorted(photo_assets))
 version = json.loads(Path('version.json').read_text())['version']
