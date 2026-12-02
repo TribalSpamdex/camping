@@ -13,7 +13,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       BASELINE: ebc30dc7ced45f90c4831c1c8a630fc02339292a
     steps:
@@ -55,8 +55,12 @@ jobs:
           node --test scripts/test-on-road.cjs | tee evidence/on-road.log
       - run: npm install --no-save playwright@1.62.1
       - name: Install browser system dependencies
-        timeout-minutes: 5
-        run: npx playwright install-deps chromium webkit
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          # Avoid the intermittent EC2 regional Ubuntu mirror stalls.
+          sudo sed -i -E 's@https?://[a-z0-9.-]+\.ec2\.archive\.ubuntu\.com/ubuntu/?@http://archive.ubuntu.com/ubuntu/@g' /etc/apt/sources.list.d/ubuntu.sources
+          npx playwright install-deps chromium webkit
       - name: Install Chromium
         timeout-minutes: 3
         run: npx playwright install chromium
