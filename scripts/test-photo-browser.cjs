@@ -65,7 +65,9 @@ async function imageReady(p,selector='figure.place-photo img'){
  if(fs.existsSync(path.join(baseline,'index.html'))){
  serving=baseline;const [u,q]=await fixture(browser,{serviceWorkers:'allow'});
  await q.goto(url);await q.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
- A.match(await q.locator('footer').innerText(),/V1\.1\.42/);
+ const priorVersion=JSON.parse(fs.readFileSync(path.join(baseline,'version.json'),'utf8')).version;
+ A.ok(priorVersion!==version,'Upgrade fixture must be a genuinely different release');
+ A.equal((await q.locator('footer').innerText()).split(' · ')[0],'Roam V'+priorVersion);
  await q.evaluate(()=>go('settings'));serving=root;
  await q.getByRole('button',{name:'Update App',exact:true}).click();
  await q.waitForFunction(v=>document.querySelector('footer')?.textContent.includes('V'+v),version,{timeout:45000});
@@ -75,11 +77,11 @@ async function imageReady(p,selector='figure.place-photo img'){
  const warm=await q.evaluate(async(v)=>{const name='roam-photographs-'+v;const cache=await caches.open(name);return (await cache.keys()).map(x=>new URL(x.url).pathname.slice(1));},version);
  A.ok(manifest.essential.every(x=>warm.includes(x)));A.ok(warm.length<=160);A.ok(warm.reduce((n,k)=>n+manifest.assets[k],0)<=15*1024*1024);
  // A real origin outage, not Playwright WebKit's offline emulation (which can block SW navigation itself).
- originOffline=true;disconnected=0;await q.reload();A.match(await q.locator('footer').innerText(),/V1\.1\.43/);await q.evaluate(()=>go('map'));A.equal(await q.evaluate(()=>mapPins().length),1);await q.getByText('Synthetic upgrade stay',{exact:true}).first().waitFor();await q.evaluate(()=>go('saved'));await imageReady(q);
+ originOffline=true;disconnected=0;await q.reload();A.equal((await q.locator('footer').innerText()).split(' · ')[0],'Roam V'+version);await q.evaluate(()=>go('map'));A.equal(await q.evaluate(()=>mapPins().length),1);await q.getByText('Synthetic upgrade stay',{exact:true}).first().waitFor();await q.evaluate(()=>go('saved'));await imageReady(q);
  await q.evaluate(()=>{const d=DEST.find(x=>x.id==='d103');const host=document.createElement('div');host.id='offline-photo-fixture';host.style.cssText='position:fixed;top:0;left:0;width:220px;z-index:10000';host.innerHTML=photoMarkup(d);host.querySelector('img').loading='eager';document.body.append(host);});
  await q.waitForFunction(()=>{const f=document.querySelector('#offline-photo-fixture figure'),i=f?.querySelector('img');return Number(f?.dataset.photoIndex)>0&&i?.complete&&i.naturalWidth>0;});
  const recovered=await q.evaluate(()=>{const f=document.querySelector('#offline-photo-fixture figure'),i=f.querySelector('img'),choice=JSON.parse(f.dataset.photoChain)[Number(f.dataset.photoIndex)];return {alt:i.alt,subject:choice.subject,src:i.getAttribute('src'),credit:f.querySelector('figcaption').textContent,precision:choice.precision,cacheTried:f.dataset.photoCacheTried};});console.log(name,'offline recovery',JSON.stringify(recovered));A.equal(recovered.alt,recovered.subject);A.match(recovered.credit,/Representative image/);A.equal(recovered.precision,'representative');A.ok(disconnected>0,'Origin outage must actually disconnect network requests');originOffline=false;await u.close();
- record(name,'actual 1.1.42 upgrade preserves data, caches bounded fallback set and serves unseen offline photographs');
+ record(name,'actual '+priorVersion+' → '+version+' upgrade preserves data, caches bounded fallback set and serves unseen offline photographs');
  }
  }finally{serving=root;failPath=null;originOffline=false;await browser.close();}
  }
