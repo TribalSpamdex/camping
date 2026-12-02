@@ -19,7 +19,7 @@ const fs=require('fs'),path=require('path'),http=require('http'),assert=require(
  if(!count&&!confirmed.length)assert.ok(await p.getByRole('heading',{name:'No complete free itinerary found'}).isVisible());
  const searchMs=Date.now()-start;
  const first=all[0]?.plan??confirmed[0]??null;
- if(count){await cards.first().click();assert.ok((await p.locator('#app').innerText()).includes('Draft itinerary — overnight permission'));assert.ok((await p.evaluate(()=>roamPlan(detail))).freeMatch);}
+ if(count){await cards.first().click();assert.equal(await p.locator('.notice').filter({hasText:'Draft itinerary — overnight permission'}).count(),0);assert.ok(await p.getByRole('button',{name:'Commit to trip',exact:true}).isVisible());assert.ok((await p.evaluate(()=>roamPlan(detail))).freeMatch);}
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.deepEqual(errors,[]);
  fs.writeFileSync('evidence/live-discovery-browser.log',JSON.stringify({data:'real OSM mirror; external routing and fuel requests deliberately blocked',settings:baseline,shownDraftCards:count,confirmed:confirmed.length,coverageGap:!count&&!confirmed.length,paidFallbackCards:0,searchMs,example:(first?.plan||[]).map(n=>({date:n.date,name:n.stop.name,reportedCost:n.stop.cost,evidence:n.stop.evidence})),browserErrors:errors},null,2));
  console.log(fs.readFileSync('evidence/live-discovery-browser.log','utf8'));await c.close();
