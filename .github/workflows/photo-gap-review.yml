@@ -1,0 +1,41 @@
+name: ROAM V1.1.38 targeted open photograph review (no release)
+on:
+  push:
+    branches: [dev/v1.1.38-photo-coverage]
+    paths:
+      - 'scripts/collect_photo_gaps.py'
+      - 'scripts/test_photo_gaps.py'
+      - '.github/workflows/photo-gap-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roam-photo-gap-review
+  cancel-in-progress: true
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image decoder
+        run: python -m pip install Pillow==11.3.0
+      - name: Run offline regression tests
+        run: |
+          python -m unittest discover -s scripts -p 'test_photo*.py' -v
+          python -m py_compile scripts/collect_photo_gaps.py
+      - name: Acquire targeted gap candidates
+        run: python scripts/collect_photo_gaps.py
+      - name: Confirm existing app and approved photos unchanged
+        if: always()
+        run: git diff --exit-code -- index.html sw.js version.json photo-data.js photo-data.json photo-fallbacks.js photo-renderer.js photos scripts/photo-approvals.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roam-photo-gap-review
+          path: evidence/photo-gap-review/
+          if-no-files-found: warn
+          retention-days: 14
