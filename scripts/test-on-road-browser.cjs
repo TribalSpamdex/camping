@@ -22,6 +22,41 @@ const baseline={settings:{home:'PRIVATE DEPARTURE ADDRESS',lat:51.08,lon:-4.06,m
   const old=await p.evaluate(()=>JSON.stringify(state.overnightSelections));const originalName=saved.days[0].overnight.name;
   await p.getByRole('button',{name:'Find Plan B nearby',exact:true}).first().click();await p.locator('#quickParkResults').getByText(/nearby possibilities/).first().waitFor();assert.equal(await p.evaluate(()=>JSON.stringify(state.overnightSelections)),old);assert.ok(!(await p.locator('#quickParkResults .parkup-report strong').allTextContents()).includes(originalName));assert.equal(await p.locator('#roadRadius').inputValue(),'15');record('Plan B excludes the selected stop without changing the itinerary');await p.getByRole('button',{name:'Return to itinerary',exact:true}).click();await p.getByRole('button',{name:'Keep trip offline',exact:true}).waitFor();assert.equal(await p.evaluate(()=>detail),'d0');record('return from Plan B restores the same trip');
   await p.reload();await p.evaluate(()=>go('saved'));await p.getByText(/Offline itineraries \(1\)/).click();await p.getByText('Woolacombe · 2026-12-04 → 2026-12-06',{exact:true}).click();assert.ok(await p.getByRole('link',{name:'Navigate',exact:true}).count());assert.equal(await p.evaluate(()=>state.roadTrips.length),1);assert.ok(await p.getByText(/Saved 20.*(?:Estimated roads|Road-calculated at save time)/).count());record('offline snapshot survives reload and retains navigation links');
+
+  await p.evaluate(()=>openTrip('d0'));
+  await p.getByRole('button',{name:'Commit to trip',exact:true}).click();
+  await p.locator('#commitJourneySheet').waitFor();
+  assert.ok(await p.locator('#commitJourneySheet').getByText('Woolacombe',{exact:true}).isVisible());
+  await p.getByRole('button',{name:'Cancel',exact:true}).click();
+  assert.equal(await p.evaluate(()=>state.committedJourneys.length),0);
+  await p.getByRole('button',{name:'Commit to trip',exact:true}).click();
+  const preserved=await p.evaluate(()=>JSON.stringify({saved:state.saved,stops:state.stops,roadTrips:state.roadTrips,visited:state.visited}));
+  await p.evaluate(()=>{window.__originalSet=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw Error('Storage full');};});
+  await p.getByRole('button',{name:'Confirm & go',exact:true}).click();
+  assert.match(await p.locator('#commitJourneyError').innerText(),/Journey not saved/);
+  assert.equal(await p.evaluate(()=>state.committedJourneys.length),0);
+  await p.evaluate(()=>{Storage.prototype.setItem=window.__originalSet;delete window.__originalSet;});
+  await p.getByRole('button',{name:'Confirm & go',exact:true}).click();
+  await p.locator('#committedJourneys').waitFor();
+  const committed=await p.evaluate(()=>structuredClone(state.committedJourneys[0]));
+  assert.equal(committed.days.length,3);assert.ok(committed.days[0].overnight);assert.ok(committed.days[1].overnight);
+  assert.equal(await p.evaluate(()=>state.activeJourneyId),committed.id);
+  assert.equal(await p.evaluate(()=>JSON.stringify({saved:state.saved,stops:state.stops,roadTrips:state.roadTrips,visited:state.visited})),preserved);
+  await p.evaluate(()=>{state.search.filters.start='2026-12-11';state.search.filters.end='2026-12-12';save();go('explore');});
+  await p.getByRole('button',{name:'Resume journey',exact:true}).click();
+  assert.deepEqual(await p.evaluate(()=>state.committedJourneys[0]),committed);
+  assert.ok(await p.locator('#committedJourneys details[open]').count());
+  assert.ok(await p.locator('#committedJourneys').getByRole('link',{name:'Navigate to stop',exact:true}).count());
+  await p.reload();await p.evaluate(()=>go('saved'));
+  assert.deepEqual(await p.evaluate(()=>state.committedJourneys[0]),committed);
+  assert.ok(await p.locator('#committedJourneys details[open]').count());
+  await p.evaluate(()=>{state.search.filters.start='2026-12-04';state.search.filters.end='2026-12-06';openTrip('d0');});
+  await p.getByRole('button',{name:'Commit to trip',exact:true}).click();
+  await p.getByRole('button',{name:'Confirm & go',exact:true}).click();
+  assert.equal(await p.evaluate(()=>state.committedJourneys.length),1);
+  assert.equal(await p.evaluate(()=>JSON.stringify({saved:state.saved,stops:state.stops,roadTrips:state.roadTrips,visited:state.visited})),preserved);
+  record('commit summary, cancellation, storage fault recovery, saved route, reload, deduplication and existing private data');
+
   assert.deepEqual(errors,[]);record('no uncaught browser errors');await c.close();
  }finally{await b.close();}}}finally{server.close();fs.mkdirSync('evidence',{recursive:true});fs.writeFileSync('evidence/on-road-browser.json',JSON.stringify(results,null,2));}
 })().catch(e=>{console.error(e);process.exit(1);});
