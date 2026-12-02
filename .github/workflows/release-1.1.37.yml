@@ -48,7 +48,8 @@ jobs:
           python -m pip install Pillow==11.3.0
           python -m unittest discover -s scripts -p test_photo_inventory.py
           python -c "import json; a=json.load(open('scripts/photo-approvals.json')); assert a['reviewedRun']==46863163682 and a['reviewedArtifact']==15592619988"
-          python scripts/build-local-photos.py | tee evidence/photo-build.log
+          if test ! -f photos/cache-manifest.json; then python scripts/build-local-photos.py | tee evidence/photo-build.log; fi
+          python scripts/verify-local-photos.py | tee evidence/photo-verify.log
           python scripts/photo_inventory.py > evidence/photo-final-inventory.json
           git config user.name 'ROAM release automation'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -134,3 +135,5 @@ jobs:
 # The workflow cannot publish a candidate that fails any photo or prior release gate.
 
 # Retry 2: independent fresh-context fault fixtures, compact accessible attribution and cache hash checks.
+
+# Retry 3: isolate actual failed/corrupt image in independent DOM; verify committed binaries byte-for-byte.

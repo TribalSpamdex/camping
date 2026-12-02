@@ -51,9 +51,9 @@ async function imageReady(p,selector='figure.place-photo img'){
   const [faultContext,faultPage]=await fixture(browser,{serviceWorkers:'block'});
   try{
    await faultPage.goto(url);
-   await faultPage.evaluate(()=>go('saved'));
-   await faultPage.waitForFunction(()=>{const f=document.querySelector('figure.place-photo');return f?.dataset.photoIndex!=='0'&&f?.querySelector('img').complete&&f?.querySelector('img').naturalWidth>0;});
-   const x=await faultPage.evaluate(()=>{const f=document.querySelector('figure.place-photo'),i=f.querySelector('img'),choices=JSON.parse(f.dataset.photoChain),choice=choices[Number(f.dataset.photoIndex)];return {alt:i.alt,expected:choice.subject,credit:f.querySelector('figcaption').textContent,source:choice.source};});
+   await faultPage.evaluate(()=>{const host=document.createElement('div');host.id='photo-fault-fixture';host.style.cssText='position:fixed;inset:0 auto auto 0;width:220px;background:#142333;z-index:10000';host.innerHTML=photoMarkup(DEST.find(d=>d.id==='d3'));host.querySelector('img').loading='eager';document.body.append(host);});
+   const handle=await faultPage.waitForFunction(()=>{const f=document.querySelector('#photo-fault-fixture figure'),i=f?.querySelector('img');if(!f||Number(f.dataset.photoIndex)<1||!i.complete||!i.naturalWidth)return false;const choice=JSON.parse(f.dataset.photoChain)[Number(f.dataset.photoIndex)];return {alt:i.alt,expected:choice.subject,credit:f.querySelector('figcaption').textContent,source:choice.source,src:i.getAttribute('src'),expectedSrc:choice.src};});
+   const x=await handle.jsonValue();A.equal(x.src,x.expectedSrc);
    A.ok(failRequests>0,'fault fixture must actually serve a failed image');A.equal(x.alt,x.expected);A.match(x.credit,/Representative image/);
    record(name,bad?'corrupt image switches both photograph and credits':'404 switches both photograph and credits');
   }finally{await faultContext.close();failPath=null;}
