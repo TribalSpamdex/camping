@@ -1,0 +1,53 @@
+/* Local compiled destination matching and bounded road-table selection. */
+(function(root,factory){
+ const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.RoamDiscovery=api;
+})(typeof globalThis==='object'?globalThis:this,function(){
+ 'use strict';
+ const normal=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const has=(s,p)=>!!p&&(' '+s+' ').includes(' '+p+' ');
+ const north=new Set(['gwynedd','conwy','anglesey','denbighshire','flintshire','wrexham']);
+ const south=new Set(['swansea','pembrokeshire','monmouthshire','cardiff','newport','carmarthenshire','bridgend','vale of glamorgan','rhondda cynon taf','merthyr tydfil','neath port talbot','blaenau gwent','caerphilly','torfaen']);
+ const wales=new Set([...north,...south,'powys','ceredigion']);
+ const scotland=new Set(['stirling','highland','scottish borders','fife','aberdeenshire','dumfries and galloway','south lanarkshire','north lanarkshire','argyll and bute','moray','angus','perth and kinross','east ayrshire','north ayrshire','south ayrshire','west lothian','east lothian','midlothian','edinburgh','glasgow','aberdeen','dundee','orkney','shetland','western isles','clackmannanshire','falkirk','east dunbartonshire','west dunbartonshire','east renfrewshire','renfrewshire','inverclyde']);
+ const ni=new Set(['antrim','armagh','down','fermanagh','londonderry','tyrone','belfast','causeway coast and glens','mid ulster','fermanagh and omagh','newry mourne and down','ards and north down','lisburn and castlereagh','mid and east antrim','antrim and newtownabbey','derry and strabane','armagh banbridge and craigavon']);
+ const types={beach:['beach','beaches','sandy bay','sandy bays'],waterfall:['waterfall','waterfalls'],forest:['forest','forests','woodland','woodlands','woods'],coast:['coast','coastal','seaside'],walk:['walk','walks','walking','hike','hikes','hiking','trail','trails'],mountain:['mountain','mountains'],lake:['lake','lakes','loch','lochs'],garden:['garden','gardens'],wildlife:['wildlife'],quiet:['quiet'],countryside:['countryside']};
+ const country=c=>wales.has(c)?'wales':scotland.has(c)?'scotland':ni.has(c)?'northern ireland':'england';
+ function index(catalogue){
+  const rows=catalogue.map(d=>({id:d.id,name:normal(d.name),county:normal(d.county),lat:+d.lat,tags:new Set(String(d.tags||'').split(/\s+/))}));
+  const byId=new Map(rows.map(d=>[d.id,d])),counties=[...new Set(rows.map(d=>d.county))].sort((a,b)=>b.length-a.length);
+  const names=rows.filter(d=>d.name.length>3).sort((a,b)=>b.name.length-a.name.length);
+  let last=null,predicate=null;
+  function compile(query){
+   const q=normal(query);if(last===q)return predicate;
+   let rest=q;const named=new Set();
+   for(const d of names)if(has(rest,d.name)){named.add(d.id);rest=(' '+rest+' ').replace(' '+d.name+' ',' ').trim();}
+   const countries=['wales','scotland','england','northern ireland'].filter(c=>has(rest,c));
+   const requested=counties.filter(c=>has(rest,c));
+   const nw=has(rest,'north wales'),sw=has(rest,'south wales'),mw=has(rest,'mid wales')||has(rest,'central wales');
+   const nd=has(rest,'north devon'),sd=has(rest,'south devon'),jurassic=has(rest,'jurassic coast');
+   const tags=Object.entries(types).filter(([,words])=>words.some(w=>has(rest,w))).map(([tag])=>tag),any=has(rest,'or');
+   predicate=d=>{const r=byId.get(d.id);if(!r)return false;
+    if(named.size&&!named.has(r.id))return false;
+    if(countries.length&&!countries.includes(country(r.county)))return false;
+    if(requested.length&&!requested.includes(r.county))return false;
+    if((nw||sw||mw)&&!(nw&&north.has(r.county)||sw&&(south.has(r.county)||r.county==='powys'&&r.lat<52.1)||mw&&(r.county==='ceredigion'||r.county==='powys'&&r.lat>=52.1)))return false;
+    if(nd&&!(r.county==='devon'&&r.lat>=50.9))return false;
+    if(sd&&!(r.county==='devon'&&r.lat<50.9))return false;
+    if(jurassic&&!(r.county==='dorset'&&r.tags.has('coast')||['beer','exmouth','budleigh salterton'].includes(r.name)))return false;
+    return !tags.length||(any?tags.some(t=>r.tags.has(t)):tags.every(t=>r.tags.has(t)));};
+   last=q;return predicate;
+  }
+  return {matches:(d,q)=>compile(q)(d),compile};
+ }
+ // Provider requests are bounded; unselected destinations remain eligible
+ // for geographic-estimate planning. Straight-line distance is a lower bound.
+ function routeTargets(home,destinations,stops,distance,limit,maxPoints=94){
+  const order=items=>items.map(d=>({d,mi:distance(home,d)})).filter(x=>Number.isFinite(x.mi)&&x.mi<=limit+.5).sort((a,b)=>a.mi-b.mi||String(a.d.id).localeCompare(String(b.d.id)));
+  const eligible=order(destinations),stopList=order(stops),budget=Math.min(12,Math.floor(maxPoints/5),stopList.length),seen=new Set(),points=[],destIds=new Set(eligible.map(x=>x.d.id));
+  function add(p){const key=Number(p.lat).toFixed(4)+','+Number(p.lon).toFixed(4);if(points.length>=maxPoints||seen.has(key))return;seen.add(key);points.push(p);}
+  eligible.slice(0,maxPoints-budget).forEach(x=>add(x.d));stopList.slice(0,budget).forEach(x=>add(x.d));eligible.forEach(x=>add(x.d));
+  return {points,eligible:eligible.length,selectedDestinations:points.filter(p=>destIds.has(p.id)).length};
+ }
+ function ranked(items,score){return items.map((item,i)=>({item,i,score:score(item)})).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.item);}
+ return {index,routeTargets,ranked,normal};
+});
