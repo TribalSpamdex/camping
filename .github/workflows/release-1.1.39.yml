@@ -122,3 +122,5 @@ jobs:
             evidence/*.log
             evidence/*.png
             scripts/photo-approvals.json
+
+# Retry: load the actual extracted destination module in the offline VM test fixture.
