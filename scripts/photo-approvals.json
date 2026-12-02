@@ -1,0 +1,378 @@
+{
+  "reviewedArtifact": 15594732739,
+  "reviewedRun": 46862677924,
+  "reviewedDate": "2026-12-02",
+  "approvalStatus": "partial",
+  "approved": {
+    "d0": {
+      "preview": "previews/d0-1.webp",
+      "subject": "View from Marine Drive, Woolacombe, towards Baggy Point",
+      "precision": "locality"
+    },
+    "d1": {
+      "preview": "previews/d1-1.webp",
+      "subject": "Slipway and Warren Cliff at Hartland Quay",
+      "precision": "place"
+    },
+    "d2": {
+      "preview": "previews/d2-1.webp",
+      "subject": "Valley of Rocks from Hollerday Hill",
+      "precision": "place"
+    },
+    "d6": {
+      "preview": "previews/d6-1.webp",
+      "subject": "White Lady waterfall at Lydford Gorge",
+      "precision": "place"
+    },
+    "d8": {
+      "preview": "previews/d8-2.webp",
+      "subject": "Inner Hope Cove from the harbour",
+      "precision": "place"
+    },
+    "d10": {
+      "preview": "previews/d10-1.webp",
+      "subject": "Sea and cliffs beyond Boscastle harbour wall",
+      "precision": "place"
+    },
+    "d11": {
+      "preview": "previews/d11-1.webp",
+      "subject": "Coast path footbridge near Tintagel",
+      "precision": "place"
+    },
+    "d12": {
+      "preview": "previews/d12-1.webp",
+      "subject": "Crooklets Beach, Bude",
+      "precision": "place"
+    },
+    "d13": {
+      "preview": "previews/d13-1.webp",
+      "subject": "St Ives harbour and Porthminster Beach",
+      "precision": "place"
+    },
+    "d14": {
+      "preview": "previews/d14-1.webp",
+      "subject": "Kynance Cove in 2006",
+      "precision": "place"
+    },
+    "d15": {
+      "preview": "previews/d15-1.webp",
+      "subject": "Fowey Town Quay",
+      "precision": "place"
+    },
+    "d16": {
+      "preview": "previews/d16-3.webp",
+      "subject": "Bedruthan Steps at high tide",
+      "precision": "place"
+    },
+    "d17": {
+      "preview": "previews/d17-1.webp",
+      "subject": "Lulworth Cove from above",
+      "precision": "place"
+    },
+    "d18": {
+      "preview": "previews/d18-1.webp",
+      "subject": "Durdle Door and the sea",
+      "precision": "place"
+    },
+    "d20": {
+      "preview": "previews/d20-2.webp",
+      "subject": "Seatown beach looking towards Golden Cap",
+      "precision": "place"
+    },
+    "d21": {
+      "preview": "previews/d21-1.webp",
+      "subject": "Rhossili Beach on the Gower Peninsula",
+      "precision": "place"
+    },
+    "d22": {
+      "preview": "previews/d22-1.webp",
+      "subject": "Rhossili Beach",
+      "precision": "place"
+    },
+    "d23": {
+      "preview": "previews/d23-2.webp",
+      "subject": "Three Cliffs Bay and its sandy estuary",
+      "precision": "place"
+    },
+    "d24": {
+      "preview": "previews/d24-2.webp",
+      "subject": "Mountain view from Pen y Fan, Brecon Beacons",
+      "precision": "place"
+    },
+    "d26": {
+      "preview": "previews/d26-1.webp",
+      "subject": "Cwm Elan in autumn",
+      "precision": "place"
+    },
+    "d27": {
+      "preview": "previews/d27-1.webp",
+      "subject": "Stack Rock at Milford Haven, Pembrokeshire",
+      "precision": "place"
+    },
+    "d28": {
+      "preview": "previews/d28-2.webp",
+      "subject": "Barafundle Bay beach from the cliffs",
+      "precision": "place"
+    },
+    "d29": {
+      "preview": "previews/d29-1.webp",
+      "subject": "Tenby harbour",
+      "precision": "place"
+    },
+    "d30": {
+      "preview": "previews/d30-2.webp",
+      "subject": "Aber Falls from the footpath, photographed in 1965",
+      "precision": "place"
+    },
+    "d33": {
+      "preview": "previews/d33-1.webp",
+      "subject": "Newborough Beach from Llanddwyn Island",
+      "precision": "place"
+    },
+    "d34": {
+      "preview": "previews/d34-2.webp",
+      "subject": "Limestone cliffs and road through Cheddar Gorge",
+      "precision": "place"
+    },
+    "d35": {
+      "preview": "previews/d35-1.webp",
+      "subject": "Upland scrub in the Quantock Hills",
+      "precision": "place"
+    },
+    "d37": {
+      "preview": "previews/d37-1.webp",
+      "subject": "Crook Peak looking towards Compton Hill, Mendip Hills",
+      "precision": "place"
+    },
+    "d39": {
+      "preview": "previews/d39-1.webp",
+      "subject": "River Wye from Symonds Yat Rock, photographed in 1963",
+      "precision": "place"
+    },
+    "d43": {
+      "preview": "previews/d43-2.webp",
+      "subject": "Glenridding and Ullswater from the Helvellyn ascent",
+      "precision": "place"
+    },
+    "d44": {
+      "preview": "previews/d44-1.webp",
+      "subject": "Ullswater and Silver Point",
+      "precision": "place"
+    },
+    "d45": {
+      "preview": "previews/d45-1.webp",
+      "subject": "Birling Carrs from Northumberland Coast Path",
+      "precision": "place"
+    },
+    "d46": {
+      "preview": "previews/d46-1.webp",
+      "subject": "Tour boat and hills at Loch Lomond",
+      "precision": "place"
+    },
+    "d48": {
+      "preview": "previews/d48-3.webp",
+      "subject": "Linn of Dee near Braemar in the Cairngorms",
+      "precision": "place"
+    },
+    "d50": {
+      "preview": "previews/d50-3.webp",
+      "subject": "Lochan on Flanders Moss",
+      "precision": "place"
+    },
+    "d52": {
+      "preview": "previews/d52-1.webp",
+      "subject": "Rock faces and moorland at Knockan Crag",
+      "precision": "place"
+    },
+    "d53": {
+      "preview": "previews/d53-2.webp",
+      "subject": "The Window and Lochan a Choire, Creag Meagaidh",
+      "precision": "place"
+    },
+    "d54": {
+      "preview": "previews/d54-1.webp",
+      "subject": "St Cyrus beach and dunes",
+      "precision": "place"
+    },
+    "d55": {
+      "preview": "previews/d55-1.webp",
+      "subject": "Rocky gorge at Burn o' Vat",
+      "precision": "place"
+    },
+    "d56": {
+      "preview": "previews/d56-1.webp",
+      "subject": "Grassed sand dunes on Forvie nature reserve",
+      "precision": "place"
+    },
+    "d57": {
+      "preview": "previews/d57-1.webp",
+      "subject": "Clifftops at Watergate Bay",
+      "precision": "place"
+    },
+    "d59": {
+      "preview": "previews/d59-2.webp",
+      "subject": "Stream beside a trail in Cardinham Woods",
+      "precision": "place"
+    },
+    "d60": {
+      "preview": "previews/d60-2.webp",
+      "subject": "Cliffs near Perranporth looking towards Perran Sands",
+      "precision": "place"
+    },
+    "d61": {
+      "preview": "previews/d61-1.webp",
+      "subject": "Marazion from the east",
+      "precision": "place"
+    },
+    "d62": {
+      "preview": "previews/d62-1.webp",
+      "subject": "Gyllyngvase Beach and Pendennis Castle, photographed in 1964",
+      "precision": "place"
+    },
+    "d65": {
+      "preview": "previews/d65-2.webp",
+      "subject": "Heddon Valley from Heddon's Mouth Cleave",
+      "precision": "place"
+    },
+    "d67": {
+      "preview": "previews/d67-1.webp",
+      "subject": "Harbour walls and cliffs at West Bay",
+      "precision": "place"
+    },
+    "d68": {
+      "preview": "previews/d68-1.webp",
+      "subject": "Charmouth beach looking east",
+      "precision": "place"
+    },
+    "d69": {
+      "preview": "previews/d69-3.webp",
+      "subject": "Countryside north of Chesil Beach near Abbotsbury",
+      "precision": "place"
+    },
+    "d70": {
+      "preview": "previews/d70-1.webp",
+      "subject": "Craig y Ddinas quarry and rock face",
+      "precision": "place"
+    },
+    "d71": {
+      "preview": "previews/d71-3.webp",
+      "subject": "River confluence in Craig-y-Nos Country Park",
+      "precision": "place"
+    },
+    "d73": {
+      "preview": "previews/d73-2.webp",
+      "subject": "Caerlaverock nature reserve from a hide",
+      "precision": "place"
+    },
+    "d74": {
+      "preview": "previews/d74-2.webp",
+      "subject": "Rhododendrons beside the Carmichael Estate driveway",
+      "precision": "place"
+    },
+    "d75": {
+      "preview": "previews/d75-1.webp",
+      "subject": "Boroughbridge bridge over the River Ure",
+      "precision": "place"
+    },
+    "d76": {
+      "preview": "previews/d76-1.webp",
+      "subject": "Walking path on Malmsmead Hill, Exmoor",
+      "precision": "place"
+    },
+    "d78": {
+      "preview": "previews/d78-3.webp",
+      "subject": "Rydal Water from Nab Scar",
+      "precision": "place"
+    },
+    "d79": {
+      "preview": "previews/d79-2.webp",
+      "subject": "View towards Mynydd Preseli",
+      "precision": "place"
+    },
+    "d80": {
+      "preview": "previews/d80-1.webp",
+      "subject": "Mount's Bay from the hill above Newlyn",
+      "precision": "place"
+    },
+    "d81": {
+      "preview": "previews/d81-1.webp",
+      "subject": "Mam Tor and Winnats Pass in the Peak District",
+      "precision": "place"
+    },
+    "d82": {
+      "preview": "previews/d82-1.webp",
+      "subject": "Monsal Dale railway viaduct",
+      "precision": "place"
+    },
+    "d83": {
+      "preview": "previews/d83-1.webp",
+      "subject": "The Roaches and Hen Cloud viewed from the moors",
+      "precision": "place"
+    },
+    "d86": {
+      "preview": "previews/d86-1.webp",
+      "subject": "Byland Abbey ruins and surrounding grass",
+      "precision": "place"
+    },
+    "d88": {
+      "preview": "previews/d88-1.webp",
+      "subject": "Beech trees in Mallard Wood, New Forest",
+      "precision": "place"
+    },
+    "d89": {
+      "preview": "previews/d89-1.webp",
+      "subject": "Lincolnshire Wolds from the hill above North Willingham",
+      "precision": "place"
+    },
+    "d90": {
+      "preview": "previews/d90-3.webp",
+      "subject": "Aerial view along the coast from Gibraltar Point",
+      "precision": "place"
+    },
+    "d92": {
+      "preview": "previews/d92-1.webp",
+      "subject": "The Cheviot viewed from Coldburn Hill",
+      "precision": "place"
+    },
+    "d93": {
+      "preview": "previews/d93-1.webp",
+      "subject": "Sunlit beech woodland at Two Mile Bottom, Thetford Forest",
+      "precision": "place"
+    },
+    "d95": {
+      "preview": "previews/d95-1.webp",
+      "subject": "White Cliffs of Dover",
+      "precision": "place"
+    },
+    "d96": {
+      "preview": "previews/d96-1.webp",
+      "subject": "Milburn village in the Eden Valley",
+      "precision": "place"
+    },
+    "d97": {
+      "preview": "previews/d97-1.webp",
+      "subject": "Arlington Row cottages in Bibury",
+      "precision": "place"
+    },
+    "d99": {
+      "preview": "previews/d99-1.webp",
+      "subject": "Sand Craig, Cruden Bay",
+      "precision": "place"
+    },
+    "d100": {
+      "preview": "previews/d100-2.webp",
+      "subject": "Balintore shoreline and boats",
+      "precision": "place"
+    },
+    "d101": {
+      "preview": "previews/d101-1.webp",
+      "subject": "Beach at Cross Dike Scar, Walney Island",
+      "precision": "place"
+    },
+    "d102": {
+      "preview": "previews/d102-2.webp",
+      "subject": "Budle Bay coastal path and sea",
+      "precision": "place"
+    }
+  }
+}
