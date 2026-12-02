@@ -276,10 +276,10 @@ function createRoamEngine(){
   proof=String(proof??'').trim().slice(0,1000);if(proof.length<8)throw Error('Record how you checked that overnight stays are allowed and free');
   const nearby=previous.filter(y=>coord(y)&&distance(x,y)<.1);
   if(nearby.some(y=>y.permission==='Not permitted'||y.prohibited))throw Error('A saved restriction conflicts with this location; review your saved stop first');
-  const old=nearby.find(y=>y.roamId&&y.permission==='Permission confirmed at time of visit')||nearby.find(y=>y.permission!=='Not permitted');
+  const old=nearby.find(y=>sameStayPlace(y,x)&&y.roamId&&y.permission==='Permission confirmed at time of visit')||nearby.find(y=>sameStayPlace(y,x)&&y.permission!=='Not permitted');
   const roamId=old?.roamId||'personal-confirmed-'+Number(x.lat).toFixed(5)+','+Number(x.lon).toFixed(5);
   const tags={};for(const k of ['maxheight','maxwidth','maxlength'])if(x.tags?.[k]!=null)tags[k]=x.tags[k];
-  const record={...(old?.stayHistory?{stayHistory:old.stayHistory,visited:true,visitDate:old.visitDate,lastPaid:old.lastPaid,sourceStopId:old.sourceStopId}:{}),name:x.name,lat:+x.lat,lon:+x.lon,roamId,cost:0,permission:'Permission confirmed at time of visit',notes:[old?.notes,proof].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join('\n'),added:old?.added||date,checked:date,refreshDays:365,verificationMethod:'Personal overnight permission and zero-charge check',verificationNotes:proof,originalSource:x.source||'Overnight report',originalId:x.id,originalWebsite:x.website||'',kind:'Saved stop',tags,facilities:Array.isArray(x.facilities)?x.facilities.slice(0,20):[]};
+  const record={...(old&&hasActualStay(old)?{stayHistory:stayEvents(old),visited:true,visitDate:old.visitDate,lastPaid:old.lastPaid,sourceStopId:old.sourceStopId,precision:old.precision,postcode:old.postcode}:{}),name:x.name,lat:+x.lat,lon:+x.lon,roamId,cost:0,permission:'Permission confirmed at time of visit',notes:[old?.notes,proof].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join('\n'),added:old?.added||date,checked:date,refreshDays:365,verificationMethod:'Personal overnight permission and zero-charge check',verificationNotes:proof,originalSource:x.source||'Overnight report',originalId:x.id,originalWebsite:x.website||'',kind:'Saved stop',tags,facilities:Array.isArray(x.facilities)?x.facilities.slice(0,20):[]};
   for(const k of ['selfContained','maxWeight','closedMonths','closedWeekdays','closedJune','validFrom','validUntil','maxNights','noReturnHours','arrival','leave','bbq','optionalDonation'])if(x[k]!=null)record[k]=x[k];
   return {record,stops:[record,...previous.filter(y=>y!==old&&y.roamId!==roamId)]};
  }
@@ -305,7 +305,7 @@ function createRoamEngine(){
    const x=stops[index];if(!coord(x)||!hasActualStay(x))continue;
    const events=stayEvents(x),date=events.map(v=>v.date).filter(validDate).sort().at(-1)||'';
    if(out.some(v=>sameStayPlace(v,x)))continue;
-   out.push({id:x.roamId||'history:'+normalizeName(x.name)+':'+pointKey(x),name:cleanName(x.name)||'Saved stay',lat:+x.lat,lon:+x.lon,category:'history',visited:true,date,visitCount:events.length,lastPaid:price(events.find(v=>v.date===date)?.paid),notes:String(x.notes||''),precision:x.precision||'location reference',postcode:x.postcode||'',index});
+   out.push({id:x.roamId||'history:'+normalizeName(x.name)+':'+pointKey(x),name:cleanName(x.name)||'Saved stay',lat:+x.lat,lon:+x.lon,category:'history',visited:true,date,visitCount:events.length,lastPaid:price(events.find(v=>v.date===date)?.paid),notes:String(x.notes||''),precision:x.precision||(/postcode centre/i.test(x.notes||'')?'Approximate • postcode centre':/likely match|likely lay-by/i.test(x.notes||'')?'Tentative location':'location reference'),postcode:x.postcode||'',index});
   }
   return out;
  }
@@ -323,7 +323,7 @@ function createRoamEngine(){
    const current={...(old||{name,lat:+x.lat,lon:+x.lon,roamId:'personal-history-'+normalizeName(name)+'-'+pointKey(x),added:today,cost:null,tags:{},permission:'Unverified',historyOnly:true}),visited:true,historyDeleted:false,stayHistory:next,visitDate:next.map(v=>v.date).filter(validDate).sort().at(-1)||'',precision:old?.precision||precision,postcode:old?.postcode||String(x.postcode||'').slice(0,12),notes:newNotes};
    if(!old){current.lastPaid=paid;stops.unshift(current);added++;rows.push({name,status:'New place',precision});}
    else if(!existing||!hasActualStay(old)){stops[index]=current;merged++;rows.push({name,status:'Add visit to existing place',precision});}
-   else{duplicates++;rows.push({name,status:'Already recorded',precision});}
+   else{if(!old.precision||!old.postcode&&current.postcode){stops[index]={...old,precision:current.precision,postcode:current.postcode};}duplicates++;rows.push({name,status:'Already recorded',precision});}
   }
   return {stops,added,merged,duplicates,invalid,rows};
  }
@@ -355,15 +355,17 @@ function createRoamEngine(){
   const note=String(input?.note||'').trim().slice(0,1000),name=cleanName(location.name);
   const index=previous.findIndex(x=>sameStayPlace(x,location)),old=index<0?null:previous[index];
   const dates=old?stayEvents(old):[];
-  const entries=new Map(dates.map(x=>[x.date,x]));
-  if(validDate(old?.visitDate)&&old.visitDate<=today&&!entries.has(old.visitDate))entries.set(old.visitDate,{date:old.visitDate,paid:null,note:''});
-  entries.set(date,{id:'stay:'+date,date,paid,note});
-  const stayHistory=[...entries.values()].sort((a,b)=>b.date.localeCompare(a.date));
+  const entries=dates.slice();
+  const key=typeof input?.eventId==='string'&&/^stay:[a-zA-Z0-9:-]{1,100}$/.test(input.eventId)?input.eventId:'stay:'+date;
+  const same=entries.findIndex(v=>v.id===key),dated=entries.findIndex(v=>v.date===date);
+  const event={id:key,date,paid,note};
+  if(same>=0)entries[same]=event;else if(dated>=0&&!input?.repeat)entries[dated]={...event,id:entries[dated].id||key};else entries.push(event);
+  const stayHistory=entries.sort((a,b)=>b.date.localeCompare(a.date));
   // Preserve any existing restriction, verification, source and tariff. A
   // historical amount paid is not a new permission or price verification.
   const restricted=location.prohibited||location.permission==='Not permitted';
   const type=location.kind==='Campsite'||old?.stayKind==='Campsite'?'Campsite':'Saved stop';
-  const permission=restricted?'Not permitted':old?.permission==='Not permitted'||old?.permission==='Permission confirmed at time of visit'?old.permission:'Previously used, recheck';
+  const permission=restricted?'Not permitted':old?.permission||'Previously used, recheck';
   const sourceStopId=typeof location.id==='string'?location.id.slice(0,160):undefined;
   const latest=stayHistory[0];
   const r={...(old||{name,lat:+location.lat,lon:+location.lon,roamId:'personal-stay-'+normalizeName(name)+'-'+pointKey(location),added:today,cost:null,notes:'',tags:location.tags||{},historyOnly:true}),

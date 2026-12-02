@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{if(originOffline){disconnected++;req.
  res.setHeader('Content-Type',type);res.setHeader('Cache-Control','no-store');res.end(fs.readFileSync(file));
 }catch{res.writeHead(404);res.end();}});
 const record=(browser,test)=>{results.push({browser,test,status:'PASS'});console.log('PASS',browser,test);};
-const init={settings:{home:'Barnstaple',lat:51.08,lon:-4.06,mpg:31.4,fuel:1.5},saved:['d3','d6','d13','d91'],visited:[{id:'d6',name:'Lydford Gorge'}],stops:[],supplies:[],history:[]};
+const init={settings:{home:'Barnstaple',lat:51.08,lon:-4.06,mpg:31.4,fuel:1.5},saved:['d3','d6','d13','d91'],visited:[{id:'d6',name:'Lydford Gorge'}],stops:[{name:'Synthetic upgrade stay',lat:51.33,lon:-3.66,roamId:'test-legacy-stay',visited:true,permission:'Previously used, recheck',visitDate:'2026-11-28',stayHistory:[{date:'2026-11-28',paid:0,note:'synthetic'}]}],supplies:[{name:'Synthetic supplies',done:true}],history:[]};
 async function fixture(b,opts={}){
  const c=await b.newContext({viewport:{width:393,height:852},...opts});
  await c.route(/^https:/,r=>r.abort());
@@ -69,13 +69,13 @@ async function imageReady(p,selector='figure.place-photo img'){
  await q.evaluate(()=>go('settings'));serving=root;
  await q.getByRole('button',{name:'Update App',exact:true}).click();
  await q.waitForFunction(v=>document.querySelector('footer')?.textContent.includes('V'+v),version,{timeout:45000});
- A.equal(await q.evaluate(()=>state.settings.mpg),31.4);A.deepEqual(await q.evaluate(()=>state.saved),init.saved);A.equal(await q.evaluate(()=>state.visited[0].id),'d6');
+ A.equal(await q.evaluate(()=>state.settings.mpg),31.4);A.deepEqual(await q.evaluate(()=>state.saved),init.saved);A.equal(await q.evaluate(()=>state.visited[0].id),'d6');A.deepEqual(await q.evaluate(()=>state.stops),init.stops);A.deepEqual(await q.evaluate(()=>state.supplies),init.supplies);A.equal(await q.evaluate(()=>mapPins().length),1);
  await q.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await q.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await q.evaluate(()=>go('saved'));await imageReady(q);
  const warm=await q.evaluate(async(v)=>{const name='roam-photographs-'+v;const cache=await caches.open(name);return (await cache.keys()).map(x=>new URL(x.url).pathname.slice(1));},version);
  A.ok(manifest.essential.every(x=>warm.includes(x)));A.ok(warm.length<=160);A.ok(warm.reduce((n,k)=>n+manifest.assets[k],0)<=15*1024*1024);
  // A real origin outage, not Playwright WebKit's offline emulation (which can block SW navigation itself).
- originOffline=true;disconnected=0;await q.reload();A.match(await q.locator('footer').innerText(),/V1\.1\.43/);await q.evaluate(()=>go('saved'));await imageReady(q);
+ originOffline=true;disconnected=0;await q.reload();A.match(await q.locator('footer').innerText(),/V1\.1\.43/);await q.evaluate(()=>go('map'));A.equal(await q.evaluate(()=>mapPins().length),1);await q.getByText('Synthetic upgrade stay',{exact:true}).first().waitFor();await q.evaluate(()=>go('saved'));await imageReady(q);
  await q.evaluate(()=>{const d=DEST.find(x=>x.id==='d103');const host=document.createElement('div');host.id='offline-photo-fixture';host.style.cssText='position:fixed;top:0;left:0;width:220px;z-index:10000';host.innerHTML=photoMarkup(d);host.querySelector('img').loading='eager';document.body.append(host);});
  await q.waitForFunction(()=>{const f=document.querySelector('#offline-photo-fixture figure'),i=f?.querySelector('img');return Number(f?.dataset.photoIndex)>0&&i?.complete&&i.naturalWidth>0;});
  const recovered=await q.evaluate(()=>{const f=document.querySelector('#offline-photo-fixture figure'),i=f.querySelector('img'),choice=JSON.parse(f.dataset.photoChain)[Number(f.dataset.photoIndex)];return {alt:i.alt,subject:choice.subject,src:i.getAttribute('src'),credit:f.querySelector('figcaption').textContent,precision:choice.precision,cacheTried:f.dataset.photoCacheTried};});console.log(name,'offline recovery',JSON.stringify(recovered));A.equal(recovered.alt,recovered.subject);A.match(recovered.credit,/Representative image/);A.equal(recovered.precision,'representative');A.ok(disconnected>0,'Origin outage must actually disconnect network requests');originOffline=false;await u.close();

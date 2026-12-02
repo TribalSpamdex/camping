@@ -13,3 +13,5 @@ const idx=l2.stops.indexOf(l2.record),removed=E.removeHistoryEvent(l2.stops,idx,
 A.equal(E.historyPins([{...loc,permission:'Permission confirmed at time of visit',checked:today,cost:0}]).length,0);
 A.deepEqual(E.historyPins(JSON.parse(JSON.stringify(r.stops))),E.historyPins(r.stops));
 console.log('PASS synthetic 29 rows, overlapping centroid identities, old overlap, unknown date/price, prohibited historical stay, repeat events, removal, serialization');
+
+const repeat=E.recordStay(rows[0],l.stops,{date:'2026-11-01',paid:'3',note:'second',repeat:true,eventId:'stay:test-repeat'},today);A.equal(E.stayEvents(repeat.record).length,3);const retry=E.recordStay(rows[0],repeat.stops,{date:'2026-11-01',paid:'3',note:'second',repeat:true,eventId:'stay:test-repeat'},today);A.equal(E.stayEvents(retry.record).length,3);

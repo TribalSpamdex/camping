@@ -125,7 +125,11 @@ jobs:
             evidence/*.log
             evidence/*.png
             scripts/photo-approvals.json
+            roam-engine.js
+            scripts/test-private-history.cjs
             scripts/scenic-photo-approvals.json
             scripts/destination-visit-review.json
 
 # Retry: load the actual extracted destination module in the offline VM test fixture.
+
+# Retest final sheet, cancellation, repeat event identity and private history upgrade.
