@@ -10,7 +10,7 @@ assert.ok(ids('beaches').includes('d0'));assert.ok(!ids('beaches').includes('d6'
 assert.ok(!ids('Scotland beaches').includes('d0'));assert.ok(ids('North Devon beaches').includes('d0'));assert.ok(!ids('North Devon beaches').includes('d7'));
 assert.ok(ids('South Devon beaches').includes('d7'));assert.ok(!ids('South Devon beaches').includes('d0'));assert.ok(ids('Jurassic Coast').includes('d17'));assert.ok(!ids('Jurassic Coast').includes('d0'));
 assert.ok(ids('beach or waterfall').includes('d6'));assert.ok(!ids('beach and waterfall').includes('d6'));
-assert.equal(ids('surprise us').length,104);assert.equal(ids('best weather this weekend').length,104);
+assert.equal(rows.length,114);assert.equal(ids('surprise us').length,rows.length);assert.equal(ids('best weather this weekend').length,rows.length);assert.deepEqual(ids('Marloes Sands'),['d104']);assert.deepEqual(ids('Coed y Brenin'),['d110']);assert.ok(ids('South Wales beaches').includes('d106'));assert.ok(!ids('South Wales beaches').includes('d113')===false);
 const home={lat:51.08,lon:-4.06},lots=Array.from({length:1000},(_,i)=>({id:'x'+i,lat:51+i*.0002,lon:-4.1+i*.0001})),far={id:'far',lat:58,lon:-3},stop={id:'stop',lat:51.1,lon:-4.07};
 const r=D.routeTargets(home,[...lots,far],[stop],E.distance,100);assert.ok(r.points.length<=94);assert.equal(r.eligible,1000);assert.ok(r.points.includes(stop));assert.ok(!r.points.includes(far));
 assert.equal(new Set(r.points.map(p=>p.lat.toFixed(4)+','+p.lon.toFixed(4))).size,r.points.length);
