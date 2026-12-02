@@ -5,9 +5,13 @@
   "approvalStatus": "complete",
   "approved": {
     "d0": {
-      "preview": "previews/d0-1.webp",
-      "subject": "View from Marine Drive, Woolacombe, towards Baggy Point",
-      "precision": "locality"
+      "preview": "previews/d0-4.webp",
+      "subject": "Woolacombe beach and the North Devon coastline",
+      "precision": "place",
+      "sourceArtifact": 15602299103,
+      "sourceRun": 46879927501,
+      "originalPreview": "previews/d0-3.webp",
+      "previewSha256": "688761ff79f0604fb72b9b10e40a1753ec7f5f4ba6cec9528e5f2fb863abc05d"
     },
     "d1": {
       "preview": "previews/d1-1.webp",
@@ -440,9 +444,13 @@
       "precision": "place"
     },
     "d87": {
-      "preview": "previews/d87-3.webp",
-      "subject": "River Glaslyn near Bethania Bridge downstream from Llyn Gwynant",
-      "precision": "locality"
+      "preview": "previews/d87-8.webp",
+      "subject": "Llyn Gwynant reflecting the surrounding mountains",
+      "precision": "place",
+      "sourceArtifact": 15602299103,
+      "sourceRun": 46879927501,
+      "originalPreview": "previews/d87-1.webp",
+      "previewSha256": "bb32b913a9422b98b120ba1d20787ca8b1c6a069bd46bd92d1f963e30b69bd7f"
     },
     "d88": {
       "preview": "previews/d88-1.webp",
@@ -518,9 +526,28 @@
       "preview": "previews/d103-2.webp",
       "subject": "Nyfer Estuary at Newport, Pembrokeshire",
       "precision": "place"
+    },
+    "d91": {
+      "preview": "previews/d91-8.webp",
+      "subject": "Saddlers Knowe in the Otterburn Ranges, Northumberland National Park",
+      "precision": "place",
+      "sourceArtifact": 15602299103,
+      "sourceRun": 46879927501,
+      "originalPreview": "previews/d91-3.webp",
+      "previewSha256": "748cd070ce46a3237deacc11d61c62d3d8cf21b01432e9fc2b2b04cd92e388ab"
     }
   },
-  "representative": {
-    "d91": "d92"
-  }
+  "representative": {},
+  "additionalReviewArtifacts": [
+    {
+      "run": 46879927501,
+      "artifact": 15602299103,
+      "destinations": [
+        "d0",
+        "d87",
+        "d91"
+      ],
+      "reviewDate": "2026-12-02"
+    }
+  ]
 }
