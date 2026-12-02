@@ -137,3 +137,5 @@ jobs:
 # Retry 2: independent fresh-context fault fixtures, compact accessible attribution and cache hash checks.
 
 # Retry 3: isolate actual failed/corrupt image in independent DOM; verify committed binaries byte-for-byte.
+
+# Retry 4: test real origin disconnection in both browser engines rather than WebKit network-emulation internal failure.

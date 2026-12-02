@@ -3,8 +3,8 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),
 const root=process.cwd(),baseline=process.env.ROAM_PHOTO_BASELINE||'/photo-baseline',results=[];
 const manifest=JSON.parse(fs.readFileSync('photos/cache-manifest.json'));
 const version=JSON.parse(fs.readFileSync('version.json')).version;
-let serving=root,failPath=null,corrupt=false,failRequests=0;
-const server=http.createServer((req,res)=>{try{
+let serving=root,failPath=null,corrupt=false,failRequests=0,originOffline=false,disconnected=0;
+const server=http.createServer((req,res)=>{if(originOffline){disconnected++;req.socket.destroy();return;}try{
  const rel=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html',file=path.resolve(serving,rel);
  if(!file.startsWith(serving+path.sep)||!fs.statSync(file).isFile())throw Error('Missing');
  if(rel===failPath){failRequests++;res.writeHead(corrupt?200:404,{'Content-Type':'image/webp'});return res.end(corrupt?'not a WebP':'');}
@@ -73,13 +73,14 @@ async function imageReady(p,selector='figure.place-photo img'){
  await q.evaluate(()=>go('saved'));await imageReady(q);
  const warm=await q.evaluate(async()=>{const name=(await caches.keys()).find(x=>x.startsWith('roam-photographs-'));const cache=await caches.open(name);return (await cache.keys()).map(x=>new URL(x.url).pathname.slice(1));});
  A.ok(manifest.essential.every(x=>warm.includes(x)));A.ok(warm.length<=160);A.ok(warm.reduce((n,k)=>n+manifest.assets[k],0)<=15*1024*1024);
- await u.setOffline(true);await q.reload();await q.evaluate(()=>go('saved'));await imageReady(q);
- await q.evaluate(()=>{const d=DEST.find(x=>x.id==='d103');document.querySelector('#app').innerHTML=photoMarkup(d);});
- await imageReady(q);A.ok(await q.evaluate(()=>document.querySelector('figure.place-photo').dataset.photoIndex!=='0'));
- A.match(await q.locator('figure.place-photo figcaption').innerText(),/Representative image/);await u.setOffline(false);await u.close();
+ // A real origin outage, not Playwright WebKit's offline emulation (which can block SW navigation itself).
+ originOffline=true;disconnected=0;await q.reload();A.match(await q.locator('footer').innerText(),/V1\.1\.37/);await q.evaluate(()=>go('saved'));await imageReady(q);
+ await q.evaluate(()=>{const d=DEST.find(x=>x.id==='d103');const host=document.createElement('div');host.id='offline-photo-fixture';host.style.cssText='position:fixed;top:0;left:0;width:220px;z-index:10000';host.innerHTML=photoMarkup(d);host.querySelector('img').loading='eager';document.body.append(host);});
+ await q.waitForFunction(()=>{const f=document.querySelector('#offline-photo-fixture figure'),i=f?.querySelector('img');return Number(f?.dataset.photoIndex)>0&&i?.complete&&i.naturalWidth>0;});
+ A.match(await q.locator('#offline-photo-fixture figcaption').innerText(),/Representative image/);A.ok(disconnected>0,'Origin outage must actually disconnect network requests');originOffline=false;await u.close();
  record(name,'actual 1.1.36 upgrade preserves data, caches bounded fallback set and serves unseen offline photographs');
  }
- }finally{serving=root;failPath=null;await browser.close();}
+ }finally{serving=root;failPath=null;originOffline=false;await browser.close();}
  }
  }finally{server.close();fs.mkdirSync('evidence',{recursive:true});fs.writeFileSync('evidence/photo-browser.json',JSON.stringify(results,null,2));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
