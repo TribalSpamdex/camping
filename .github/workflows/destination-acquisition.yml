@@ -1,0 +1,37 @@
+name: ROAM V1.2.0 scenic destination acquisition (no release)
+on:
+  push:
+    branches: [dev/v1.2.0-destination-acquisition]
+    paths:
+      - 'scripts/collect_destination_candidates.py'
+      - 'scripts/test_destination_candidates.py'
+      - '.github/workflows/destination-acquisition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roam-destination-acquisition
+  cancel-in-progress: true
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline candidate validation tests
+        run: python -m unittest discover -s scripts -p test_destination_candidates.py -v
+      - name: Acquire bounded CC0 scenic destination leads
+        run: python scripts/collect_destination_candidates.py
+      - name: Confirm production app unchanged
+        if: always()
+        run: git diff --exit-code -- index.html version.json sw.js photo-data.js photo-data.json photos
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roam-scenic-destination-candidates
+          path: evidence/destination-acquisition/
+          if-no-files-found: warn
+          retention-days: 30
