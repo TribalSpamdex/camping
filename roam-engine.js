@@ -284,6 +284,57 @@ function createRoamEngine(){
   return {record,stops:[record,...previous.filter(y=>y!==old&&y.roamId!==roamId)]};
  }
 
+ // Private history is not current permission, price, or proximity alone.
+ function sameStayPlace(a,b){
+  if(!coord(a)||!coord(b))return false;
+  const ids=x=>[x.id,x.roamId,x.sourceStopId,x.placeId].filter(v=>typeof v==='string'&&v.length);
+  if(ids(a).some(v=>ids(b).includes(v))&&distance(a,b)<.25)return true;
+  const name=x=>normalizeName(x.name).replace(/\bapproximate\b/g,'').trim();
+  return !!name(a)&&name(a)===name(b)&&distance(a,b)<.1;
+ }
+ function hasActualStay(x){return !!x&&!x.historyDeleted&&(x.visited===true||!!x.visitDate||!!x.stayHistory?.length||x.permission==='Previously used, recheck');}
+ function stayEvents(x){
+  if(!x||x.historyDeleted)return [];
+  const a=Array.isArray(x.stayHistory)?x.stayHistory.slice():[];
+  if(hasActualStay(x)&&!a.length)a.push({date:validDate(x.visitDate)?x.visitDate:'',paid:price(x.lastPaid??(String(x.roamId||'').startsWith('personal-history-')?x.cost:null)),note:'',id:'legacy'});
+  return a;
+ }
+ function historyPins(stops){
+  const out=[];
+  for(let index=0;index<stops.length;index++){
+   const x=stops[index];if(!coord(x)||!hasActualStay(x))continue;
+   const events=stayEvents(x),date=events.map(v=>v.date).filter(validDate).sort().at(-1)||'';
+   if(out.some(v=>sameStayPlace(v,x)))continue;
+   out.push({id:x.roamId||'history:'+normalizeName(x.name)+':'+pointKey(x),name:cleanName(x.name)||'Saved stay',lat:+x.lat,lon:+x.lon,category:'history',visited:true,date,visitCount:events.length,lastPaid:price(events.find(v=>v.date===date)?.paid),notes:String(x.notes||''),precision:x.precision||'location reference',postcode:x.postcode||'',index});
+  }
+  return out;
+ }
+ function mergePrivateHistory(input,previous,today){
+  if(!Array.isArray(input)||!input.length||input.length>1000||!validDate(today))throw Error('Select a JSON list of 1 to 1,000 personal stays');
+  const stops=previous.slice(),rows=[];let added=0,merged=0,duplicates=0,invalid=0;
+  for(let i=0;i<input.length;i++){
+   const x=input[i],name=cleanName(x?.name);
+   if(!x||!name||!coord(x)||x.lat<49||x.lat>61||x.lon<-9||x.lon>3||x.visitDate&&!validDate(x.visitDate)||x.visitDate>today){invalid++;rows.push({name:name||'Unnamed row '+(i+1),status:'Needs coordinates/date review'});continue;}
+   const date=x.visitDate||'',paid=price(x.cost),note=String(x.notes||'').slice(0,2000),precision=x.precision||(/postcode centre/i.test(note)?'postcode centre':/likely match|likely lay-by/i.test(note)?'tentative location':'location reference');
+   const index=stops.findIndex(y=>sameStayPlace(y,x)),old=stops[index],events=old?stayEvents(old):[];
+   const existing=events.find(v=>v.date===date);
+   const next=existing?events:events.concat({id:'import:'+date,date,paid,note});
+   const newNotes=[old?.notes,note].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join('\n');
+   const current={...(old||{name,lat:+x.lat,lon:+x.lon,roamId:'personal-history-'+normalizeName(name)+'-'+pointKey(x),added:today,cost:null,tags:{},permission:'Unverified',historyOnly:true}),visited:true,historyDeleted:false,stayHistory:next,visitDate:next.map(v=>v.date).filter(validDate).sort().at(-1)||'',precision:old?.precision||precision,postcode:old?.postcode||String(x.postcode||'').slice(0,12),notes:newNotes};
+   if(!old){current.lastPaid=paid;stops.unshift(current);added++;rows.push({name,status:'New place',precision});}
+   else if(!existing||!hasActualStay(old)){stops[index]=current;merged++;rows.push({name,status:'Add visit to existing place',precision});}
+   else{duplicates++;rows.push({name,status:'Already recorded',precision});}
+  }
+  return {stops,added,merged,duplicates,invalid,rows};
+ }
+ function removeHistoryEvent(previous,index,eventIndex){
+  const old=previous[index],events=stayEvents(old);
+  if(!old||!Number.isInteger(eventIndex)||!events[eventIndex])throw Error('Stay not found');
+  const next=events.filter((_,i)=>i!==eventIndex),stops=previous.slice();
+  stops[index]={...old,stayHistory:next,historyDeleted:!next.length,visited:!!next.length,visitDate:next.map(v=>v.date).filter(validDate).sort().at(-1)||'',lastPaid:price(next.slice().sort((a,b)=>b.date.localeCompare(a.date))[0]?.paid)};
+  return stops;
+ }
+
  // Local personal map and historical import. A visit alone is not permission.
  function personalPins(stops,visited,destinations,today){
   const out=[],seen=new Set();
@@ -302,14 +353,12 @@ function createRoamEngine(){
   const raw=input?.paid,paid=raw==null||String(raw).trim()===''?null:price(raw);
   if(raw!=null&&String(raw).trim()!==''&&(paid===null||paid>10000))throw Error('Enter an amount from £0 to £10,000, or leave blank');
   const note=String(input?.note||'').trim().slice(0,1000),name=cleanName(location.name);
-  const exact=previous.findIndex(x=>coord(x)&&distance(x,location)<.02&&(x.roamId===location.id||x.roamId===location.roamId||x.sourceStopId===location.id||normalizeName(x.name)===normalizeName(name)));
-  const near=exact>=0?exact:previous.findIndex(x=>coord(x)&&distance(x,location)<.03);
-  const index=near,old=index<0?null:previous[index];
-  const dates=Array.isArray(old?.stayHistory)?old.stayHistory.filter(x=>validDate(x?.date)&&x.date<=today):[];
+  const index=previous.findIndex(x=>sameStayPlace(x,location)),old=index<0?null:previous[index];
+  const dates=old?stayEvents(old):[];
   const entries=new Map(dates.map(x=>[x.date,x]));
   if(validDate(old?.visitDate)&&old.visitDate<=today&&!entries.has(old.visitDate))entries.set(old.visitDate,{date:old.visitDate,paid:null,note:''});
-  entries.set(date,{date,paid,note});
-  const stayHistory=[...entries.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,365);
+  entries.set(date,{id:'stay:'+date,date,paid,note});
+  const stayHistory=[...entries.values()].sort((a,b)=>b.date.localeCompare(a.date));
   // Preserve any existing restriction, verification, source and tariff. A
   // historical amount paid is not a new permission or price verification.
   const restricted=location.prohibited||location.permission==='Not permitted';
@@ -317,8 +366,8 @@ function createRoamEngine(){
   const permission=restricted?'Not permitted':old?.permission==='Not permitted'||old?.permission==='Permission confirmed at time of visit'?old.permission:'Previously used, recheck';
   const sourceStopId=typeof location.id==='string'?location.id.slice(0,160):undefined;
   const latest=stayHistory[0];
-  const r={...(old||{name,lat:+location.lat,lon:+location.lon,roamId:'personal-stay-'+Number(location.lat).toFixed(5)+','+Number(location.lon).toFixed(5),added:today,cost:null,notes:'',tags:location.tags||{}}),
-   permission,visited:true,visitDate:latest.date,stayHistory,stayKind:type,lastPaid:latest.paid,sourceStopId:old?.sourceStopId||sourceStopId};
+  const r={...(old||{name,lat:+location.lat,lon:+location.lon,roamId:'personal-stay-'+normalizeName(name)+'-'+pointKey(location),added:today,cost:null,notes:'',tags:location.tags||{},historyOnly:true}),
+   permission,visited:true,historyDeleted:false,visitDate:latest.date,stayHistory,stayKind:type,lastPaid:latest.paid,sourceStopId:old?.sourceStopId||sourceStopId};
   if(old?.permission==='Permission confirmed at time of visit'&&validDate(old.checked)&&latest.date>=old.checked&&latest.paid!==null&&price(old.cost)!==null&&latest.paid!==price(old.cost)){r.previousTariffCheck={cost:old.cost,checked:old.checked,notes:old.verificationNotes||''};r.cost=null;if(r.permission!=='Not permitted')r.permission='Previously used, recheck';}
   if(location.requiredPurchase)r.requiredPurchase=true;
   if(location.hostTermsUnknown)r.hostTermsUnknown=true;
@@ -400,7 +449,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {firstNightAreas,overnightPosition,overnightProgressPenalty,weekendDates,parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,recordStay,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,compareWeather,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validRoute,routeDayTotals,cardSummary,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {firstNightAreas,overnightPosition,overnightProgressPenalty,weekendDates,parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,historyPins,hasActualStay,sameStayPlace,stayEvents,mergePrivateHistory,removeHistoryEvent,recordStay,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,compareWeather,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validRoute,routeDayTotals,cardSummary,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
