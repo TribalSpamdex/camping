@@ -16,8 +16,17 @@ function createRoamEngine(){
   if(!first)return near<=radius;
   if(to>limit+.001)return false;
   const target=Math.min(base,limit),progress=base-near;
-  if(target>=60&&progress<target-Math.min(30,target*.35))return false;
+  if(target>=60&&progress<Math.max(25,target*.45))return false;
   return near<=radius||base>limit&&to>0&&near<base&&Math.max(0,to+near-base)<=Math.min(25,radius);
+ }
+ // Approximate search centres along the outbound corridor, not overnight locations.
+ function firstNightAreas(home,d,limit){
+  if(!coord(home)||!coord(d)||!Number.isFinite(+limit)||+limit<40)return [];
+  const base=road(home,d);if(base<=+limit||base<60)return [];
+  const cross=(home.lat<51.4&&home.lon< -2.9&&d.lat>51.5&&d.lon< -2.9)||(d.lat<51.4&&d.lon< -2.9&&home.lat>51.5&&home.lon< -2.9);
+  const points=cross?[home,{lat:51.60,lon:-2.62},d]:[home,d];
+  const lengths=points.slice(1).map((p,i)=>distance(points[i],p)),sum=lengths.reduce((a,b)=>a+b,0);
+  return [.68,.92].map(fraction=>{let left=sum*Math.min(1,+limit/base*fraction);for(let i=0;i<lengths.length;i++){if(left<=lengths[i]||i===lengths.length-1){const a=points[i],b=points[i+1],t=lengths[i]?Math.min(1,left/lengths[i]):0;return {lat:+a.lat+(b.lat-a.lat)*t,lon:+a.lon+(b.lon-a.lon)*t,name:'First-night search corridor'};}left-=lengths[i];}}).filter(Boolean);
  }
  function overnightProgressPenalty(base,near,limit,first){
   return first?Math.max(0,Math.min(base,limit)-(base-near))*2:0;
@@ -152,7 +161,7 @@ function createRoamEngine(){
   const radius=Math.min(100,positive(s.stopRadius)||30),maxFirst=price(f.fridayMax)??120,cap=price(f.nightly)??price(s.campBudget)??25,base=road(origin,d),maxDist=price(f.maxDistance)??Infinity;
   if(base>maxDist+.01)return [];
   const found=[];
-  for(const raw of rows){const x=pricedStop(raw,date);if(!coord(x)||Math.abs(x.lat-d.lat)*69>radius+(first?maxFirst:0)||distance(d,x)>radius+(first?maxFirst:0)||first&&distance(origin,x)>maxFirst)continue;if(!discoverable(x,s,date))continue;if(draftMode&&!draftEligible(pricedStop(x,date),s,date,mode,cap,draftMode==='price-check'))continue;
+  for(const raw of rows){const x=pricedStop(raw,date);if(!coord(x)||(first?distance(origin,x)>maxFirst:distance(d,x)>radius))continue;if(!discoverable(x,s,date))continue;if(draftMode&&!draftEligible(pricedStop(x,date),s,date,mode,cap,draftMode==='price-check'))continue;
    const charge=nightCharge(x),tags=x.tags||{},freeTag=charge===0&&!x.requiredPurchase,explicit=['yes','designated'].includes(tags.overnight)||['yes','designated'].includes(tags['camping:overnight'])||['yes','designated'].includes(tags.motorhome_stopover)||tags.caravan_site==='motorhome_stopover';
    if(mode==='free'&&(x.kind==='Campsite'||x.requiredPurchase||charge!==0||tags.fee==='yes'))continue;
    if(charge!==null&&charge>cap)continue;
@@ -345,7 +354,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {overnightPosition,overnightProgressPenalty,weekendDates,parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {firstNightAreas,overnightPosition,overnightProgressPenalty,weekendDates,parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;

@@ -74,3 +74,5 @@ test('long first evening makes meaningful progress towards the destination',()=>
  assert.equal(E.overnightPosition(157,115,42,120,30,true),true);
  assert.equal(E.overnightPosition(157,130,27,120,30,true),false);
 });
+
+test('route discovery accepts meaningful shorter progress without sleeping near home',()=>{assert.equal(E.overnightPosition(157,70,87,120,30,true),true);assert.equal(E.overnightPosition(157,12,145,120,30,true),false);assert.equal(E.overnightPosition(157,130,27,120,30,true),false);const a=E.firstNightAreas({lat:51.08,lon:-4.06},{lat:51.8,lon:-3.6},100);assert.equal(a.length,2);assert.ok(a.every(E.coord));assert.ok(a.every(x=>x.lon>-4.06));});
