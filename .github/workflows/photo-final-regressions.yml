@@ -1,0 +1,36 @@
+name: Final photo candidate regression diagnostic
+on:
+  push:
+    branches: [audit/v1.1.37-final-regressions]
+    paths: ['.github/workflows/photo-final-regressions.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p evidence ../baseline ../photo-baseline
+          git archive 54f8d2e37f525ad90a456d47806069ad77a4cec2 | tar -x -C ../baseline
+          git archive e51f99dd46ccc562983383d80429ab531d6502f8 | tar -x -C ../photo-baseline
+          npm install --no-save playwright@1.62.1
+          docker pull mcr.microsoft.com/playwright:v1.62.1-noble
+      - name: Detail photo and previous shell audit
+        timeout-minutes: 3
+        run: |
+          docker run --rm --ipc=host --user "$(id -u):$(id -g)" -e HOME=/tmp -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright -v "$GITHUB_WORKSPACE:/work" -v "$GITHUB_WORKSPACE/../baseline:/baseline:ro" -v "$GITHUB_WORKSPACE/../photo-baseline:/photo-baseline:ro" -w /work mcr.microsoft.com/playwright:v1.62.1-noble node test-audit-browser.cjs
+      - name: Remaining scenario and live snapshot checks
+        run: |
+          docker run --rm --ipc=host --user "$(id -u):$(id -g)" -e HOME=/tmp -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright -v "$GITHUB_WORKSPACE:/work" -w /work mcr.microsoft.com/playwright:v1.62.1-noble bash -euc 'node test-scenarios.cjs; node test-live-discovery.cjs; node test-live-browser.cjs'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostic-photo-final
+          path: evidence/
