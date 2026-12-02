@@ -1,0 +1,81 @@
+// Full catalogue renderer, real local assets, fault and offline/upgrade coverage.
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),A=require('node:assert/strict'),{chromium,webkit}=require('playwright');
+const root=process.cwd(),baseline=process.env.ROAM_PHOTO_BASELINE||'/photo-baseline',results=[];
+const manifest=JSON.parse(fs.readFileSync('photos/cache-manifest.json'));
+const version=JSON.parse(fs.readFileSync('version.json')).version;
+let serving=root,failPath=null,corrupt=false;
+const server=http.createServer((req,res)=>{try{
+ const rel=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html',file=path.resolve(serving,rel);
+ if(!file.startsWith(serving+path.sep)||!fs.statSync(file).isFile())throw Error('Missing');
+ if(rel===failPath){res.writeHead(corrupt?200:404,{'Content-Type':'image/webp'});return res.end(corrupt?'not a WebP':'');}
+ const type=file.endsWith('.webp')?'image/webp':file.endsWith('.js')?'application/javascript':file.endsWith('.json')?'application/json':file.endsWith('.css')?'text/css':'text/html';
+ res.setHeader('Content-Type',type);res.setHeader('Cache-Control','no-store');res.end(fs.readFileSync(file));
+}catch{res.writeHead(404);res.end();}});
+const record=(browser,test)=>{results.push({browser,test,status:'PASS'});console.log('PASS',browser,test);};
+const init={settings:{home:'Barnstaple',lat:51.08,lon:-4.06,mpg:31.4,fuel:1.5},saved:['d3','d6','d13','d91'],visited:[{id:'d6',name:'Lydford Gorge'}],stops:[],supplies:[],history:[]};
+async function fixture(b,opts={}){
+ const c=await b.newContext({viewport:{width:393,height:852},...opts});
+ await c.route(/^https:/,r=>r.abort());
+ await c.addInitScript(state=>{if(!localStorage.getItem('roamCampervanV01'))localStorage.setItem('roamCampervanV01',JSON.stringify(state));},init);
+ const p=await c.newPage();p.setDefaultTimeout(20000);
+ return [c,p];
+}
+async function imageReady(p,selector='figure.place-photo img'){
+ await p.waitForFunction(s=>{const i=document.querySelector(s);return i&&i.complete&&i.naturalWidth>0;},selector);
+}
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
+ try{
+ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
+ const browser=await engine.launch();try{
+ const [c,p]=await fixture(browser,{serviceWorkers:'block'});
+ const errors=[],externalImages=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(r.resourceType()==='image'&&!r.url().startsWith(url))externalImages.push(r.url());});
+ await p.goto(url);A.equal(await p.evaluate(()=>DEST.length),Object.keys(manifest.assets).length?104:0);
+ const all=await p.evaluate(async()=>{
+ const host=document.createElement('div');host.style.cssText='position:absolute;left:0;top:0;width:320px';document.body.append(host);
+ const output=[];
+ for(const d of DEST){
+   host.innerHTML=photoMarkup(d);const im=host.querySelector('img');im.loading='eager';
+   await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Image timeout '+d.id)),5000);const done=()=>{clearTimeout(timer);resolve()};if(im.complete&&im.naturalWidth)done();else im.addEventListener('load',done,{once:true});});
+   output.push({id:d.id,src:im.getAttribute('src'),index:im.parentElement.dataset.photoIndex,alt:im.alt,credit:host.querySelector('figcaption').textContent});
+ }
+ host.remove();return output;});
+ A.equal(all.length,104);A.ok(all.every(x=>/^\.\/photos\/[0-9a-f]{24}-card\.webp$/.test(x.src)&&x.index==='0'&&x.alt&&x.credit));A.match(all.find(x=>x.id==='d91').credit,/Representative image/);
+ record(name,'all 104 rendered local photographs decode with current attribution');
+ await p.evaluate(()=>go('saved'));await imageReady(p);
+ for(const w of [320,375,393,430,768]){await p.setViewportSize({width:w,height:852});A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),String(w));}
+ await p.setViewportSize({width:393,height:852});await p.screenshot({path:'evidence/photo-saved-'+name+'.png',fullPage:true});record(name,'saved destination photographs fit five mobile/tablet widths');
+ const direct=await p.evaluate(()=>ROAM_PHOTOS.d3.card.path);
+ for(const bad of [false,true]){
+  failPath=direct;corrupt=bad;await p.evaluate(()=>{go('saved');});
+  await p.waitForFunction(()=>{const f=document.querySelector('figure.place-photo');return f?.dataset.photoIndex!=='0'&&f?.querySelector('img').complete&&f?.querySelector('img').naturalWidth>0;});
+  const x=await p.evaluate(()=>{const f=document.querySelector('figure.place-photo'),i=f.querySelector('img'),choices=JSON.parse(f.dataset.photoChain),choice=choices[Number(f.dataset.photoIndex)];return {alt:i.alt,expected:choice.subject,credit:f.querySelector('figcaption').textContent,source:choice.source};});
+  A.equal(x.alt,x.expected);A.match(x.credit,/Representative image/);
+  record(name,bad?'corrupt image switches both photograph and credits':'404 switches both photograph and credits');
+  failPath=null;
+ }
+ await p.evaluate(()=>{go('saved');const i=document.querySelector('figure.place-photo img');i.remove();RoamPhotography.fail(i);});
+ A.deepEqual(externalImages,[]);A.deepEqual(errors,[]);record(name,'no external image requests and detached handler is safe');await c.close();
+ // Actual prior release, not a simulated version number.
+ if(fs.existsSync(path.join(baseline,'index.html'))){
+ serving=baseline;const [u,q]=await fixture(browser,{serviceWorkers:'allow'});
+ await q.goto(url);await q.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
+ A.match(await q.locator('footer').innerText(),/V1\.1\.36/);
+ await q.evaluate(()=>go('settings'));serving=root;
+ await q.getByRole('button',{name:'Update App',exact:true}).click();
+ await q.waitForFunction(v=>document.querySelector('footer')?.textContent.includes('V'+v),version,{timeout:45000});
+ A.equal(await q.evaluate(()=>state.settings.mpg),31.4);A.deepEqual(await q.evaluate(()=>state.saved),init.saved);A.equal(await q.evaluate(()=>state.visited[0].id),'d6');
+ await q.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await q.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await q.evaluate(()=>go('saved'));await imageReady(q);
+ const warm=await q.evaluate(async()=>{const name=(await caches.keys()).find(x=>x.startsWith('roam-photographs-'));const cache=await caches.open(name);return (await cache.keys()).map(x=>new URL(x.url).pathname.slice(1));});
+ A.ok(manifest.essential.every(x=>warm.includes(x)));A.ok(warm.length<=160);A.ok(warm.reduce((n,k)=>n+manifest.assets[k],0)<=15*1024*1024);
+ await u.setOffline(true);await q.reload();await q.evaluate(()=>go('saved'));await imageReady(q);
+ await q.evaluate(()=>{const d=DEST.find(x=>x.id==='d103');document.querySelector('#app').innerHTML=photoMarkup(d);});
+ await imageReady(q);A.ok(await q.evaluate(()=>document.querySelector('figure.place-photo').dataset.photoIndex!=='0'));
+ A.match(await q.locator('figure.place-photo figcaption').innerText(),/Representative image/);await u.setOffline(false);await u.close();
+ record(name,'actual 1.1.36 upgrade preserves data, caches bounded fallback set and serves unseen offline photographs');
+ }
+ }finally{serving=root;failPath=null;await browser.close();}
+ }
+ }finally{server.close();fs.mkdirSync('evidence',{recursive:true});fs.writeFileSync('evidence/photo-browser.json',JSON.stringify(results,null,2));}
+})().catch(e=>{console.error(e);process.exitCode=1;});
