@@ -1083,8 +1083,8 @@ function mapPins(){return RoamEngine.historyPins(state.stops);}
 function shownPins(){return mapPins();}
 let historyPreview=null,historyUndo=null;
 function personalMapPage(){
- const pins=mapPins(),missing=state.stops.filter(x=>RoamEngine.hasActualStay(x)&&!RoamEngine.coord(x)).length;
- return '<div class="sectionline"><h2>My places</h2><span class="pill">'+pins.length+' pins</span></div><div class="panel"><p class="small muted">Your personal camping history. A pin is a past stay, not current overnight permission.</p><div id="personalMap" aria-label="Interactive UK map of personal places">'+historyFallback(pins)+'</div><p id="mapStatus" class="small muted" role="status"></p><div class="actions">'+btn('Fit all pins','roamFitPins()','outline')+btn('Record a place','roamManualHistory()','outline')+'</div></div><details class="panel" open><summary>Import previous overnight stays</summary><p class="small muted">Select your private history JSON. Review the preview before saving; your existing settings and stays are kept.</p><input id="historyFile" type="file" accept=".json,application/json" onchange="roamPreviewHistory()"><label class="check"><input id="historyAttest" type="checkbox"><span>These are my own stays.</span></label><div id="historyPreview" role="status"></div>'+btn('Import previous stays','roamImportHistory()','outline')+'</details><div class="panel map-list"><h3>Saved locations ('+pins.length+')</h3>'+pins.map((x,i)=>'<div class="item"><i class="map-dot" style="background:'+pinColours.history+'"></i><div><strong>'+esc(x.name)+'</strong><p class="small muted">'+(x.date?'Last stay '+esc(x.date):'Stay date unknown')+' · '+x.visitCount+' recorded '+(x.visitCount===1?'stay':'stays')+' · '+esc(x.precision)+(x.lastPaid!=null?' · last paid £'+Number(x.lastPaid).toFixed(2):'')+'</p>'+btn('View pin','roamFocusPin('+i+')','smallbtn outline')+'<details><summary>Stay history</summary>'+RoamEngine.stayEvents(state.stops[x.index]).map((v,j)=>'<p class="small">'+esc(v.date||'Date unknown')+' · '+(v.paid==null?'Amount unknown':'£'+Number(v.paid).toFixed(2))+' '+esc(v.note||'')+'</p>'+btn('Edit stay','roamEditHistory('+x.index+','+j+')','smallbtn outline')+btn('Remove stay','roamDeleteHistory('+x.index+','+j+')','smallbtn outline')).join('')+'</details></div></div>').join('')+(pins.length?'':'<p class="small muted">No recorded stays yet. Import your history above or record a stay.</p>')+(missing?'<p class="small muted">'+missing+' historical location(s) need coordinates.</p>':'')+(historyUndo?btn('Undo last removal','roamUndoHistory()','outline'):'')+'</div>';
+ const pins=mapPins(),missing=state.stops.filter(x=>RoamEngine.hasActualStay(x)&&!RoamEngine.coord(x)).length,pending=Array.isArray(state.historyReview)?state.historyReview:[];
+ return '<div class="sectionline"><h2>My places</h2><span class="pill">'+pins.length+' pins</span></div><div class="panel"><p class="small muted">Your personal camping history. A pin is a past stay, not current overnight permission.</p><div id="personalMap" aria-label="Interactive UK map of personal places">'+historyFallback(pins)+'</div><p id="mapStatus" class="small muted" role="status"></p><div class="actions">'+btn('Fit all pins','roamFitPins()','outline')+btn('Record a place','roamManualHistory()','outline')+'</div></div><details class="panel" open><summary>Import previous overnight stays</summary><p class="small muted">Select your private history JSON. Review the preview before saving; your existing settings and stays are kept.</p><input id="historyFile" type="file" accept=".json,application/json" onchange="roamPreviewHistory()"><label class="check"><input id="historyAttest" type="checkbox"><span>These are my own stays.</span></label><div id="historyPreview" role="status"></div>'+btn('Import previous stays','roamImportHistory()','outline')+'</details><div class="panel map-list"><h3>Saved locations ('+pins.length+')</h3>'+pins.map((x,i)=>'<div class="item"><i class="map-dot" style="background:'+pinColours.history+'"></i><div><strong>'+esc(x.name)+'</strong><p class="small muted">'+(x.date?'Last stay '+esc(x.date):'Stay date unknown')+' · '+x.visitCount+' recorded '+(x.visitCount===1?'stay':'stays')+' · '+esc(x.precision)+(x.lastPaid!=null?' · last paid £'+Number(x.lastPaid).toFixed(2):'')+'</p>'+btn('View pin','roamFocusPin('+i+')','smallbtn outline')+'<details><summary>Stay history</summary>'+RoamEngine.stayEvents(state.stops[x.index]).map((v,j)=>'<p class="small">'+esc(v.date||'Date unknown')+' · '+(v.paid==null?'Amount unknown':'£'+Number(v.paid).toFixed(2))+' '+esc(v.note||'')+'</p>'+btn('Edit stay','roamEditHistory('+x.index+','+j+')','smallbtn outline')+btn('Remove stay','roamDeleteHistory('+x.index+','+j+')','smallbtn outline')).join('')+'</details></div></div>').join('')+(pins.length?'':'<p class="small muted">No recorded stays yet. Import your history above or record a stay.</p>')+(missing?'<p class="small muted">'+missing+' historical location(s) need coordinates.</p>':'')+(historyUndo?btn('Undo last removal','roamUndoHistory()','outline'):'')+'</div>'+(pending.length?'<div class="panel"><h3>Locations needing review ('+pending.length+')</h3><p class="small muted">No pin is invented for a missing location. Resolve it using a postcode or coordinates.</p>'+pending.map((x,i)=>'<div class="item"><div><strong>'+esc(x.name||'Unnamed place')+'</strong><p class="small muted">'+esc(x.notes||'Location or date needs checking')+'</p>'+btn('Resolve location','roamResolvePendingHistory('+i+')','smallbtn outline')+btn('Remove pending','roamRemovePendingHistory('+i+')','smallbtn outline')+'</div></div>').join('')+'</div>':'');
 }
 function historyFallback(pins){
  const dots=pins.map((x,i)=>{const left=Math.max(2,Math.min(98,(x.lon+9)/12*100)),top=Math.max(2,Math.min(98,(61-x.lat)/12*100));return '<button aria-label="'+esc(x.name)+'" title="'+esc(x.name)+'" onclick="roamFocusPin('+i+')" style="position:absolute;left:'+left+'%;top:'+top+'%;transform:translate(-50%,-50%);background:#347fdc;border:1px solid white;border-radius:50%;width:18px;height:18px;padding:0"></button>';}).join('');
@@ -1115,9 +1115,9 @@ async function mountPersonalMap(){
 window.roamMapFilter=id=>{if(!['all','visited',...Object.keys(pinColours)].includes(id))return;mapFilter=id;mapView=null;render();};
 window.roamFitPins=()=>{mapView=null;fitMap();};
 window.roamFocusPin=i=>{const x=shownPins()[i];if(!x)return;if(personalMap){personalMap.setView([x.lat,x.lon],Math.max(personalMap.getZoom(),13));mapMarkers.get(x.id)?.openPopup();$('personalMap')?.scrollIntoView({block:'center'});}else{const status=$('mapStatus');if(status)status.innerHTML=mapPopup(x);$('mapStatus')?.scrollIntoView({block:'center'});}};
-function persistHistory(next){
- const before=state.stops;state.stops=next;
- try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){state.stops=before;throw Error('Device storage unavailable; previous history retained');}
+function persistHistory(next,pending=state.historyReview){
+ const before=state.stops,beforeReview=state.historyReview;state.stops=next;if(pending!==undefined)state.historyReview=pending;
+ try{const raw=JSON.stringify(state);localStorage.setItem(KEY,raw);if(localStorage.getItem(KEY)!==raw)throw Error('Could not verify history');}catch(e){state.stops=before;state.historyReview=beforeReview;throw Error('Device storage unavailable; previous history retained');}
  mapView=null;
 }
 window.roamPreviewHistory=async()=>{try{
@@ -1131,21 +1131,37 @@ window.roamImportHistory=async()=>{try{
  if(!$('historyAttest')?.checked)throw Error('Confirm these are my own stays');
  const file=$('historyFile')?.files?.[0];if(!historyPreview||historyPreview.file!==file)throw Error('Choose a file and review its preview first');
  const r=RoamEngine.mergePrivateHistory(historyPreview.input,state.stops,iso(new Date()));
- if(!confirm('Import '+r.added+' new pins and '+r.merged+' additional visits? '+r.invalid+' rows needing review will not be added.'))return;
- persistHistory(r.stops);historyPreview=null;mapFilter='all';
+ if(!confirm('Import '+r.added+' new pins and '+r.merged+' additional visits? '+r.invalid+' rows will be kept for review without a pin.'))return;
+ const pending=(Array.isArray(state.historyReview)?state.historyReview:[]).slice();historyPreview.input.forEach((x,i)=>{if(r.rows[i]?.status!=='Needs coordinates/date review')return;const row={name:String(x?.name||'Unnamed place').slice(0,200),notes:String(x?.notes||'Location or date needs checking').slice(0,2000),visitDate:String(x?.visitDate||'').slice(0,10),cost:RoamEngine.price(x?.cost)};if(!pending.some(y=>y.name===row.name&&y.notes===row.notes))pending.push(row);});
+ persistHistory(r.stops,pending);historyPreview=null;mapFilter='all';
  flash(r.added+' new pins · '+r.merged+' additional visits · '+r.duplicates+' already recorded · '+r.invalid+' need review. Your map has '+mapPins().length+' places.');
  }catch(e){flash('Import not completed: '+e.message);}};
-window.roamManualHistory=()=>{try{
- const name=prompt('Name of place stayed','');if(!name)return;
- const raw=prompt('Latitude, longitude (postcode centre is fine)','');if(!raw)return;
- const parts=raw.split(',').map(x=>x.trim());if(parts.length!==2||parts.some(x=>!x))throw Error('Enter latitude, longitude');
- const date=prompt('Actual stay date YYYY-MM-DD; leave blank if unknown','');if(date===null)return;
- const paid=prompt('Amount paid, blank if unknown','');if(paid===null)return;
+async function manualHistoryLocation(raw){
+ const q=raw.trim(),coords=q.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+ if(coords)return {lat:+coords[1],lon:+coords[2],precision:'Manual location reference'};
+ const postcode=q.toUpperCase().replace(/\s/g,'');
+ if(!/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(postcode))throw Error('Enter a UK postcode or latitude, longitude');
+ const r=await fetch('https://api.postcodes.io/postcodes/'+encodeURIComponent(postcode),{signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error('Postcode not found; use coordinates if offline');
+ const j=await r.json(),p={lat:j.result?.latitude,lon:j.result?.longitude,postcode:q.toUpperCase(),precision:'Approximate • postcode centre'};
+ if(!RoamEngine.coord(p))throw Error('Invalid postcode result');return p;
+}
+let manualHistoryBusy=false;
+window.roamManualHistory=async(pendingIndex=null)=>{if(manualHistoryBusy)return;manualHistoryBusy=true;try{
+ const pending=Array.isArray(state.historyReview)?state.historyReview:[],item=pendingIndex===null?null:pending[pendingIndex];
+ const name=prompt('Name of place stayed',item?.name||'');if(!name)return;
+ const raw=prompt('UK postcode (looked up online) or latitude, longitude (works offline)','');if(!raw)return;
+ const date=prompt('Actual stay date YYYY-MM-DD; leave blank if unknown',item?.visitDate||'');if(date===null)return;
+ const paid=prompt('Amount paid, blank if unknown',item?.cost==null?'':String(item.cost));if(paid===null)return;
  if(paid.trim()&&RoamEngine.price(paid)===null)throw Error('Invalid price');
- const note=prompt('Optional notes','');if(note===null)return;
- const r=RoamEngine.mergePrivateHistory([{name,lat:Number(parts[0]),lon:Number(parts[1]),visitDate:date,cost:paid.trim()?Number(paid):null,notes:note,precision:'manual location reference'}],state.stops,iso(new Date()));
- if(r.invalid)throw Error('Invalid location or date');persistHistory(r.stops);flash('Personal history updated.');
- }catch(e){flash('Stay not saved: '+e.message);}};
+ const note=prompt('Optional notes',item?.notes||'');if(note===null)return;
+ const location=await manualHistoryLocation(raw);
+ if(page!=='map')throw Error('Return to My Map to record the place');
+ const r=RoamEngine.mergePrivateHistory([{name,...location,visitDate:date,cost:paid.trim()?Number(paid):null,notes:note}],state.stops,iso(new Date()));
+ if(r.invalid)throw Error('Invalid location or date');persistHistory(r.stops,item?pending.filter((x,i)=>i!==pendingIndex):pending);flash('Personal history updated.');
+ }catch(e){flash('Stay not saved: '+e.message);}finally{manualHistoryBusy=false;}};
+window.roamResolvePendingHistory=i=>window.roamManualHistory(i);
+window.roamRemovePendingHistory=i=>{if(!confirm('Remove this unresolved location?'))return;try{persistHistory(state.stops,(state.historyReview||[]).filter((_,j)=>j!==i));flash('Pending location removed.');}catch(e){flash(e.message);}};
 window.roamDeleteHistory=(i,j)=>{if(!confirm('Remove this visit from your personal history?'))return;try{const old=state.stops,next=RoamEngine.removeHistoryEvent(old,i,j);persistHistory(next);historyUndo={before:old,after:next};flash('Stay removed. Undo available.');}catch(e){flash(e.message);}};
 window.roamUndoHistory=()=>{if(!historyUndo||state.stops!==historyUndo.after){flash('History has changed; undo is no longer available.');return;}try{persistHistory(historyUndo.before);historyUndo=null;flash('Stay restored.');}catch(e){flash(e.message);}};
 window.roamEditHistory=(i,j)=>{try{

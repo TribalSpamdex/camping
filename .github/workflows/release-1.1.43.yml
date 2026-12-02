@@ -133,3 +133,5 @@ jobs:
 # Retry: load the actual extracted destination module in the offline VM test fixture.
 
 # Retest final sheet, cancellation, repeat event identity and private history upgrade.
+
+# Final cumulative candidate: unresolved queue, postcode entry, no fabricated pins.
