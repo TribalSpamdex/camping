@@ -11,18 +11,21 @@ function createFlexibleParkups(E){
  }
  function valid(r){return r&&E.coord(r)&&r.cost===null&&r.strictFree===false&&typeof r.id==='string'&&typeof r.name==='string'&&['explicit_map_free_report','overnight_fee_unknown','layby_map_no_parking_fee','layby_tariff_unknown','scottish_rest_unknown'].includes(r.status)&&(r.parkingFeeReported===null||r.parkingFeeReported===0);}
  function validate(j){if(j?.schema!==1||!Array.isArray(j.records)||j.records.length>15000||!j.records.every(valid)||new Set(j.records.map(r=>r.id)).size!==j.records.length)throw Error('Invalid possible park-up file');return j.records;}
+ // Spatial proximity for blocked and already-used locations. Exact haversine is the final test.
+ function proximity(points,radius){const step=.01,grid=new Map(),add=p=>{if(!E.coord(p))return;const key=Math.floor(+p.lat/step)+','+Math.floor(+p.lon/step);if(!grid.has(key))grid.set(key,[]);grid.get(key).push(p);};for(const p of points)add(p);
+  const has=p=>{if(!E.coord(p))return false;const lat=radius/69,lon=lat/Math.max(.000001,Math.cos((Math.abs(+p.lat)+lat)*Math.PI/180));if(Math.abs(+p.lon)+lon>=180||Math.abs(+p.lat)+lat>=89.9)return [...grid.values()].some(a=>a.some(x=>E.distance(x,p)<radius));for(let i=Math.floor((+p.lat-lat)/step);i<=Math.floor((+p.lat+lat)/step);i++)for(let j=Math.floor((+p.lon-lon)/step);j<=Math.floor((+p.lon+lon)/step);j++)if((grid.get(i+','+j)||[]).some(x=>E.distance(x,p)<radius))return true;return false;};return {add,has};}
  // Keep the original snapshot authoritative; never duplicate an existing site.
  function merge(base,extra){
-  const rows=base.slice(),ids=new Set(rows.map(r=>r.id));
-  for(const r of extra){if(!valid(r)||ids.has(r.id)||rows.some(x=>E.distance(x,r)<.06))continue;rows.push(r);ids.add(r.id);}
+  const rows=base.slice(),ids=new Set(rows.map(r=>r.id)),occupied=proximity(rows,.06);
+  for(const r of extra){if(!valid(r)||ids.has(r.id)||occupied.has(r))continue;rows.push(r);ids.add(r.id);occupied.add(r);}
   return rows;
  }
  function nearby(rows,home,d,settings,filters,first,used=[],maxResults=6){
   if(!E.coord(home)||!E.coord(d))return [];
   const radius=Math.min(100,Math.max(1,+settings.stopRadius||30)),limit=E.price(filters.fridayMax)??120,base=E.road(home,d);
   if(base>(E.price(filters.maxDistance)??Infinity)+.01)return [];
-  const out=[];
-  for(const r of localRows(rows,first?home:d,first?limit:radius)){if(used.some(x=>E.distance(x,r)<.10)||r.tags?.fee==='yes'||r.tags?.charge||r.tags?.['fee:amount']||r.tags?.highway==='motorway')continue;
+  const out=[],excluded=proximity(used,.10);
+  for(const r of localRows(rows,first?home:d,first?limit:radius)){if(excluded.has(r)||r.tags?.fee==='yes'||r.tags?.charge||r.tags?.['fee:amount']||r.tags?.highway==='motorway')continue;
    if(r.width&&(!E.num(settings.width)||+settings.width+.5>r.width)||r.length&&(!E.num(settings.length)||+settings.length+2>r.length))continue;
    if(!E.fits({ ...r, tags:r.tags||{} },settings,filters.start))continue;
    const near=first?E.road(r,d):E.road(d,r),to=E.road(home,r),detour=Math.max(0,to+near-base);

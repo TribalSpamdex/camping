@@ -106,3 +106,5 @@ jobs:
 
 # Benchmark compares current index and current full scan.
 # Existing release gates plus weather, downgrade and flexible-activity regressions.
+
+# Spatial exclusion parity regression added; exact distance remains authoritative.
