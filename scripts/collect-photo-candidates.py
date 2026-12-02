@@ -18,9 +18,17 @@ UA = "ROAM/1.1.37 (https://github.com/TribalSpamdex/camping; open destination ph
 COMMONS = "commons.wikimedia.org"
 WIKI = "en.wikipedia.org"
 UPLOAD = "upload.wikimedia.org"
+THUMB = "thumb.wikimedia.org"
 MAX_BYTES = 8 * 1024 * 1024
 Image.MAX_IMAGE_PIXELS = 30_000_000
 ALIAS = {
+    "Glencaple and the Nith Estuary": "Glencaple",
+    "Boroughbridge and River Ure": "Boroughbridge",
+    "Happisburgh Coast": "Happisburgh",
+    "Byland Abbey countryside": "Byland Abbey",
+    "Dover and Deal Coast": "White Cliffs of Dover",
+    "Bibury and Coln Valley": "Bibury",
+    "Balintore and the Seaboard villages": "Balintore, Easter Ross",
     "Lynton & Lynmouth": "Lynton and Lynmouth",
     "St Ives": "St Ives, Cornwall",
     "Beer": "Beer, Devon",
@@ -107,7 +115,7 @@ def metadata(page):
     if not safe_url(licence_url, "creativecommons.org"):
         raise ValueError("Missing or unsupported licence URL")
     source, image_url = info.get("descriptionurl", ""), info.get("thumburl", "")
-    if not title.startswith("File:") or not safe_url(source, COMMONS) or not safe_url(image_url, UPLOAD):
+    if not title.startswith("File:") or not safe_url(source, COMMONS) or not (safe_url(image_url, UPLOAD) or safe_url(image_url, THUMB)):
         raise ValueError("Unexpected source or thumbnail URL")
     if info.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
         raise ValueError("Unsupported non-raster or non-photographic file format")
@@ -152,7 +160,7 @@ def candidates(row, existing):
                 try_query("article lead: " + page["title"], lambda: file_page(page["pageimage"]))
     except Exception as error:
         errors.append(dict(method="article lead", reason=str(error)))
-    for query in ('"' + name + '" ' + county, '"' + article + '"'):
+    for query in ('"' + name + '" ' + county, '"' + article + '"', '"' + article.split(",")[0] + '" ' + county, '"' + article.split(",")[0] + '"'):
         try_query("Commons text search: " + query,
                   lambda: api(COMMONS, action="query", generator="search", gsrsearch=query,
                               gsrnamespace=6, gsrlimit=6, prop="imageinfo",
@@ -163,7 +171,9 @@ def candidates(row, existing):
 
 
 def preview(candidate, directory, number):
-    data, mime = request(candidate["url"], UPLOAD, MAX_BYTES, "image/*")
+    url = candidate["url"]
+    host = THUMB if safe_url(url, THUMB) else UPLOAD
+    data, mime = request(url, host, MAX_BYTES, "image/*")
     if mime not in ("image/jpeg", "image/png", "image/webp"):
         raise ValueError("Unexpected thumbnail content type: " + mime)
     with Image.open(io.BytesIO(data)) as image:
