@@ -141,3 +141,5 @@ jobs:
 # Retry 4: test real origin disconnection in both browser engines rather than WebKit network-emulation internal failure.
 
 # Retry 5: defend WebKit cached images with verified direct cache recovery and reconstructed cached responses.
+
+# Retry 6: verify the whole detail-photo fallback sequence, including smaller same-subject card before representative scenery.
