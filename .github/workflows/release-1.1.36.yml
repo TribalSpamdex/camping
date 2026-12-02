@@ -54,24 +54,19 @@ jobs:
           node scripts/test-v1.1.26.cjs | tee evidence/v1.1.26.log
           node --test scripts/test-on-road.cjs | tee evidence/on-road.log
       - run: npm install --no-save playwright@1.62.1
-      - name: Install browser system dependencies
-        timeout-minutes: 15
-        run: |
-          set -euo pipefail
-          # Avoid the intermittent EC2 regional Ubuntu mirror stalls.
-          sudo sed -i -E 's@https?://[a-z0-9.-]+\.ec2\.archive\.ubuntu\.com/ubuntu/?@http://archive.ubuntu.com/ubuntu/@g' /etc/apt/sources.list.d/ubuntu.sources
-          npx playwright install-deps chromium webkit
-      - name: Install Chromium
-        timeout-minutes: 3
-        run: npx playwright install chromium
-      - name: Install WebKit
-        timeout-minutes: 3
-        run: npx playwright install webkit
+      - name: Pull matching Playwright browser image
+        timeout-minutes: 12
+        run: docker pull mcr.microsoft.com/playwright:v1.62.1-noble
       - name: Responsive, faults, scenarios and upgrade browser gates
+        timeout-minutes: 20
         run: |
           set -euo pipefail
           mkdir -p ../baseline
           git archive 54f8d2e37f525ad90a456d47806069ad77a4cec2 | tar -x -C ../baseline
+          docker run --rm --ipc=host --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+            -v "$GITHUB_WORKSPACE:/work" -v "$GITHUB_WORKSPACE/../baseline:/baseline:ro" \
+            -w /work mcr.microsoft.com/playwright:v1.62.1-noble bash -euo pipefail -c '
           node scripts/test-share-app-browser.cjs | tee evidence/share-app-browser.log
           node scripts/test-real-catalogue-browser.cjs | tee evidence/catalogue-browser.log
           node test-browser.cjs | tee evidence/browser.log
@@ -85,6 +80,7 @@ jobs:
           node test-scenarios.cjs | tee evidence/scenarios.log
           node test-live-discovery.cjs | tee evidence/snapshot-discovery.log
           node test-live-browser.cjs | tee evidence/live-browser.log
+          '
       - name: Publish the exact tested candidate without overwriting later work
         run: |
           set -euo pipefail
