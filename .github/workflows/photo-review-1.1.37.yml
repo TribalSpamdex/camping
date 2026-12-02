@@ -1,0 +1,45 @@
+name: ROAM photograph candidate acquisition (no release)
+on:
+  push:
+    branches: [dev/v1.1.37-destination-photography]
+    paths:
+      - '.github/workflows/photo-review-1.1.37.yml'
+      - 'scripts/collect-photo-candidates.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roam-photo-review-1-1-37
+  cancel-in-progress: false
+jobs:
+  review-candidates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate catalogue and parser
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python -m unittest discover -s scripts -p test_photo_inventory.py
+          python scripts/photo_inventory.py > evidence/photo-inventory.json
+          python -m py_compile scripts/collect-photo-candidates.py
+      - name: Install image decoder
+        run: python -m pip install Pillow==11.3.0
+      - name: Acquire candidates and visual review sheets
+        run: python scripts/collect-photo-candidates.py
+      - name: Confirm production assets unchanged
+        if: always()
+        run: git diff --exit-code -- index.html sw.js version.json photo-data.js photo-data.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roam-photo-review-candidates
+          path: |
+            evidence/photo-inventory.json
+            evidence/photo-review/
+          if-no-files-found: warn
+          retention-days: 14
