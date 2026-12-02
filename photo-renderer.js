@@ -58,12 +58,49 @@
       '<img class="'+(cover?'cover':'')+'" src="'+escape(first.src)+'" alt="'+escape(first.subject)+'" width="'+first.width+'" height="'+first.height+'" loading="'+(cover?'eager':'lazy')+'" decoding="async" onerror="RoamPhotography.fail(this)">'+
       '<figcaption>'+credits(first)+'</figcaption></figure>';
   }
+  // Some WebKit builds fail a cached image request after an origin outage.
+  // Recover the same approved local bytes directly from Cache Storage once,
+  // without changing the depicted subject or making a network request.
+  async function recoverCached(img,parent,index,choice){
+    if(!choice||choice.illustration||!PATH.test(choice.src.replace(/^\.\//,'')))return false;
+    try{
+      const target=new URL(choice.src,document.baseURI);
+      const names=(await caches.keys()).filter(n=>n.startsWith('roam-photographs-'));
+      for(const name of names){
+        const response=await (await caches.open(name)).match(target.href);
+        if(!response||!response.ok||!(response.headers.get('content-type')||'').toLowerCase().startsWith('image/webp'))continue;
+        const bytes=await response.arrayBuffer();
+        if(bytes.byteLength<12||bytes.byteLength>140*1024)continue;
+        const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+        if(!hash.startsWith(choice.src.split('/').pop().slice(0,24)))continue;
+        if(!img.isConnected||img.closest('figure[data-photo-chain]')!==parent||Number(parent.dataset.photoIndex)!==index)return false;
+        const url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+        const clean=()=>{URL.revokeObjectURL(url);img.removeEventListener('load',clean);img.removeEventListener('error',clean);};
+        img.addEventListener('load',clean,{once:true});img.addEventListener('error',clean,{once:true});
+        img.src=url;return true;
+      }
+    }catch{}
+    return false;
+  }
   function fail(img){
     const parent=img&&img.closest&&img.closest('figure[data-photo-chain]');
     if(!parent||!img.isConnected)return;
     let choices;try{choices=JSON.parse(parent.dataset.photoChain)}catch{return}
-    const i=Number(parent.dataset.photoIndex)+1;
-    if(!Array.isArray(choices)||!choices[i])return;
+    const index=Number(parent.dataset.photoIndex);
+    if(!Array.isArray(choices)||!choices[index])return;
+    if(parent.dataset.photoCachePending===String(index))return;
+    if(typeof navigator!=='undefined'&&navigator.serviceWorker?.controller&&typeof caches!=='undefined'&&parent.dataset.photoCacheTried!==String(index)&&!choices[index].illustration){
+      parent.dataset.photoCacheTried=String(index);
+      parent.dataset.photoCachePending=String(index);
+      recoverCached(img,parent,index,choices[index]).then(ok=>{
+        delete parent.dataset.photoCachePending;
+        if(!ok&&img.isConnected&&Number(parent.dataset.photoIndex)===index)advance(img,parent,choices,index+1);
+      });return;
+    }
+    advance(img,parent,choices,index+1);
+  }
+  function advance(img,parent,choices,i){
+    if(!choices[i]||!img.isConnected)return;
     const choice=choices[i];
     parent.dataset.photoIndex=String(i);
     img.alt=choice.subject;

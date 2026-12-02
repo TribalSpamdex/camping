@@ -139,3 +139,5 @@ jobs:
 # Retry 3: isolate actual failed/corrupt image in independent DOM; verify committed binaries byte-for-byte.
 
 # Retry 4: test real origin disconnection in both browser engines rather than WebKit network-emulation internal failure.
+
+# Retry 5: defend WebKit cached images with verified direct cache recovery and reconstructed cached responses.
