@@ -1,8 +1,8 @@
 {
-  "reviewedArtifact": 15594732739,
-  "reviewedRun": 46862677924,
+  "reviewedArtifact": 15592619988,
+  "reviewedRun": 46863163682,
   "reviewedDate": "2026-12-02",
-  "approvalStatus": "partial",
+  "approvalStatus": "complete",
   "approved": {
     "d0": {
       "preview": "previews/d0-1.webp",
@@ -19,14 +19,39 @@
       "subject": "Valley of Rocks from Hollerday Hill",
       "precision": "place"
     },
+    "d3": {
+      "preview": "previews/d3-7.webp",
+      "subject": "Lynmouth harbour and village below the wooded hills",
+      "precision": "place"
+    },
+    "d4": {
+      "preview": "previews/d4-6.webp",
+      "subject": "Clovelly harbour, beach and harbourside cottages",
+      "precision": "place"
+    },
+    "d5": {
+      "preview": "previews/d5-6.webp",
+      "subject": "Haytor and open Dartmoor moorland",
+      "precision": "place"
+    },
     "d6": {
       "preview": "previews/d6-1.webp",
       "subject": "White Lady waterfall at Lydford Gorge",
       "precision": "place"
     },
+    "d7": {
+      "preview": "previews/d7-4.webp",
+      "subject": "Salcombe from the Kingsbridge Estuary",
+      "precision": "place"
+    },
     "d8": {
       "preview": "previews/d8-2.webp",
       "subject": "Inner Hope Cove from the harbour",
+      "precision": "place"
+    },
+    "d9": {
+      "preview": "previews/d9-4.webp",
+      "subject": "The beach and cliffs at Beer, Devon",
       "precision": "place"
     },
     "d10": {
@@ -74,6 +99,11 @@
       "subject": "Durdle Door and the sea",
       "precision": "place"
     },
+    "d19": {
+      "preview": "previews/d19-7.webp",
+      "subject": "Studland Bay and beach huts at dusk",
+      "precision": "place"
+    },
     "d20": {
       "preview": "previews/d20-2.webp",
       "subject": "Seatown beach looking towards Golden Cap",
@@ -97,6 +127,11 @@
     "d24": {
       "preview": "previews/d24-2.webp",
       "subject": "Mountain view from Pen y Fan, Brecon Beacons",
+      "precision": "place"
+    },
+    "d25": {
+      "preview": "previews/d25-5.webp",
+      "subject": "Sgwd yr Eira waterfall on the Four Waterfalls Walk",
       "precision": "place"
     },
     "d26": {
@@ -124,6 +159,16 @@
       "subject": "Aber Falls from the footpath, photographed in 1965",
       "precision": "place"
     },
+    "d31": {
+      "preview": "previews/d31-5.webp",
+      "subject": "Barmouth beach and distant mountains",
+      "precision": "place"
+    },
+    "d32": {
+      "preview": "previews/d32-4.webp",
+      "subject": "Suspension bridge and river at Betws-y-Coed",
+      "precision": "place"
+    },
     "d33": {
       "preview": "previews/d33-1.webp",
       "subject": "Newborough Beach from Llanddwyn Island",
@@ -139,14 +184,39 @@
       "subject": "Upland scrub in the Quantock Hills",
       "precision": "place"
     },
+    "d36": {
+      "preview": "previews/d36-3.webp",
+      "subject": "Porlock Weir harbour at first light",
+      "precision": "place"
+    },
     "d37": {
       "preview": "previews/d37-1.webp",
       "subject": "Crook Peak looking towards Compton Hill, Mendip Hills",
       "precision": "place"
     },
+    "d38": {
+      "preview": "previews/d38-4.webp",
+      "subject": "Cannop woodlands and bluebells, Forest of Dean",
+      "precision": "place"
+    },
     "d39": {
       "preview": "previews/d39-1.webp",
       "subject": "River Wye from Symonds Yat Rock, photographed in 1963",
+      "precision": "place"
+    },
+    "d40": {
+      "preview": "previews/d40-4.webp",
+      "subject": "River Wye at Tintern",
+      "precision": "place"
+    },
+    "d41": {
+      "preview": "previews/d41-4.webp",
+      "subject": "Lakeside at Cotswold Water Park",
+      "precision": "place"
+    },
+    "d42": {
+      "preview": "previews/d42-3.webp",
+      "subject": "Malvern Hills above the surrounding countryside",
       "precision": "place"
     },
     "d43": {
@@ -169,14 +239,29 @@
       "subject": "Tour boat and hills at Loch Lomond",
       "precision": "place"
     },
+    "d47": {
+      "preview": "previews/d47-5.webp",
+      "subject": "Three Sisters of Glencoe",
+      "precision": "place"
+    },
     "d48": {
       "preview": "previews/d48-3.webp",
       "subject": "Linn of Dee near Braemar in the Cairngorms",
       "precision": "place"
     },
+    "d49": {
+      "preview": "previews/d49-6.webp",
+      "subject": "The Quiraing escarpment on the Isle of Skye",
+      "precision": "place"
+    },
     "d50": {
       "preview": "previews/d50-3.webp",
       "subject": "Lochan on Flanders Moss",
+      "precision": "place"
+    },
+    "d51": {
+      "preview": "previews/d51-4.webp",
+      "subject": "Morton Lochs beside Tentsmuir Forest",
       "precision": "place"
     },
     "d52": {
@@ -209,6 +294,11 @@
       "subject": "Clifftops at Watergate Bay",
       "precision": "place"
     },
+    "d58": {
+      "preview": "previews/d58-6.webp",
+      "subject": "Padstow harbour",
+      "precision": "place"
+    },
     "d59": {
       "preview": "previews/d59-2.webp",
       "subject": "Stream beside a trail in Cardinham Woods",
@@ -229,9 +319,24 @@
       "subject": "Gyllyngvase Beach and Pendennis Castle, photographed in 1964",
       "precision": "place"
     },
+    "d63": {
+      "preview": "previews/d63-7.webp",
+      "subject": "Exmouth beach",
+      "precision": "place"
+    },
+    "d64": {
+      "preview": "previews/d64-4.webp",
+      "subject": "Pebble beach at Budleigh Salterton",
+      "precision": "place"
+    },
     "d65": {
       "preview": "previews/d65-2.webp",
       "subject": "Heddon Valley from Heddon's Mouth Cleave",
+      "precision": "place"
+    },
+    "d66": {
+      "preview": "previews/d66-3.webp",
+      "subject": "Tarr Steps clapper bridge across the River Barle",
       "precision": "place"
     },
     "d67": {
@@ -259,6 +364,11 @@
       "subject": "River confluence in Craig-y-Nos Country Park",
       "precision": "place"
     },
+    "d72": {
+      "preview": "previews/d72-4.webp",
+      "subject": "Nith Estuary from near Glencaple",
+      "precision": "place"
+    },
     "d73": {
       "preview": "previews/d73-2.webp",
       "subject": "Caerlaverock nature reserve from a hide",
@@ -277,6 +387,11 @@
     "d76": {
       "preview": "previews/d76-1.webp",
       "subject": "Walking path on Malmsmead Hill, Exmoor",
+      "precision": "place"
+    },
+    "d77": {
+      "preview": "previews/d77-2.webp",
+      "subject": "Heather moor above Farndale, North York Moors",
       "precision": "place"
     },
     "d78": {
@@ -309,10 +424,25 @@
       "subject": "The Roaches and Hen Cloud viewed from the moors",
       "precision": "place"
     },
+    "d84": {
+      "preview": "previews/d84-5.webp",
+      "subject": "Holkham Beach, North Norfolk Coast",
+      "precision": "place"
+    },
+    "d85": {
+      "preview": "previews/d85-6.webp",
+      "subject": "Happisburgh cliffs and beach",
+      "precision": "place"
+    },
     "d86": {
       "preview": "previews/d86-1.webp",
       "subject": "Byland Abbey ruins and surrounding grass",
       "precision": "place"
+    },
+    "d87": {
+      "preview": "previews/d87-3.webp",
+      "subject": "River Glaslyn near Bethania Bridge downstream from Llyn Gwynant",
+      "precision": "locality"
     },
     "d88": {
       "preview": "previews/d88-1.webp",
@@ -339,6 +469,11 @@
       "subject": "Sunlit beech woodland at Two Mile Bottom, Thetford Forest",
       "precision": "place"
     },
+    "d94": {
+      "preview": "previews/d94-6.webp",
+      "subject": "Willows on the River Stour in Dedham Vale",
+      "precision": "place"
+    },
     "d95": {
       "preview": "previews/d95-1.webp",
       "subject": "White Cliffs of Dover",
@@ -352,6 +487,11 @@
     "d97": {
       "preview": "previews/d97-1.webp",
       "subject": "Arlington Row cottages in Bibury",
+      "precision": "place"
+    },
+    "d98": {
+      "preview": "previews/d98-7.webp",
+      "subject": "Traeth Harlech beach",
       "precision": "place"
     },
     "d99": {
@@ -373,6 +513,14 @@
       "preview": "previews/d102-2.webp",
       "subject": "Budle Bay coastal path and sea",
       "precision": "place"
+    },
+    "d103": {
+      "preview": "previews/d103-2.webp",
+      "subject": "Nyfer Estuary at Newport, Pembrokeshire",
+      "precision": "place"
     }
+  },
+  "representative": {
+    "d91": "d92"
   }
 }
