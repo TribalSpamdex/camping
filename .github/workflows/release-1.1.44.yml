@@ -129,3 +129,5 @@ jobs:
             scripts/test-private-history.cjs
             scripts/scenic-photo-approvals.json
             scripts/destination-visit-review.json
+
+# Rerun after correcting the version expectations in the actual prior-release upgrade fixture.
