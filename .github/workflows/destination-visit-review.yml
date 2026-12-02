@@ -1,0 +1,36 @@
+name: ROAM first visitor-access and photography review (no release)
+on:
+  push:
+    branches: [dev/v1.2.0-destination-acquisition]
+    paths: ['.github/workflows/destination-visit-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: roam-scenic-destination-candidates
+          run-id: 46886612112
+          github-token: ${{ github.token }}
+          path: evidence/destination-acquisition
+      - run: python -m pip install Pillow==11.3.0
+      - name: Validate and acquire images for source-reviewed visit starts
+        run: python scripts/collect_reviewed_visits.py
+      - name: Verify existing production files untouched
+        if: always()
+        run: git diff --exit-code -- index.html sw.js version.json photo-data.js photo-data.json photos
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roam-destination-visit-review
+          path: evidence/destination-visit-review/
+          if-no-files-found: warn
+          retention-days: 30
