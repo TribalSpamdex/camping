@@ -1,0 +1,24 @@
+name: ROAM staged visitor trip coverage matrix (no release)
+on:
+  push:
+    branches: [dev/v1.2.0-destination-acquisition]
+    paths: ['.github/workflows/staged-visit-matrix.yml','scripts/staged-visit-matrix.cjs']
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/staged-visit-matrix.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roam-staged-visit-matrix
+          path: evidence/staged-visit-matrix.json
+          if-no-files-found: warn
+          retention-days: 30
