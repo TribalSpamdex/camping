@@ -92,6 +92,17 @@ function createRoamEngine(){
   }
   return beam[0]?.out||[];
  }
+ // Pure route cache validation and day totals. Invalid data never masquerades as verified.
+ function validRoute(route,points,key,now=Date.now()){
+  const finite=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
+  return !!route&&route.key===key&&finite(route.updated)&&route.updated<=now+300000&&now-route.updated<7*86400000&&finite(route.mi)&&finite(route.minutes)&&Array.isArray(route.legs)&&route.legs.length===points.length-1&&route.legs.every(l=>l&&finite(l.mi)&&finite(l.minutes))&&Array.isArray(route.geometry)&&route.geometry.length>=2&&route.geometry.length<=100000&&route.geometry.every(coord);
+ }
+ function routeDayTotals(points,dayEnds,route,key,now=Date.now()){
+  const fresh=validRoute(route,points,key,now),dayMiles=[],dayMinutes=[];let edge=0;
+  for(const end of dayEnds){let mi=0,mins=0;while(edge<end){const leg=fresh?route.legs[edge]:null,n=leg?.mi??road(points[edge],points[edge+1]);mi+=n;mins+=leg?.minutes??n/43*60;edge++;}dayMiles.push(mi);dayMinutes.push(mins);}
+  return {fresh,dayMiles,dayMinutes,mi:dayMiles.reduce((a,b)=>a+b,0),geometry:fresh?route.geometry:null};
+ }
+ function cardSummary(p){const nights=p.plan.length,filled=p.plan.filter(n=>n.stop).length;return {nights,filled,partial:filled<nights,checks:p.plan.filter(n=>n.stop&&!evidence(n.stop)).length,unknown:p.cost.unknown.length>0};}
  function itineraryMiles(home,d,plan){let p=home,mi=0;for(let i=0;i<plan.length;i++){if(i===1){mi+=road(p,d);p=d;}const x=plan[i].stop;if(x){mi+=road(p,x);p=x;}else if(i===0){mi+=road(p,d);p=d;}if(i>=1){mi+=road(p,d);p=d;}}mi+=road(p,d)+road(d,home);return mi;}
  function budget(mi,plan,s,f){const fuelL=litres(mi,s.mpg),unit=positive(s.fuel),fuel=fuelL!==null&&unit!==null?fuelL*unit:null;let accommodation=0,unknownNights=0,guideMin=0,guideMax=0,guideNights=0,guideOpenEnded=false;for(const n of plan){const charge=nightCharge(n.stop);if(charge===null){unknownNights++;const g=n.stop?.guide;if(positive(g?.min)){guideMin+=g.min;guideMax+=g.max??g.min;if(price(g.max)===null||g.max<g.min)guideOpenEnded=true;guideNights++;}}else accommodation+=charge;}const donationSuggested=plan.reduce((a,n)=>a+(price(n.stop?.optionalDonation)??0),0);const extra=['parking','admission','tolls','pubSpend','food','contingency'].map(k=>[k,price(f[k])]);const unknown=extra.filter(([k,v])=>v===null).map(([k])=>k);if(unknownNights)unknown.push(unknownNights+' overnight cost(s)');const provisional=plan.filter(n=>n.stop&&!evidence(n.stop)).length;if(provisional)unknown.push(provisional+' overnight permission/price check(s)');if(fuel===null)unknown.push('fuel');const subtotal=(fuel??0)+accommodation+extra.reduce((a,[k,v])=>a+(v??0),0);return {fuelL,fuel,accommodation,guideMin,guideMax,guideNights,guideOpenEnded,donationSuggested,extra,unknown,subtotal,over:price(f.budget)!==null&&subtotal>+f.budget};}
  function fuelRange(mi,s){const capacity=positive(s.tank),level=price(s.fuelLevel),reserve=price(s.reserve)??10,need=litres(mi,s.mpg);if(capacity===null||level===null||level>capacity||reserve>=capacity||need===null)return null;return {need,capacity,level,reserve,purchase:Math.max(0,need+reserve-level),firstRange:Math.max(0,level-reserve)*s.mpg/4.54609,fullRange:(capacity-reserve)*s.mpg/4.54609,finalIfNoPurchase:level-need};}
@@ -358,7 +369,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {firstNightAreas,overnightPosition,overnightProgressPenalty,weekendDates,parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,compareWeather,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {firstNightAreas,overnightPosition,overnightProgressPenalty,weekendDates,parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,compareWeather,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validRoute,routeDayTotals,cardSummary,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;
