@@ -8,9 +8,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: roam-photo-review-1-1-37
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   review-candidates:
     runs-on: ubuntu-24.04
@@ -29,6 +30,13 @@ jobs:
           python -m py_compile scripts/collect-photo-candidates.py
       - name: Install image decoder
         run: python -m pip install Pillow==11.3.0
+      - name: Resume verified preview checkpoint from first acquisition
+        uses: actions/download-artifact@v4
+        with:
+          name: roam-photo-review-candidates
+          run-id: 46861082808
+          github-token: ${{ github.token }}
+          path: evidence
       - name: Acquire candidates and visual review sheets
         run: python scripts/collect-photo-candidates.py
       - name: Confirm production assets unchanged
