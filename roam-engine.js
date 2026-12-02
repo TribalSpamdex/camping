@@ -74,15 +74,17 @@ function createRoamEngine(){
    for(const raw of rows){
     const x=pricedStop(raw,date);
     if(!((fits(x,s,date)&&match(x,mode,cap))||(allowDraft&&draftEligible(x,s,date,mode,cap,allowDraft==='price-check'))))continue;
-    const to=road(prev,x),near=road(d,x),from=road(x,d),charge=nightCharge(x);
+    const to=road(prev,x),from=road(x,d),near=i===0?from:road(d,x),charge=nightCharge(x);
     if(!overnightPosition(homeToDest,to,near,limit,rad,i===0))continue;
     ranked.push({x,charge,score:to+from-prevToDest+distance(d,x)*(i===0?.25:1) +overnightProgressPenalty(homeToDest,near,limit,i===0)+(charge??0)*1.1+(evidence(x)?-30:45)+(charge===null?100:0)});
    }
    ranked.sort((a,b)=>a.score-b.score);
+   const futureIds=new Set(dates.slice(i+1).map(dt=>overrides[dt]).filter(Boolean));
+   const reserved=rows.filter(x=>futureIds.has(x.id));
    let next=[];
    for(const path of beam){
     const options=ranked.filter(({x,charge})=>!path.used.has(x.id)&&!path.out.some(n=>n.stop&&distance(n.stop,x)<.1)&&path.spent+(charge??0)<=total);
-    const requested=overrides[date];const choices=requested?options.filter(o=>o.x.id===requested):options.slice(0,8);
+    const requested=overrides[date];const choices=requested?options.filter(o=>o.x.id===requested):options.filter(o=>!reserved.some(x=>x.id===o.x.id||distance(x,o.x)<.1)).slice(0,8);
     for(const o of choices){next.push({out:[...path.out,{date,mode,stop:o.x,alternatives:options.filter(v=>v.x.id!==o.x.id).slice(0,8).map(v=>v.x)}],used:new Set([...path.used,o.x.id]),spent:path.spent+(nightCharge(o.x)??0),score:path.score+o.score});}
     if(!choices.length)next.push({...path,out:[...path.out,{date,mode,stop:null,alternatives:[]}],score:path.score+100000});
    }
