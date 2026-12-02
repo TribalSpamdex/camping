@@ -290,11 +290,41 @@ function createRoamEngine(){
   for(const x of stops){if(!coord(x))continue;const key='stop:'+pointKey(x);if(seen.has(key))continue;seen.add(key);
    const known=x.permission==='Permission confirmed at time of visit'&&validDate(x.checked)&&validDate(today)&&x.checked<=today&&Date.parse(today)-Date.parse(x.checked)<=(x.refreshDays||365)*86400000;
    const category=x.permission==='Not permitted'?'restricted':known&&price(x.cost)===0?'free':known&&price(x.cost)>0?'paid':'saved';
-   out.push({id:key,name:cleanName(x.name)||'Saved stop',lat:+x.lat,lon:+x.lon,category,visited:x.visited===true||x.permission==='Previously used, recheck'||x.permission==='Permission confirmed at time of visit',date:x.checked||x.visitDate||x.added||'',cost:price(x.cost),notes:String(x.notes||'').slice(0,1000)});
+   out.push({id:key,name:cleanName(x.name)||'Saved stop',lat:+x.lat,lon:+x.lon,category,visited:x.visited===true||x.permission==='Previously used, recheck'||x.permission==='Permission confirmed at time of visit',date:x.visitDate||x.checked||x.added||'',cost:price(x.cost),notes:String(x.notes||'').slice(0,1000)});
   }
   for(const v of visited){const x=destinations.find(d=>d.id===v.id);if(!coord(x)||seen.has('destination:'+x.id))continue;seen.add('destination:'+x.id);out.push({id:'destination:'+x.id,name:x.name,lat:+x.lat,lon:+x.lon,category:'destination',visited:true,date:v.date||'',destId:x.id});}
   return out;
  }
+ // Actual stays are separate from permission checks and current tariffs.
+ function recordStay(location,previous,input,today){
+  if(!Array.isArray(previous)||!validDate(today)||!coord(location)||location.lat<49||location.lat>61||location.lon<-9||location.lon>3||!cleanName(location.name))throw Error('A valid UK location is required');
+  const date=input?.date;if(!validDate(date)||date>today)throw Error('Enter an actual stay date, not a future date');
+  const raw=input?.paid,paid=raw==null||String(raw).trim()===''?null:price(raw);
+  if(raw!=null&&String(raw).trim()!==''&&(paid===null||paid>10000))throw Error('Enter an amount from £0 to £10,000, or leave blank');
+  const note=String(input?.note||'').trim().slice(0,1000),name=cleanName(location.name);
+  const exact=previous.findIndex(x=>coord(x)&&distance(x,location)<.02&&(x.roamId===location.id||x.roamId===location.roamId||x.sourceStopId===location.id||normalizeName(x.name)===normalizeName(name)));
+  const near=exact>=0?exact:previous.findIndex(x=>coord(x)&&distance(x,location)<.03);
+  const index=near,old=index<0?null:previous[index];
+  const dates=Array.isArray(old?.stayHistory)?old.stayHistory.filter(x=>validDate(x?.date)&&x.date<=today):[];
+  const entries=new Map(dates.map(x=>[x.date,x]));
+  if(validDate(old?.visitDate)&&old.visitDate<=today&&!entries.has(old.visitDate))entries.set(old.visitDate,{date:old.visitDate,paid:null,note:''});
+  entries.set(date,{date,paid,note});
+  const stayHistory=[...entries.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,365);
+  // Preserve any existing restriction, verification, source and tariff. A
+  // historical amount paid is not a new permission or price verification.
+  const restricted=location.prohibited||location.permission==='Not permitted';
+  const type=location.kind==='Campsite'||old?.stayKind==='Campsite'?'Campsite':'Saved stop';
+  const permission=restricted?'Not permitted':old?.permission==='Not permitted'||old?.permission==='Permission confirmed at time of visit'?old.permission:'Previously used, recheck';
+  const sourceStopId=typeof location.id==='string'?location.id.slice(0,160):undefined;
+  const latest=stayHistory[0];
+  const r={...(old||{name,lat:+location.lat,lon:+location.lon,roamId:'personal-stay-'+Number(location.lat).toFixed(5)+','+Number(location.lon).toFixed(5),added:today,cost:null,notes:'',tags:location.tags||{}}),
+   permission,visited:true,visitDate:latest.date,stayHistory,stayKind:type,lastPaid:latest.paid,sourceStopId:old?.sourceStopId||sourceStopId};
+  if(location.requiredPurchase)r.requiredPurchase=true;
+  if(location.hostTermsUnknown)r.hostTermsUnknown=true;
+  const stops=previous.slice();if(index<0)stops.unshift(r);else stops[index]=r;
+  return {stops,record:r,added:index<0,updated:entries.has(date)};
+ }
+
  function importStayHistory(input,previous,today){
   if(!Array.isArray(input)||!input.length||input.length>1000||!validDate(today))throw Error('Select a JSON list of 1 to 1,000 personal stays');
   let stops=previous.slice(),added=0,skipped=0;
@@ -369,7 +399,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {firstNightAreas,overnightPosition,overnightProgressPenalty,weekendDates,parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,compareWeather,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validRoute,routeDayTotals,cardSummary,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {firstNightAreas,overnightPosition,overnightProgressPenalty,weekendDates,parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,recordStay,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,compareWeather,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validRoute,routeDayTotals,cardSummary,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;

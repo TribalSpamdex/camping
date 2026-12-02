@@ -1,0 +1,17 @@
+const A=require('node:assert/strict'),E=require('../roam-engine');
+const now='2026-12-02',loc={id:'test-stop',name:'Test park-up',lat:51.2,lon:-4.1,kind:'Parking',tags:{}};
+const log=(x,stops,date=now,paid='',note='')=>E.recordStay(x,stops,{date,paid,note},now);
+let r=log(loc,[],'2026-11-28','0','Quiet night');
+A.equal(r.stops.length,1);A.equal(r.record.cost,null);A.equal(r.record.lastPaid,0);A.equal(r.record.permission,'Previously used, recheck');A.equal(r.record.visited,true);
+let pins=E.personalPins(r.stops,[],[],now);A.equal(pins.length,1);A.equal(pins[0].visited,true);A.equal(pins[0].category,'saved');A.equal(pins[0].date,'2026-11-28');
+r=log(loc,r.stops,'2026-12-01','12');A.equal(r.stops.length,1);A.equal(r.record.stayHistory.length,2);A.equal(r.record.lastPaid,12);A.equal(r.record.cost,null);
+r=log(loc,r.stops,'2026-12-01','12','Updated notes');A.equal(r.record.stayHistory.length,2);A.equal(r.record.stayHistory[0].note,'Updated notes');
+r=log(loc,r.stops,'2026-11-29','');A.equal(r.record.lastPaid,12);A.equal(r.record.visitDate,'2026-12-01');A.equal(r.record.stayHistory[1].paid,null);
+let verified={...r.record,permission:'Permission confirmed at time of visit',checked:'2026-11-28',cost:0,verificationMethod:'sign checked'};
+let v=log(loc,[verified],now,'15');A.equal(v.record.cost,0);A.equal(v.record.checked,'2026-11-28');A.equal(v.record.lastPaid,15);A.equal(v.record.verificationMethod,'sign checked');
+let restricted=log(loc,[{...verified,permission:'Not permitted'}]);A.equal(restricted.record.permission,'Not permitted');
+let campsite=log({...loc,kind:'Campsite'},[],now,'0');A.equal(campsite.record.stayKind,'Campsite');A.equal(campsite.record.cost,null);
+A.throws(()=>log(loc,[],'2026-12-03','0'));A.throws(()=>log(loc,[],now,'-1'));A.throws(()=>log({...loc,lat:999},[]));
+const input=[verified];const json=JSON.stringify(input);log(loc,input);A.equal(JSON.stringify(input),json);
+A.equal(E.personalPins(JSON.parse(JSON.stringify(r.stops)),[],[],now).length,1);
+console.log('Stay history: repeat visits, actual spend, unknown costs, map pins, restrictions, immutable original data and date validation passed');
