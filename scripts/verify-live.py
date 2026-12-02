@@ -22,6 +22,10 @@ if Path('uk-catalogue/manifest.json').exists():
     tiles = json.loads(Path('uk-catalogue/manifest.json').read_text())['tiles']
     if tiles:
         FILES.extend('uk-catalogue/'+tiles[i]['path'] for i in sorted({0,len(tiles)//4,len(tiles)//2,3*len(tiles)//4,len(tiles)-1}))
+if Path('photos/cache-manifest.json').exists():
+    FILES.extend(['photo-data.json','photo-renderer.js','photos/cache-manifest.json','photos/licences.json'])
+    photo_assets = json.loads(Path('photos/cache-manifest.json').read_text())['assets']
+    FILES.extend(sorted(photo_assets))
 version = json.loads(Path('version.json').read_text())['version']
 commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
 
