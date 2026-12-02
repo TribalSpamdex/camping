@@ -1,0 +1,2498 @@
+{
+  "d0": {
+    "assetId": "asset-b1751fe13784118b21887c79",
+    "subject": "View from Marine Drive, Woolacombe, towards Baggy Point",
+    "file": "File:North Devon , Baggy Point - geograph.org.uk - 1156500.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:North_Devon_,_Baggy_Point_-_geograph.org.uk_-_1156500.jpg",
+    "author": "Lewis Clarke",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/bb21e8a25e2b46ef5c7f8eda-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 7916,
+      "sha256": "bb21e8a25e2b46ef5c7f8eda1932bfc2113aab07e35a67262a9db9dbc933bf9c"
+    },
+    "detail": {
+      "path": "photos/f487d7ea84a7c3f90be8cb26-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 23362,
+      "sha256": "f487d7ea84a7c3f90be8cb26a6e15735443269d69a3d965bef95a150886e012f"
+    }
+  },
+  "d1": {
+    "assetId": "asset-65b65a6347f4a3686a0f3a5e",
+    "subject": "Slipway and Warren Cliff at Hartland Quay",
+    "file": "File:Slipway, Hartland Quay - geograph.org.uk - 1332230.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Slipway,_Hartland_Quay_-_geograph.org.uk_-_1332230.jpg",
+    "author": "Pauline Eccles",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/dda244459772662e738d3aac-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 26986,
+      "sha256": "dda244459772662e738d3aac7d7a982870ad27350bca84dec0b5c09ce0c445b6"
+    },
+    "detail": {
+      "path": "photos/7f6e435272aed98ce026986b-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 85966,
+      "sha256": "7f6e435272aed98ce026986b5fedb7794d14d176f29493eddcaa4969ce31e8c9"
+    }
+  },
+  "d2": {
+    "assetId": "asset-637d5e4d203ff8dcc4a189a5",
+    "subject": "Valley of Rocks from Hollerday Hill",
+    "file": "File:Valley of the Rocks from Hollerday Hill.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Valley_of_the_Rocks_from_Hollerday_Hill.jpg",
+    "author": "Janine Forbes",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/7951c7c0f57a3fb62ec75356-card.webp",
+      "width": 360,
+      "height": 251,
+      "bytes": 16150,
+      "sha256": "7951c7c0f57a3fb62ec7535601fdd2c4fd3d9e93264763b0156473567f24229c"
+    },
+    "detail": {
+      "path": "photos/2ca9b54c333dc2e4e167e04f-detail.webp",
+      "width": 640,
+      "height": 447,
+      "bytes": 45752,
+      "sha256": "2ca9b54c333dc2e4e167e04f6bde355ec0de718f12226ff9c2bc88b76d0a8ceb"
+    }
+  },
+  "d3": {
+    "assetId": "asset-67163549d5a4e19237b1f1e1",
+    "subject": "Lynmouth harbour and village below the wooded hills",
+    "file": "File:Lynmouth Harbour - geograph.org.uk - 2894014.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lynmouth_Harbour_-_geograph.org.uk_-_2894014.jpg",
+    "author": "Len Williams",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/3a576b2a5e8c9f6fce1de477-card.webp",
+      "width": 360,
+      "height": 97,
+      "bytes": 14650,
+      "sha256": "3a576b2a5e8c9f6fce1de4774956544b0175a96c9bd9a1f1cb7193fc37dc29cf"
+    },
+    "detail": {
+      "path": "photos/293cfa413ae6c71f03d21414-detail.webp",
+      "width": 800,
+      "height": 215,
+      "bytes": 68704,
+      "sha256": "293cfa413ae6c71f03d214148de346143e4e111ff107f51f1b44f0e631f344ba"
+    }
+  },
+  "d4": {
+    "assetId": "asset-a9bd1ab68c43160185f81152",
+    "subject": "Clovelly harbour, beach and harbourside cottages",
+    "file": "File:Clovelly Harbour - geograph.org.uk - 875888.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Clovelly_Harbour_-_geograph.org.uk_-_875888.jpg",
+    "author": "Richard Croft",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/039e0d86c68bfd90ee1c5ab8-card.webp",
+      "width": 360,
+      "height": 240,
+      "bytes": 26674,
+      "sha256": "039e0d86c68bfd90ee1c5ab8185ccb1243fe90f1bae6239c06c340fc75dd7230"
+    },
+    "detail": {
+      "path": "photos/38ca93f1c13c5eaa073c3b31-detail.webp",
+      "width": 640,
+      "height": 427,
+      "bytes": 77476,
+      "sha256": "38ca93f1c13c5eaa073c3b313c60c51a164b272d8d4103960739a159930d2cf9"
+    }
+  },
+  "d5": {
+    "assetId": "asset-93c260e57e5e5df9d104b975",
+    "subject": "Haytor and open Dartmoor moorland",
+    "file": "File:DARTMOOR HAYTOR 03.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:DARTMOOR_HAYTOR_03.JPG",
+    "author": "Calips",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/69ecd6ffea890688965eb50f-card.webp",
+      "width": 360,
+      "height": 239,
+      "bytes": 15534,
+      "sha256": "69ecd6ffea890688965eb50f177d4371525d6d067a6c72f904a07f408a09b970"
+    },
+    "detail": {
+      "path": "photos/4c652840a43f2be16bee12c4-detail.webp",
+      "width": 800,
+      "height": 532,
+      "bytes": 82876,
+      "sha256": "4c652840a43f2be16bee12c4a66d1a874553113723b85c866fe078758b372a95"
+    }
+  },
+  "d6": {
+    "assetId": "asset-b9ec0427c2fd5064db4edb64",
+    "subject": "White Lady waterfall at Lydford Gorge",
+    "file": "File:WhiteLadyLydfordGorge.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:WhiteLadyLydfordGorge.jpg",
+    "author": "A. R. Yeo MortimerCat",
+    "licence": "CC BY 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/c8f9bb95a08f4177bff50eca-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 29004,
+      "sha256": "c8f9bb95a08f4177bff50eca4f52b3f07d77e2c0f1b0fbb6fada3fc6064dbabf"
+    },
+    "detail": {
+      "path": "photos/4eaae5847e85a52a66246043-detail.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 124078,
+      "sha256": "4eaae5847e85a52a66246043c346099bae9e235be8091355c320be505b86c9e4"
+    }
+  },
+  "d7": {
+    "assetId": "asset-e4d783c1bdec66df6f7c2caf",
+    "subject": "Salcombe from the Kingsbridge Estuary",
+    "file": "File:Salcombe from Kingsbridge Estuary - geograph.org.uk - 383486.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Salcombe_from_Kingsbridge_Estuary_-_geograph.org.uk_-_383486.jpg",
+    "author": "Sheila Tarleton",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/28ee2ddbf13e5dcec97b35c4-card.webp",
+      "width": 360,
+      "height": 203,
+      "bytes": 21298,
+      "sha256": "28ee2ddbf13e5dcec97b35c48a509d7a9f9a5de1e66ee0f520d49709d6a7d527"
+    },
+    "detail": {
+      "path": "photos/9ce8f7d81ac900542daa1a1c-detail.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 62232,
+      "sha256": "9ce8f7d81ac900542daa1a1cb867721398a394cbf377d90b82def46fc4b3fdf5"
+    }
+  },
+  "d8": {
+    "assetId": "asset-09d28fb1b35542bfb4681380",
+    "subject": "Inner Hope Cove from the harbour",
+    "file": "File:Inner Hope Cove - South Devon - geograph.org.uk - 19573.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Inner_Hope_Cove_-_South_Devon_-_geograph.org.uk_-_19573.jpg",
+    "author": "Richard Knights",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/79a3d6aabbc69424ebe97661-card.webp",
+      "width": 360,
+      "height": 239,
+      "bytes": 17376,
+      "sha256": "79a3d6aabbc69424ebe9766159658c1474659506e1b740a0f3940435d39f9510"
+    },
+    "detail": {
+      "path": "photos/5d135d6f9279491b9160a43a-detail.webp",
+      "width": 640,
+      "height": 425,
+      "bytes": 49218,
+      "sha256": "5d135d6f9279491b9160a43a455584497e663969fe309e88c6e23b7884bc9ead"
+    }
+  },
+  "d9": {
+    "assetId": "asset-6ef6856c71d95451d24db860",
+    "subject": "The beach and cliffs at Beer, Devon",
+    "file": "File:The Beach At Beer, Devon - geograph.org.uk - 2270906.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Beach_At_Beer,_Devon_-_geograph.org.uk_-_2270906.jpg",
+    "author": "michael cooper",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/14c64edd899acea2ca78b162-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 26732,
+      "sha256": "14c64edd899acea2ca78b162d355d59dcdfc39c9827bf8b24ae20582b964bac9"
+    },
+    "detail": {
+      "path": "photos/70822b8e9cd5a6bd300467fe-detail.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 139674,
+      "sha256": "70822b8e9cd5a6bd300467feb2603a50631031707ea5d64533fb9776fe8f2ba0"
+    }
+  },
+  "d10": {
+    "assetId": "asset-ff71308de94e78181048e985",
+    "subject": "Sea and cliffs beyond Boscastle harbour wall",
+    "file": "File:Beyond the Harbour Wall at Boscastle - geograph.org.uk - 101358.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Beyond_the_Harbour_Wall_at_Boscastle_-_geograph.org.uk_-_101358.jpg",
+    "author": "Mike Wood",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/8e2171fbeced6c269f466633-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 14798,
+      "sha256": "8e2171fbeced6c269f466633b90a1bce0979226de827b6c73a064396f1ef0ac2"
+    },
+    "detail": {
+      "path": "photos/d84c4a76679424e65ce82a5c-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 46150,
+      "sha256": "d84c4a76679424e65ce82a5c0a3500d0d748c346fc0af9175c90faa9ace1e93d"
+    }
+  },
+  "d11": {
+    "assetId": "asset-ebd2cbeb0677ec62c5edc7ef",
+    "subject": "Coast path footbridge near Tintagel",
+    "file": "File:Tintagel, coast path footbridge - geograph.org.uk - 1337508.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tintagel,_coast_path_footbridge_-_geograph.org.uk_-_1337508.jpg",
+    "author": "Martin Bodman",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/7c6682bdb8babed8ce536ea9-card.webp",
+      "width": 360,
+      "height": 240,
+      "bytes": 33696,
+      "sha256": "7c6682bdb8babed8ce536ea9b96ded118a6389242887e9752193f13e4baea89e"
+    },
+    "detail": {
+      "path": "photos/a8a2074847f98fccb48a8499-detail.webp",
+      "width": 640,
+      "height": 427,
+      "bytes": 116550,
+      "sha256": "a8a2074847f98fccb48a84991d07cec28fe5ae1a927e5a9fe436686715f7370b"
+    }
+  },
+  "d12": {
+    "assetId": "asset-01f1befb5cc9a3cc30d62eaf",
+    "subject": "Crooklets Beach, Bude",
+    "file": "File:Crooklets Beach Bude - geograph.org.uk - 1450635.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Crooklets_Beach_Bude_-_geograph.org.uk_-_1450635.jpg",
+    "author": "Rod Allday",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/75430e608b60b9f6b4258f94-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 23102,
+      "sha256": "75430e608b60b9f6b4258f94240d73ddd88016947293614345a8fcb01b7efc8b"
+    },
+    "detail": {
+      "path": "photos/eed6cbc3968daa33e64e3ee4-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 63070,
+      "sha256": "eed6cbc3968daa33e64e3ee47559b636c71afef760f865bb96b2d36f962b31f0"
+    }
+  },
+  "d13": {
+    "assetId": "asset-b5345f31edb24b0dc571c6b9",
+    "subject": "St Ives harbour and Porthminster Beach",
+    "file": "File:Stives1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Stives1.jpg",
+    "author": "waterborough",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/b94407c93459494af2a14994-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 18152,
+      "sha256": "b94407c93459494af2a1499441ec3a318747002a678a51c328bd8325c100468b"
+    },
+    "detail": {
+      "path": "photos/c0b4e05066064239a825e4d9-detail.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 78624,
+      "sha256": "c0b4e05066064239a825e4d9e52bed66ee2d5972ffbe54d9c1c410efb0e5af2e"
+    }
+  },
+  "d14": {
+    "assetId": "asset-ae665a5181e601cf064a7c7f",
+    "subject": "Kynance Cove in 2006",
+    "file": "File:Kynance 087.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kynance_087.jpg",
+    "author": "Tommytrouble at English Wikipedia",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/e87564eeedc9b6c4b442549e-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 20156,
+      "sha256": "e87564eeedc9b6c4b442549e8a2c633e6d2ffa5827d75664d60d331efd51cbd4"
+    },
+    "detail": {
+      "path": "photos/24eaff16379c554a15c00374-detail.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 110796,
+      "sha256": "24eaff16379c554a15c0037453a1f861d92bdeba731393c0636785e04a92ad9f"
+    }
+  },
+  "d15": {
+    "assetId": "asset-e98209a8b1c4c77fb5538154",
+    "subject": "Fowey Town Quay",
+    "file": "File:Fowey, Town Quay - geograph.org.uk - 47111.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fowey,_Town_Quay_-_geograph.org.uk_-_47111.jpg",
+    "author": "Graham Proud",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/d5993feb12077feca5a7c991-card.webp",
+      "width": 360,
+      "height": 240,
+      "bytes": 25222,
+      "sha256": "d5993feb12077feca5a7c9914a505603c5462c90f58a5d82f119766e8c3fba36"
+    },
+    "detail": {
+      "path": "photos/00a0c19e7bec60830bc9a405-detail.webp",
+      "width": 640,
+      "height": 427,
+      "bytes": 68904,
+      "sha256": "00a0c19e7bec60830bc9a40560bdd022418d677d4349e6d144286454d9a3d286"
+    }
+  },
+  "d16": {
+    "assetId": "asset-acbc314d73e984059fbed3bd",
+    "subject": "Bedruthan Steps at high tide",
+    "file": "File:Bedruthan steps - geograph.org.uk - 1407815.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bedruthan_steps_-_geograph.org.uk_-_1407815.jpg",
+    "author": "David Cantrill",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/a20db13f2a262e1ac764ca11-card.webp",
+      "width": 360,
+      "height": 203,
+      "bytes": 20066,
+      "sha256": "a20db13f2a262e1ac764ca116ce81a3934205e78c93ebce8dd69644381b9b5c0"
+    },
+    "detail": {
+      "path": "photos/e26707f4708083aba302909f-detail.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 55634,
+      "sha256": "e26707f4708083aba302909f487c88aacc94f7a1bda01df05ccf6cb5c0b51955"
+    }
+  },
+  "d17": {
+    "assetId": "asset-6c35895d9f87a7eb68051820",
+    "subject": "Lulworth Cove from above",
+    "file": "File:Lulworth Cove, Dorset - geograph.org.uk - 596173.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lulworth_Cove,_Dorset_-_geograph.org.uk_-_596173.jpg",
+    "author": "Dave Skinner",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/ba5e8c75800db2afff472aee-card.webp",
+      "width": 360,
+      "height": 258,
+      "bytes": 14556,
+      "sha256": "ba5e8c75800db2afff472aeed78c2f08cee529ac2be80e712bf2e3fb1c15c049"
+    },
+    "detail": {
+      "path": "photos/695fa7f437a7a39225aec7a9-detail.webp",
+      "width": 640,
+      "height": 459,
+      "bytes": 41236,
+      "sha256": "695fa7f437a7a39225aec7a94d07a94b304e371fc7c6f5d401649f03903434f0"
+    }
+  },
+  "d18": {
+    "assetId": "asset-edb47f90fbcd065cb66a042d",
+    "subject": "Durdle Door and the sea",
+    "file": "File:Durdle Door, Dorset - geograph.org.uk - 596177.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Durdle_Door,_Dorset_-_geograph.org.uk_-_596177.jpg",
+    "author": "Dave Skinner",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/eeca3b9f34e6594ba84cee0d-card.webp",
+      "width": 360,
+      "height": 245,
+      "bytes": 23288,
+      "sha256": "eeca3b9f34e6594ba84cee0d23592887b9f10b8c591b8b4694c815948c4069ca"
+    },
+    "detail": {
+      "path": "photos/cd1c54b49d679e260409fda4-detail.webp",
+      "width": 640,
+      "height": 435,
+      "bytes": 66798,
+      "sha256": "cd1c54b49d679e260409fda4412c150f3161e54b0fc4e1916c75e88e7dfe022d"
+    }
+  },
+  "d19": {
+    "assetId": "asset-582cb199c592d190be9a2252",
+    "subject": "Studland Bay and beach huts at dusk",
+    "file": "File:Studland Beach , Beach Huts and Studland Bay - geograph.org.uk - 1712573.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Studland_Beach_,_Beach_Huts_and_Studland_Bay_-_geograph.org.uk_-_1712573.jpg",
+    "author": "Lewis Clarke",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/d4ef37411d4a054b8dd25a27-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 11116,
+      "sha256": "d4ef37411d4a054b8dd25a2711f12178468bc2cb1c27c6c24ccb262035e9b4b2"
+    },
+    "detail": {
+      "path": "photos/69500f1f3bc4f7c35af6c9e8-detail.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 62980,
+      "sha256": "69500f1f3bc4f7c35af6c9e8d01b3133f70f600e0ce28da01cf3efdf6e07185a"
+    }
+  },
+  "d20": {
+    "assetId": "asset-6c18ce777f0e999a8f854709",
+    "subject": "Seatown beach looking towards Golden Cap",
+    "file": "File:Belemnite pavement, Seatown, Dorset - geograph.org.uk - 654466.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Belemnite_pavement,_Seatown,_Dorset_-_geograph.org.uk_-_654466.jpg",
+    "author": "Nigel Mykura",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/bd845e595208508575907dbf-card.webp",
+      "width": 360,
+      "height": 240,
+      "bytes": 19578,
+      "sha256": "bd845e595208508575907dbf24927a1059f612bf37bd3c404dc736aba0c1efae"
+    },
+    "detail": {
+      "path": "photos/0cd46f9667582b22e5b75e0e-detail.webp",
+      "width": 640,
+      "height": 427,
+      "bytes": 60118,
+      "sha256": "0cd46f9667582b22e5b75e0ef64ac426ebb21c4048218145c01acf67fde2673b"
+    }
+  },
+  "d21": {
+    "assetId": "asset-fa6ef41ac19927df04b89b6f",
+    "subject": "Rhossili Beach on the Gower Peninsula",
+    "file": "File:Rhossili.beach.arp.750pix.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhossili.beach.arp.750pix.jpg",
+    "author": "The original uploader was Arpingstone at English Wikipedia .",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/7dae5eca56a0c5cec1313bc7-card.webp",
+      "width": 206,
+      "height": 270,
+      "bytes": 11364,
+      "sha256": "7dae5eca56a0c5cec1313bc7d591b8277e205b906ec03b9cc2028d9ffd6481a6"
+    },
+    "detail": {
+      "path": "photos/bfe5d5db00c6a61d1b733695-detail.webp",
+      "width": 458,
+      "height": 600,
+      "bytes": 47766,
+      "sha256": "bfe5d5db00c6a61d1b73369553d7073007596ca530d40ffc8c228e8b14fe528a"
+    }
+  },
+  "d22": {
+    "assetId": "asset-fa6ef41ac19927df04b89b6f",
+    "subject": "Rhossili Beach",
+    "file": "File:Rhossili.beach.arp.750pix.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhossili.beach.arp.750pix.jpg",
+    "author": "The original uploader was Arpingstone at English Wikipedia .",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/7dae5eca56a0c5cec1313bc7-card.webp",
+      "width": 206,
+      "height": 270,
+      "bytes": 11364,
+      "sha256": "7dae5eca56a0c5cec1313bc7d591b8277e205b906ec03b9cc2028d9ffd6481a6"
+    },
+    "detail": {
+      "path": "photos/bfe5d5db00c6a61d1b733695-detail.webp",
+      "width": 458,
+      "height": 600,
+      "bytes": 47766,
+      "sha256": "bfe5d5db00c6a61d1b73369553d7073007596ca530d40ffc8c228e8b14fe528a"
+    }
+  },
+  "d23": {
+    "assetId": "asset-d0fdda26786cfedc9965ebc2",
+    "subject": "Three Cliffs Bay and its sandy estuary",
+    "file": "File:Three Cliff Bay, Swansea - geograph.org.uk - 478181.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Three_Cliff_Bay,_Swansea_-_geograph.org.uk_-_478181.jpg",
+    "author": "L J Cunningham",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/2feb704ac410ae13fd9ef104-card.webp",
+      "width": 360,
+      "height": 239,
+      "bytes": 12834,
+      "sha256": "2feb704ac410ae13fd9ef1043d201a60db25c01cece45293b3c432b589b963da"
+    },
+    "detail": {
+      "path": "photos/991903a0966c9212b4047180-detail.webp",
+      "width": 640,
+      "height": 424,
+      "bytes": 36662,
+      "sha256": "991903a0966c9212b40471806b07d51f48a0d1cf2d97c32c019526b49b7b8189"
+    }
+  },
+  "d24": {
+    "assetId": "asset-30be800b860fa80e9d18e4b6",
+    "subject": "Mountain view from Pen y Fan, Brecon Beacons",
+    "file": "File:Brecon beacons arp.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Brecon_beacons_arp.jpg",
+    "author": "Arpingstone at English Wikipedia Later versions were uploaded by Naturenet at en.wikipedia .",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/e3d1bdbfea0762094ff5a96c-card.webp",
+      "width": 360,
+      "height": 248,
+      "bytes": 7114,
+      "sha256": "e3d1bdbfea0762094ff5a96ceb2d96ee5ad7bafd0fc93feaeda4ae4134979845"
+    },
+    "detail": {
+      "path": "photos/f082bbffb38834a40dcbd895-detail.webp",
+      "width": 750,
+      "height": 517,
+      "bytes": 25916,
+      "sha256": "f082bbffb38834a40dcbd895fd7260eab9bdac6c557d02d9dd22ad93640e5e8f"
+    }
+  },
+  "d25": {
+    "assetId": "asset-01fa2306181861d048abb6b5",
+    "subject": "Sgwd yr Eira waterfall on the Four Waterfalls Walk",
+    "file": "File:Sgwd yr Eira - geograph.org.uk - 14633.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sgwd_yr_Eira_-_geograph.org.uk_-_14633.jpg",
+    "author": "Toby Speight",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/2fdd254e7acb4a7f9cedf112-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 20908,
+      "sha256": "2fdd254e7acb4a7f9cedf112bc35418b23375411cc94c4c75a0761120c513f05"
+    },
+    "detail": {
+      "path": "photos/ad5ea659be6760c4c00e5e54-detail.webp",
+      "width": 600,
+      "height": 450,
+      "bytes": 48308,
+      "sha256": "ad5ea659be6760c4c00e5e54037198cbd3052fa847393d3fde88fd8fcedf00c1"
+    }
+  },
+  "d26": {
+    "assetId": "asset-640f8fef0fe04cd7c43739a0",
+    "subject": "Cwm Elan in autumn",
+    "file": "File:Cwm Elan in autumn - geograph.org.uk - 1043096.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cwm_Elan_in_autumn_-_geograph.org.uk_-_1043096.jpg",
+    "author": "Nigel Brown",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/d0e15c8121c7b906c4c5822e-card.webp",
+      "width": 360,
+      "height": 241,
+      "bytes": 19442,
+      "sha256": "d0e15c8121c7b906c4c5822e55554c6d13d6c877346177a2045d7672f63ff627"
+    },
+    "detail": {
+      "path": "photos/9a5c9a63f2c9b256d165200d-detail.webp",
+      "width": 640,
+      "height": 428,
+      "bytes": 61126,
+      "sha256": "9a5c9a63f2c9b256d165200d07198fe6699e18f3ab8c56e5f9d96d659c839f0e"
+    }
+  },
+  "d27": {
+    "assetId": "asset-ad0a04793295366173ecd437",
+    "subject": "Stack Rock at Milford Haven, Pembrokeshire",
+    "file": "File:Stack Rock at Milford Haven - geograph.org.uk - 6384389.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Stack_Rock_at_Milford_Haven_-_geograph.org.uk_-_6384389.jpg",
+    "author": "Mat Fascione",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/464979bcf141b5efd1ce3362-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 13182,
+      "sha256": "464979bcf141b5efd1ce3362a90651ab1b055b6435cbeb80b62cc71739b00428"
+    },
+    "detail": {
+      "path": "photos/141a5af4b06765aade68350d-detail.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 58692,
+      "sha256": "141a5af4b06765aade68350de1b2e69bc32a001eb2f73c8532929a7905358673"
+    }
+  },
+  "d28": {
+    "assetId": "asset-3160a201c40384d84357ab67",
+    "subject": "Barafundle Bay beach from the cliffs",
+    "file": "File:Barafundle Bay, Pembrokeshire - geograph.org.uk - 1840262.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Barafundle_Bay,_Pembrokeshire_-_geograph.org.uk_-_1840262.jpg",
+    "author": "Jeremy Bolwell",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/492c007101bd5a2f7d1df020-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 14916,
+      "sha256": "492c007101bd5a2f7d1df020a17b092d43b292c84c7818f20be1385aa3f34095"
+    },
+    "detail": {
+      "path": "photos/d3c596bbab888de884686aa1-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 42954,
+      "sha256": "d3c596bbab888de884686aa12881873828d44e19c2cc5c05f127f2a86aa53a5f"
+    }
+  },
+  "d29": {
+    "assetId": "asset-0ace2b7168ac7740e2795ff5",
+    "subject": "Tenby harbour",
+    "file": "File:The harbour, Tenby - geograph.org.uk - 1016019.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_harbour,_Tenby_-_geograph.org.uk_-_1016019.jpg",
+    "author": "Humphrey Bolton",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/0f335cfdb2a33fceace5f5bc-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 21034,
+      "sha256": "0f335cfdb2a33fceace5f5bc7cdfb919bfa563a073b0799fc6d3765567164bbd"
+    },
+    "detail": {
+      "path": "photos/c83c64151041f2ab4c123eb1-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 56230,
+      "sha256": "c83c64151041f2ab4c123eb15471a45b720916dc4c5ab6edcabdaf5a92a7a6c3"
+    }
+  },
+  "d30": {
+    "assetId": "asset-c3ef9b917fb03d425d6313ea",
+    "subject": "Aber Falls from the footpath, photographed in 1965",
+    "file": "File:Aber Falls, Gwynedd, taken 1965 - geograph.org.uk - 768599.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aber_Falls,_Gwynedd,_taken_1965_-_geograph.org.uk_-_768599.jpg",
+    "author": "Christine Matthews",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/87e16b068e786244288b6c5e-card.webp",
+      "width": 360,
+      "height": 241,
+      "bytes": 22212,
+      "sha256": "87e16b068e786244288b6c5e3e4f4a8c3ac6f48300cc510c08bc154b036a5b99"
+    },
+    "detail": {
+      "path": "photos/d8504d3dd2afcda25a90cc5f-detail.webp",
+      "width": 640,
+      "height": 428,
+      "bytes": 70496,
+      "sha256": "d8504d3dd2afcda25a90cc5f65184a6a7688b74800c14f5791d56df80625ff2f"
+    }
+  },
+  "d31": {
+    "assetId": "asset-61b73bfd5334fc8b2a6dcb6f",
+    "subject": "Barmouth beach and distant mountains",
+    "file": "File:Barmouth Beach - geograph.org.uk - 3234135.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Barmouth_Beach_-_geograph.org.uk_-_3234135.jpg",
+    "author": "Ian Capper",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/4eab6a622e02617c36f1c82b-card.webp",
+      "width": 360,
+      "height": 239,
+      "bytes": 16360,
+      "sha256": "4eab6a622e02617c36f1c82bf7a0296a6542527d098a4501ba8a57adfd761307"
+    },
+    "detail": {
+      "path": "photos/8327b322d205505756e1c4f7-detail.webp",
+      "width": 640,
+      "height": 425,
+      "bytes": 48872,
+      "sha256": "8327b322d205505756e1c4f78622c269092b588f88bb5ca6e22937c107a40dd9"
+    }
+  },
+  "d32": {
+    "assetId": "asset-9825fc5698ff8c4d1c7e95c2",
+    "subject": "Suspension bridge and river at Betws-y-Coed",
+    "file": "File:Small Suspension Bridge over the river in Betws-y-coed - geograph.org.uk - 10512.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_Suspension_Bridge_over_the_river_in_Betws-y-coed_-_geograph.org.uk_-_10512.jpg",
+    "author": "chestertouristcom",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/8775ccf58855338d7ade478f-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 19636,
+      "sha256": "8775ccf58855338d7ade478f45282c00bbbaf7cb86e81baeb6daab8fcbf5b011"
+    },
+    "detail": {
+      "path": "photos/4cd9452305859c6d94644017-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 46810,
+      "sha256": "4cd9452305859c6d946440175f480dd638139e6291c697aa05714c7dee1bdbfc"
+    }
+  },
+  "d33": {
+    "assetId": "asset-f35884118a4a2fc2a9e02cb6",
+    "subject": "Newborough Beach from Llanddwyn Island",
+    "file": "File:Newborough beach National Nature Reserve from Llanddwyn Island, Anglesey, Wales - geograph.org.uk - 40336.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Newborough_beach_National_Nature_Reserve_from_Llanddwyn_Island,_Anglesey,_Wales_-_geograph.org.uk_-_40336.jpg",
+    "author": "Pearl Bucknall",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/bf281b2050fb5dd06985d1e8-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 13510,
+      "sha256": "bf281b2050fb5dd06985d1e842c89b7d4918a2ddf1f418145ce0e4bcabdb0b88"
+    },
+    "detail": {
+      "path": "photos/ab9c877be183a815926e898c-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 33894,
+      "sha256": "ab9c877be183a815926e898ca1cc23a7d0413d0d327eb0f9d8d5f84bffdd19f0"
+    }
+  },
+  "d34": {
+    "assetId": "asset-d53f95a01d448d41a2d15d07",
+    "subject": "Limestone cliffs and road through Cheddar Gorge",
+    "file": "File:Cheddar.arp.750pix.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheddar.arp.750pix.jpg",
+    "author": "Adrian Pingstone ( Arpingstone at en.wikipedia )",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/13482f68367705380f70e21f-card.webp",
+      "width": 181,
+      "height": 270,
+      "bytes": 19378,
+      "sha256": "13482f68367705380f70e21f84ae34cfe1236371cec13ac3076e7192b6bba1a3"
+    },
+    "detail": {
+      "path": "photos/afc6c66d362e03ae3aa4e380-detail.webp",
+      "width": 401,
+      "height": 600,
+      "bytes": 87078,
+      "sha256": "afc6c66d362e03ae3aa4e38041f502936174b1850b8d8095e8b2619af8bbbb1f"
+    }
+  },
+  "d35": {
+    "assetId": "asset-889331047f3f72069fa5e7c0",
+    "subject": "Upland scrub in the Quantock Hills",
+    "file": "File:UplandQuantocks.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:UplandQuantocks.jpg",
+    "author": "Own work by en:User:Celiakozlowski",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/6e24e02e5509bd748732f614-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 29478,
+      "sha256": "6e24e02e5509bd748732f61482cca64a02f0b1e1e1b8ad5369566b9ee8c49d40"
+    },
+    "detail": {
+      "path": "photos/8fde45bc1238b1d633862c33-detail.webp",
+      "width": 568,
+      "height": 426,
+      "bytes": 72942,
+      "sha256": "8fde45bc1238b1d633862c33c51a1dacf24922de410b851ea928c290e83cbe8a"
+    }
+  },
+  "d36": {
+    "assetId": "asset-eff958931b1c22b9f4b70a2c",
+    "subject": "Porlock Weir harbour at first light",
+    "file": "File:Porlock Weir harbour.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Porlock_Weir_harbour.jpg",
+    "author": "Herbythyme",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/8e859ee48837ea7b562e73f3-card.webp",
+      "width": 360,
+      "height": 224,
+      "bytes": 17588,
+      "sha256": "8e859ee48837ea7b562e73f38e9203b8378492d76c818cf2604dca7319ead1a0"
+    },
+    "detail": {
+      "path": "photos/f74b085cf8199ac99ffac2fa-detail.webp",
+      "width": 800,
+      "height": 498,
+      "bytes": 88838,
+      "sha256": "f74b085cf8199ac99ffac2fa179bb71c12a77e473119493378e25a158522df38"
+    }
+  },
+  "d37": {
+    "assetId": "asset-58dfd8152ca9d09dc2a7ffe8",
+    "subject": "Crook Peak looking towards Compton Hill, Mendip Hills",
+    "file": "File:Crook Peak towards Compton Hill.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Crook_Peak_towards_Compton_Hill.jpg",
+    "author": "George Evans",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/4cdaf76740a8f30800526f91-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 22204,
+      "sha256": "4cdaf76740a8f30800526f91e9b507a32b4dc27d09918810cce532ca46350077"
+    },
+    "detail": {
+      "path": "photos/6100678395cad2809ff7b3cc-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 61172,
+      "sha256": "6100678395cad2809ff7b3cca1fc403d4a6613dc02e49cec33fc030cfa0bb5af"
+    }
+  },
+  "d38": {
+    "assetId": "asset-ed9a700bb9a44dfe22a87b99",
+    "subject": "Cannop woodlands and bluebells, Forest of Dean",
+    "file": "File:Cannop woodlands in the Forest of Dean - geograph.org.uk - 1324366.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cannop_woodlands_in_the_Forest_of_Dean_-_geograph.org.uk_-_1324366.jpg",
+    "author": "Tom Bint",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/118fccbb920c482b75e15575-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 38828,
+      "sha256": "118fccbb920c482b75e1557577b2cdb28ca24fb3729178585e136b5c6cc07cee"
+    },
+    "detail": {
+      "path": "photos/b767b6d82e3d99c95d7f555c-detail.webp",
+      "width": 600,
+      "height": 450,
+      "bytes": 122382,
+      "sha256": "b767b6d82e3d99c95d7f555c1f9103427df60657aed32c059155fec2bccf0c5c"
+    }
+  },
+  "d39": {
+    "assetId": "asset-37169b31cc2ad159ed709d23",
+    "subject": "River Wye from Symonds Yat Rock, photographed in 1963",
+    "file": "File:River Wye at Symond's Yat Rock, Herefordshire taken 1963 - geograph.org.uk - 784038.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:River_Wye_at_Symond%27s_Yat_Rock,_Herefordshire_taken_1963_-_geograph.org.uk_-_784038.jpg",
+    "author": "William Matthews",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/e3eee291767f6a667afc14bd-card.webp",
+      "width": 360,
+      "height": 238,
+      "bytes": 29436,
+      "sha256": "e3eee291767f6a667afc14bd096e710ce53932c308eb35325f06e10af0cf6a3f"
+    },
+    "detail": {
+      "path": "photos/d9264ba6520ac89e09aa2ede-detail.webp",
+      "width": 640,
+      "height": 423,
+      "bytes": 82834,
+      "sha256": "d9264ba6520ac89e09aa2edecdf01b2ed4da18d2594a5651929d9ef373c7914a"
+    }
+  },
+  "d40": {
+    "assetId": "asset-57473d894a5e993ea56b6ebf",
+    "subject": "River Wye at Tintern",
+    "file": "File:River Wye at Tintern - geograph.org.uk - 5147521.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:River_Wye_at_Tintern_-_geograph.org.uk_-_5147521.jpg",
+    "author": "Mike Dodman",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/98ec1fd9a39b0c1b2f269d62-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 16846,
+      "sha256": "98ec1fd9a39b0c1b2f269d6265e8da762ab3ad7ba61a51ffaa40fb19ba2f3929"
+    },
+    "detail": {
+      "path": "photos/910cf8132211f0212fb60fbe-detail.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 72536,
+      "sha256": "910cf8132211f0212fb60fbe730159e382ef059a46b0381e52897d7cea1f7229"
+    }
+  },
+  "d41": {
+    "assetId": "asset-2b71d8f398204d6d26c9dd26",
+    "subject": "Lakeside at Cotswold Water Park",
+    "file": "File:Cotswold Water Park - geograph.org.uk - 22175.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cotswold_Water_Park_-_geograph.org.uk_-_22175.jpg",
+    "author": "David Griffiths",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/4e6aca8ad53a8701a9859817-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 16958,
+      "sha256": "4e6aca8ad53a8701a9859817a7b4916a2646594fecee829e73ac5d0d1b67fe23"
+    },
+    "detail": {
+      "path": "photos/488c39c34238528d1a14ee45-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 56440,
+      "sha256": "488c39c34238528d1a14ee45504711309f181a79aa6d856f543516ec75ce48a0"
+    }
+  },
+  "d42": {
+    "assetId": "asset-31a538e3dfb050639c11e113",
+    "subject": "Malvern Hills above the surrounding countryside",
+    "file": "File:Malvern Hills - England.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Malvern_Hills_-_England.jpg",
+    "author": "David Martyn Hunt",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/a8fecadd450ff2d16dc155d7-card.webp",
+      "width": 360,
+      "height": 209,
+      "bytes": 19260,
+      "sha256": "a8fecadd450ff2d16dc155d7acd3906a243a6469634b2e12d22e43b7861fd1fc"
+    },
+    "detail": {
+      "path": "photos/3e180e7d1cd4e5f01e3fdcbd-detail.webp",
+      "width": 800,
+      "height": 463,
+      "bytes": 89188,
+      "sha256": "3e180e7d1cd4e5f01e3fdcbd8b9456512cb31d6a165973d805f1ea8fbe55e343"
+    }
+  },
+  "d43": {
+    "assetId": "asset-b63820d49c7e82c3a904ee32",
+    "subject": "Glenridding and Ullswater from the Helvellyn ascent",
+    "file": "File:Glenridding, Cumbria, England - June 2009.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Glenridding,_Cumbria,_England_-_June_2009.jpg",
+    "author": "Diliff",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/2fc55d1cff45b4bcdb2e8f83-card.webp",
+      "width": 360,
+      "height": 177,
+      "bytes": 19728,
+      "sha256": "2fc55d1cff45b4bcdb2e8f83350be66c0bf6482cc860d844f64bf71aff374dfe"
+    },
+    "detail": {
+      "path": "photos/bf951a3733223d17779353c3-detail.webp",
+      "width": 800,
+      "height": 393,
+      "bytes": 100016,
+      "sha256": "bf951a3733223d17779353c3d59217932132c5e2634ed3450b0949b0634bd1ea"
+    }
+  },
+  "d44": {
+    "assetId": "asset-5a6eea1408c4e0713a533e2a",
+    "subject": "Ullswater and Silver Point",
+    "file": "File:Ullswater, Silver Point - geograph.org.uk - 19792.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ullswater,_Silver_Point_-_geograph.org.uk_-_19792.jpg",
+    "author": "Carl Bendelow",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/b1d2413b3c6d7771373fe290-card.webp",
+      "width": 360,
+      "height": 250,
+      "bytes": 7650,
+      "sha256": "b1d2413b3c6d7771373fe2909547e270d65cbc33fa7e8dd0af77cd55bf5ad5d1"
+    },
+    "detail": {
+      "path": "photos/61ae91fcd8d01a3239148d12-detail.webp",
+      "width": 640,
+      "height": 445,
+      "bytes": 20856,
+      "sha256": "61ae91fcd8d01a3239148d1206f3f5b07ba273d62e1fded4aea2717e2daf87bb"
+    }
+  },
+  "d45": {
+    "assetId": "asset-13a54677be6310dd140fb171",
+    "subject": "Birling Carrs from Northumberland Coast Path",
+    "file": "File:Birling Carrs - geograph.org.uk - 446942.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Birling_Carrs_-_geograph.org.uk_-_446942.jpg",
+    "author": "Dave Dunford",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/4b3940cc369d04d8669bc490-card.webp",
+      "width": 360,
+      "height": 235,
+      "bytes": 21838,
+      "sha256": "4b3940cc369d04d8669bc49077a5b3180ff78e83ee05c8d7bcb84f4a327a0096"
+    },
+    "detail": {
+      "path": "photos/e877968bbf513390fa0d8213-detail.webp",
+      "width": 640,
+      "height": 418,
+      "bytes": 64738,
+      "sha256": "e877968bbf513390fa0d82136d046149a3e53bb46c937616d98956bc70898e56"
+    }
+  },
+  "d46": {
+    "assetId": "asset-080e9fd01774d250b18d9ceb",
+    "subject": "Tour boat and hills at Loch Lomond",
+    "file": "File:Tour boat, Loch Lomond - geograph.org.uk - 5774926.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tour_boat,_Loch_Lomond_-_geograph.org.uk_-_5774926.jpg",
+    "author": "Richard Webb",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/3eee48f73e6c7c968d9f1c7f-card.webp",
+      "width": 180,
+      "height": 270,
+      "bytes": 10348,
+      "sha256": "3eee48f73e6c7c968d9f1c7fe24644c2a7297436516ef4afd5d9604995dda746"
+    },
+    "detail": {
+      "path": "photos/5a4b331253820470d921c61c-detail.webp",
+      "width": 400,
+      "height": 600,
+      "bytes": 50348,
+      "sha256": "5a4b331253820470d921c61c4c707b7c20a2f3b6cae7e6b73c1d64b3ea99249c"
+    }
+  },
+  "d47": {
+    "assetId": "asset-8e0b6011e4cab0e959003266",
+    "subject": "Three Sisters of Glencoe",
+    "file": "File:The Three Sisters of Glencoe - geograph.org.uk - 4673948.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Three_Sisters_of_Glencoe_-_geograph.org.uk_-_4673948.jpg",
+    "author": "Euan Nelson",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/d18fe0bac5a3a8961d60d4f2-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 20064,
+      "sha256": "d18fe0bac5a3a8961d60d4f2ab16096e3508a4fc485394f4871e58603cfd1b12"
+    },
+    "detail": {
+      "path": "photos/6f1f2095184ba341cac32fd9-detail.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 100702,
+      "sha256": "6f1f2095184ba341cac32fd95ba2292926e35fdca060939861fcdc9f2b881121"
+    }
+  },
+  "d48": {
+    "assetId": "asset-b7aab34130b520b5aebc7bea",
+    "subject": "Linn of Dee near Braemar in the Cairngorms",
+    "file": "File:Linn of Dee.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Linn_of_Dee.jpg",
+    "author": "Deus Ex at English Wikipedia",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/5997e2d9af5925cb826bdf11-card.webp",
+      "width": 360,
+      "height": 269,
+      "bytes": 37808,
+      "sha256": "5997e2d9af5925cb826bdf114ff83ba6295c9f4a15974c25ed87ba940d8c35a0"
+    },
+    "detail": {
+      "path": "photos/7d0c02cb76412f6bf252d79d-detail.webp",
+      "width": 799,
+      "height": 596,
+      "bytes": 142670,
+      "sha256": "7d0c02cb76412f6bf252d79d603d1a22884e378ee2c17567f02e098672538fe6"
+    }
+  },
+  "d49": {
+    "assetId": "asset-7ac89801859dd0a0e96e8ca1",
+    "subject": "The Quiraing escarpment on the Isle of Skye",
+    "file": "File:Descending from the Quiraing - geograph.org.uk - 1231163.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Descending_from_the_Quiraing_-_geograph.org.uk_-_1231163.jpg",
+    "author": "Andy Waddington",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/5fc24d8e3defc50a29976700-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 13776,
+      "sha256": "5fc24d8e3defc50a29976700758f12fa7608cccd72b98ccfa7eda914a66e39f7"
+    },
+    "detail": {
+      "path": "photos/9077b78a23bf8b71de74da9d-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 38630,
+      "sha256": "9077b78a23bf8b71de74da9d28cf4001dad0b5eca4e8cd258075e20a80b14433"
+    }
+  },
+  "d50": {
+    "assetId": "asset-391789924e281bc8109442ef",
+    "subject": "Lochan on Flanders Moss",
+    "file": "File:Lochan on Flanders Moss - geograph.org.uk - 99117.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lochan_on_Flanders_Moss_-_geograph.org.uk_-_99117.jpg",
+    "author": "Robert Bone",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/6682c3502cb982beeb5bd919-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 27404,
+      "sha256": "6682c3502cb982beeb5bd91983f15c8b27079e294a7852dff6364e2701c8144a"
+    },
+    "detail": {
+      "path": "photos/296a8c1174aafe147391c2dc-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 93100,
+      "sha256": "296a8c1174aafe147391c2dc3432621dfe0f90122bee78ba7a9a84b19965d146"
+    }
+  },
+  "d51": {
+    "assetId": "asset-65375abc99b7b5b65193bd5a",
+    "subject": "Morton Lochs beside Tentsmuir Forest",
+    "file": "File:Morton Lochs - geograph.org.uk - 152824.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Morton_Lochs_-_geograph.org.uk_-_152824.jpg",
+    "author": "James Allan",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/d6a277ebd84462bb5dc14473-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 22268,
+      "sha256": "d6a277ebd84462bb5dc144735e6e41c5d9ccc0cf85e5656903dc300f3b7755e0"
+    },
+    "detail": {
+      "path": "photos/6d5979415d2a3ba1ea889729-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 64276,
+      "sha256": "6d5979415d2a3ba1ea8897297c25f7c0a192cc99970a9576388b0d37a18aef16"
+    }
+  },
+  "d52": {
+    "assetId": "asset-e1e7587b746099e4611d872a",
+    "subject": "Rock faces and moorland at Knockan Crag",
+    "file": "File:Knockan Crag - geograph.org.uk - 2971704.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Knockan_Crag_-_geograph.org.uk_-_2971704.jpg",
+    "author": "Jim Barton",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/3463c191461559e462d385ab-card.webp",
+      "width": 360,
+      "height": 239,
+      "bytes": 20296,
+      "sha256": "3463c191461559e462d385ab9dbae95a78430903995a992761b7e2f98da4d253"
+    },
+    "detail": {
+      "path": "photos/446ab416a8e8ffa2c92c8dcb-detail.webp",
+      "width": 800,
+      "height": 530,
+      "bytes": 102826,
+      "sha256": "446ab416a8e8ffa2c92c8dcb12726f1087632a2a22266c493e8f879c17cec423"
+    }
+  },
+  "d53": {
+    "assetId": "asset-807292a0d8c91cf26198b421",
+    "subject": "The Window and Lochan a Choire, Creag Meagaidh",
+    "file": "File:The Window and Lochan a Choire - geograph.org.uk - 294356.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Window_and_Lochan_a_Choire_-_geograph.org.uk_-_294356.jpg",
+    "author": "wfmillar",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/38d668c0034d2921e668cc19-card.webp",
+      "width": 193,
+      "height": 270,
+      "bytes": 14094,
+      "sha256": "38d668c0034d2921e668cc19830f99210a1ad667ba37dc7a3f833feb11bd3b2c"
+    },
+    "detail": {
+      "path": "photos/41fd48b3ec9bd50472f091e9-detail.webp",
+      "width": 429,
+      "height": 600,
+      "bytes": 57312,
+      "sha256": "41fd48b3ec9bd50472f091e944eb5cfb27d578a0ab4ea909916226575e323bdd"
+    }
+  },
+  "d54": {
+    "assetId": "asset-ea747568f7c3b50cafe8819a",
+    "subject": "St Cyrus beach and dunes",
+    "file": "File:St Cyrus Beach - geograph.org.uk - 6349.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:St_Cyrus_Beach_-_geograph.org.uk_-_6349.jpg",
+    "author": "Anne Burgess",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/f5f8c661869a494a6dbedd35-card.webp",
+      "width": 360,
+      "height": 214,
+      "bytes": 9302,
+      "sha256": "f5f8c661869a494a6dbedd357f0bf6d1798a9db886499fc60539cca61c2db79e"
+    },
+    "detail": {
+      "path": "photos/a92765eae5ca76940ac86953-detail.webp",
+      "width": 640,
+      "height": 381,
+      "bytes": 22168,
+      "sha256": "a92765eae5ca76940ac8695393f8d7e6d5539a0c65f0a65048fbfe5c45de72b7"
+    }
+  },
+  "d55": {
+    "assetId": "asset-e98b41e66bb417b455787688",
+    "subject": "Rocky gorge at Burn o' Vat",
+    "file": "File:Burn o' Vat (Allt na Dabhaich) - geograph.org.uk - 5128044.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Burn_o%27_Vat_(Allt_na_Dabhaich)_-_geograph.org.uk_-_5128044.jpg",
+    "author": "Alan O'Dowd",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/6a7e92dff8eb0d1871c571b3-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 34498,
+      "sha256": "6a7e92dff8eb0d1871c571b3c85d8d11716346d4e18b71bc8b9d5968358f18e4"
+    },
+    "detail": {
+      "path": "photos/ab51db9e24a160a7c4985f00-detail.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 132920,
+      "sha256": "ab51db9e24a160a7c4985f0046108f421d362ef09b565a81dcb08a4ecac70f02"
+    }
+  },
+  "d56": {
+    "assetId": "asset-9d183d3c4a277bdf825f86bf",
+    "subject": "Grassed sand dunes on Forvie nature reserve",
+    "file": "File:Grassed sand dunes - geograph.org.uk - 855408.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Grassed_sand_dunes_-_geograph.org.uk_-_855408.jpg",
+    "author": "James Allan",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/afeba85c0110bcd7c61e17e4-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 23140,
+      "sha256": "afeba85c0110bcd7c61e17e4331fed0818ca87caadf2089eca49d4ff8ffc28af"
+    },
+    "detail": {
+      "path": "photos/f67afb9de64364d644d3024a-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 76220,
+      "sha256": "f67afb9de64364d644d3024aa4a989f25bc8f7ad9b803e2ed5e7c306d3a756fb"
+    }
+  },
+  "d57": {
+    "assetId": "asset-f2fde0dc44f416d73c6d8fa0",
+    "subject": "Clifftops at Watergate Bay",
+    "file": "File:Clifftops at Watergate Bay, Cornwall - geograph.org.uk - 346926.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Clifftops_at_Watergate_Bay,_Cornwall_-_geograph.org.uk_-_346926.jpg",
+    "author": "Tom Pennington",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/e30630030b5469c1e531fe99-card.webp",
+      "width": 360,
+      "height": 244,
+      "bytes": 14336,
+      "sha256": "e30630030b5469c1e531fe997dd9bcfb5ded357d53bbdd55cd4f0ecfadbc71a8"
+    },
+    "detail": {
+      "path": "photos/f803df74b8a80bf8acd763cc-detail.webp",
+      "width": 640,
+      "height": 434,
+      "bytes": 37546,
+      "sha256": "f803df74b8a80bf8acd763ccb03da0338ff0c703b62339035d3e042b919dfdec"
+    }
+  },
+  "d58": {
+    "assetId": "asset-fc33479db9d2e8ab35891f13",
+    "subject": "Padstow harbour",
+    "file": "File:Padstow Harbour - geograph.org.uk - 3585239.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Padstow_Harbour_-_geograph.org.uk_-_3585239.jpg",
+    "author": "Ian Knight",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/ab60476d9a8e8bffe7605576-card.webp",
+      "width": 360,
+      "height": 203,
+      "bytes": 8404,
+      "sha256": "ab60476d9a8e8bffe76055767a8a8e7e85f37b8954658dbda8d372fa1cd4ef41"
+    },
+    "detail": {
+      "path": "photos/4b38cd077fd14ab2ecc625ee-detail.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 22252,
+      "sha256": "4b38cd077fd14ab2ecc625ee3eb6eb0af1acbbb92bae6d600683b0f262c16a58"
+    }
+  },
+  "d59": {
+    "assetId": "asset-f8159c16dcc063b2dbc87f5b",
+    "subject": "Stream beside a trail in Cardinham Woods",
+    "file": "File:Stream In Cardinham Woods - geograph.org.uk - 23244.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Stream_In_Cardinham_Woods_-_geograph.org.uk_-_23244.jpg",
+    "author": "Joe Pritchard",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/26fb69dd0cdf5b4c79fea499-card.webp",
+      "width": 360,
+      "height": 269,
+      "bytes": 32140,
+      "sha256": "26fb69dd0cdf5b4c79fea499d20b14b90cefbd7250f2c261690b2c9900603faf"
+    },
+    "detail": {
+      "path": "photos/3d215b871cced23b36ef80f6-detail.webp",
+      "width": 640,
+      "height": 479,
+      "bytes": 87858,
+      "sha256": "3d215b871cced23b36ef80f69e8275c9b855773eae7e048b3a0c5e9ac41f1994"
+    }
+  },
+  "d60": {
+    "assetId": "asset-ea48e950cbd7d99fba6d0388",
+    "subject": "Cliffs near Perranporth looking towards Perran Sands",
+    "file": "File:Cliffs near Perranporth - geograph.org.uk - 477045.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cliffs_near_Perranporth_-_geograph.org.uk_-_477045.jpg",
+    "author": "Trevor Rickard",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/5b6dc70fa61690d18672bc47-card.webp",
+      "width": 336,
+      "height": 270,
+      "bytes": 9674,
+      "sha256": "5b6dc70fa61690d18672bc475d3ec19825b144f164eac0d4627ccf8043fdc3b6"
+    },
+    "detail": {
+      "path": "photos/7c6c445337625e3889240914-detail.webp",
+      "width": 640,
+      "height": 515,
+      "bytes": 24062,
+      "sha256": "7c6c445337625e3889240914176a4b3a40422045805c59a55ae02d421259fed4"
+    }
+  },
+  "d61": {
+    "assetId": "asset-23010ed3dcb04fe1b9db2bb5",
+    "subject": "Marazion from the east",
+    "file": "File:Marazion from the East - geograph.org.uk - 107083.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Marazion_from_the_East_-_geograph.org.uk_-_107083.jpg",
+    "author": "Tony Atkin",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/9a9904325bfbb1f3d6a8d5c1-card.webp",
+      "width": 360,
+      "height": 267,
+      "bytes": 24208,
+      "sha256": "9a9904325bfbb1f3d6a8d5c1a9ff143af069b434d635b879ed31d41f9f3662e6"
+    },
+    "detail": {
+      "path": "photos/a26095de2cc298381b2b272b-detail.webp",
+      "width": 640,
+      "height": 475,
+      "bytes": 76380,
+      "sha256": "a26095de2cc298381b2b272b889491e0364540e316efd5f89ee96a3dce286115"
+    }
+  },
+  "d62": {
+    "assetId": "asset-f634db08fd70dbb5fe3e8f34",
+    "subject": "Gyllyngvase Beach and Pendennis Castle, photographed in 1964",
+    "file": "File:Gyllingvase Beach, Falmouth, Cornwall taken 1964 - geograph.org.uk - 772875.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gyllingvase_Beach,_Falmouth,_Cornwall_taken_1964_-_geograph.org.uk_-_772875.jpg",
+    "author": "Christine Matthews",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/21561e6a89b739dde43ee3f6-card.webp",
+      "width": 360,
+      "height": 237,
+      "bytes": 12320,
+      "sha256": "21561e6a89b739dde43ee3f61ef7e126e6179a60790c58f3835614ebe3a6298e"
+    },
+    "detail": {
+      "path": "photos/8b08ec08c02da0a920c0d8d5-detail.webp",
+      "width": 640,
+      "height": 422,
+      "bytes": 34962,
+      "sha256": "8b08ec08c02da0a920c0d8d595817ee18e168a56d46297a79860d07b161b0ad9"
+    }
+  },
+  "d63": {
+    "assetId": "asset-feb3ab93499e3f14af404a43",
+    "subject": "Exmouth beach",
+    "file": "File:Exmouth Beach - geograph.org.uk - 1091457.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Exmouth_Beach_-_geograph.org.uk_-_1091457.jpg",
+    "author": "Sarah Charlesworth",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/638ae8ed3fe2a1c427c872ed-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 21148,
+      "sha256": "638ae8ed3fe2a1c427c872ed33e96588a4af692876b1150d4f517fdd269cb759"
+    },
+    "detail": {
+      "path": "photos/a288bfa14d367b2626cdc857-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 63750,
+      "sha256": "a288bfa14d367b2626cdc857723d046e64d52c69aaaa5c2bed22aeb2de535a10"
+    }
+  },
+  "d64": {
+    "assetId": "asset-2aba600148dacef09580b06a",
+    "subject": "Pebble beach at Budleigh Salterton",
+    "file": "File:The beach, Budleigh Salterton - geograph.org.uk - 3868790.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_beach,_Budleigh_Salterton_-_geograph.org.uk_-_3868790.jpg",
+    "author": "David P Howard",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/21e0e23e002483d821d97ce1-card.webp",
+      "width": 360,
+      "height": 246,
+      "bytes": 31380,
+      "sha256": "21e0e23e002483d821d97ce1b27531870dfc99b6dbcd777411c5873afa74eb3a"
+    },
+    "detail": {
+      "path": "photos/873ef0e2daa35980021d99bb-detail.webp",
+      "width": 800,
+      "height": 548,
+      "bytes": 131348,
+      "sha256": "873ef0e2daa35980021d99bb91770890b714132cc4f4166abc82c2f91f074b86"
+    }
+  },
+  "d65": {
+    "assetId": "asset-32fbec0b623b789622bab040",
+    "subject": "Heddon Valley from Heddon's Mouth Cleave",
+    "file": "File:The Heddon Valley - geograph.org.uk - 747878.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Heddon_Valley_-_geograph.org.uk_-_747878.jpg",
+    "author": "Diane Sambrook",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/57a3dbe8823e8df76b232288-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 18818,
+      "sha256": "57a3dbe8823e8df76b232288a14ca4d68c6184fa93f2047f59ee88113ee850e0"
+    },
+    "detail": {
+      "path": "photos/e431b320a84f8fad824e91c0-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 56052,
+      "sha256": "e431b320a84f8fad824e91c016cb0b4a01fa10623252f8eea94cc24fb7d0e810"
+    }
+  },
+  "d66": {
+    "assetId": "asset-40c7651985febfb195f77ca3",
+    "subject": "Tarr Steps clapper bridge across the River Barle",
+    "file": "File:Ancient bridge at Tarr Steps - geograph.org.uk - 1331947.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ancient_bridge_at_Tarr_Steps_-_geograph.org.uk_-_1331947.jpg",
+    "author": "Rick Sykes",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/7dac3c0142f1babacebe12f4-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 33744,
+      "sha256": "7dac3c0142f1babacebe12f48c5d61571baf5a8010f32876f3e593ffb8cae72d"
+    },
+    "detail": {
+      "path": "photos/cd4496f070b46fb0fa816f7f-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 95988,
+      "sha256": "cd4496f070b46fb0fa816f7ff00ccbf1dcd55aa1633b34c92e31742511151725"
+    }
+  },
+  "d67": {
+    "assetId": "asset-334dd12c169c28bb967c6983",
+    "subject": "Harbour walls and cliffs at West Bay",
+    "file": "File:Harbour walls, West Bay, Dorset - geograph.org.uk - 4412085.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Harbour_walls,_West_Bay,_Dorset_-_geograph.org.uk_-_4412085.jpg",
+    "author": "Chris Allen",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/f101a4983f1e3824f4aa2948-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 11972,
+      "sha256": "f101a4983f1e3824f4aa2948d01572c301708de031b5471bf710c5d24e943b8f"
+    },
+    "detail": {
+      "path": "photos/b30f77b56cec9f7e46bf2a73-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 31588,
+      "sha256": "b30f77b56cec9f7e46bf2a73a9a0df74ab76cdd7b3478176c5bcd0a833850c49"
+    }
+  },
+  "d68": {
+    "assetId": "asset-fab32437ed36c2f3cbf9f0d3",
+    "subject": "Charmouth beach looking east",
+    "file": "File:Charmouth, Dorset. - geograph.org.uk - 47463.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Charmouth,_Dorset._-_geograph.org.uk_-_47463.jpg",
+    "author": "Steve Chapple",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/66fed0bba4e1c6095fba61fe-card.webp",
+      "width": 360,
+      "height": 269,
+      "bytes": 30650,
+      "sha256": "66fed0bba4e1c6095fba61fea3766f29827db216f2cd6f9f5040460bdff7597a"
+    },
+    "detail": {
+      "path": "photos/9c4f776299833d90fa6a15ac-detail.webp",
+      "width": 640,
+      "height": 479,
+      "bytes": 109082,
+      "sha256": "9c4f776299833d90fa6a15ac53355a478dce64f446715a38b3dabd8268489031"
+    }
+  },
+  "d69": {
+    "assetId": "asset-1b55acf247b3fa0f04b27b88",
+    "subject": "Countryside north of Chesil Beach near Abbotsbury",
+    "file": "File:Abbotsbury, Dorset - geograph.org.uk - 985803.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Abbotsbury,_Dorset_-_geograph.org.uk_-_985803.jpg",
+    "author": "Nigel Mykura",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/bf1f04f8be45cf636c6b856b-card.webp",
+      "width": 360,
+      "height": 241,
+      "bytes": 9868,
+      "sha256": "bf1f04f8be45cf636c6b856b63d09bdb0ef742fbb9fd19b932e2a49b8e402839"
+    },
+    "detail": {
+      "path": "photos/1480e097ac6dcd3e8bbe9396-detail.webp",
+      "width": 640,
+      "height": 428,
+      "bytes": 30134,
+      "sha256": "1480e097ac6dcd3e8bbe9396b04152433edd675cc398bda78e269e3aca8f2a66"
+    }
+  },
+  "d70": {
+    "assetId": "asset-26f50d94c9f4031700324e85",
+    "subject": "Craig y Ddinas quarry and rock face",
+    "file": "File:Craig y Ddinas quarry - geograph.org.uk - 819070.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Craig_y_Ddinas_quarry_-_geograph.org.uk_-_819070.jpg",
+    "author": "Alan Bowring",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/f3ef8988b1125a7ed2379dc3-card.webp",
+      "width": 202,
+      "height": 270,
+      "bytes": 10548,
+      "sha256": "f3ef8988b1125a7ed2379dc39009d64ef4bb4833b0b42ab757a74e327eccd153"
+    },
+    "detail": {
+      "path": "photos/d858287aa61237915a7d80f6-detail.webp",
+      "width": 450,
+      "height": 600,
+      "bytes": 47684,
+      "sha256": "d858287aa61237915a7d80f6861deced3455e6c9d17c098f23c628fbf7be1ee4"
+    }
+  },
+  "d71": {
+    "assetId": "asset-8353eea30eafc4d88f687621",
+    "subject": "River confluence in Craig-y-Nos Country Park",
+    "file": "File:River confluence at Craig-y-nos Country Park - geograph.org.uk - 425192.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:River_confluence_at_Craig-y-nos_Country_Park_-_geograph.org.uk_-_425192.jpg",
+    "author": "Nigel Davies",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/e2bf246ced9e224bf9a7102f-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 43190,
+      "sha256": "e2bf246ced9e224bf9a7102f3d7f8d0c6b04bf12df5441252b79a016887c671d"
+    },
+    "detail": {
+      "path": "photos/0fd241584a88a3abf9ee535f-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 129514,
+      "sha256": "0fd241584a88a3abf9ee535f4116252efe5828f7c3621c06411a171450a75825"
+    }
+  },
+  "d72": {
+    "assetId": "asset-d83862c4fbd54577d677215b",
+    "subject": "Nith Estuary from near Glencaple",
+    "file": "File:Nith Estuary - geograph.org.uk - 20389.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nith_Estuary_-_geograph.org.uk_-_20389.jpg",
+    "author": "Alison Stamp",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/8a290d4cf33981c44085a515-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 6542,
+      "sha256": "8a290d4cf33981c44085a515b3d4e814c72134bc7406abbbede355326fa2c7dc"
+    },
+    "detail": {
+      "path": "photos/95665eeba45f9161f2c43366-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 18576,
+      "sha256": "95665eeba45f9161f2c4336614cacb6813eccc4cd9ca4f43334c471f29892bba"
+    }
+  },
+  "d73": {
+    "assetId": "asset-c3d0db9245ad5f0053218d82",
+    "subject": "Caerlaverock nature reserve from a hide",
+    "file": "File:Caerlaverock Nature Reserve from Saltcot Merse Observatory - geograph.org.uk - 1205968.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Caerlaverock_Nature_Reserve_from_Saltcot_Merse_Observatory_-_geograph.org.uk_-_1205968.jpg",
+    "author": "Les Hull",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/f169143f9f4e1fc21b8a1fc5-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 17882,
+      "sha256": "f169143f9f4e1fc21b8a1fc5436aeca71483988858c9b28b8c2487620ba9b18f"
+    },
+    "detail": {
+      "path": "photos/2bdb4ad77515729bb8aee721-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 47956,
+      "sha256": "2bdb4ad77515729bb8aee721ce2ec29c71753db8cd185e3fef87fbb7259cf8a0"
+    }
+  },
+  "d74": {
+    "assetId": "asset-aa7307056dcf62abc6a354c4",
+    "subject": "Rhododendrons beside the Carmichael Estate driveway",
+    "file": "File:Rhododendrons - geograph.org.uk - 168960.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhododendrons_-_geograph.org.uk_-_168960.jpg",
+    "author": "Callum Black",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/79dd0b3b68957a7be7d03ee2-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 30720,
+      "sha256": "79dd0b3b68957a7be7d03ee2a06ef8cd32212ab284fcb46e593269965832afcb"
+    },
+    "detail": {
+      "path": "photos/8f4405e0f2df8fc018d75351-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 99872,
+      "sha256": "8f4405e0f2df8fc018d7535114fef7007b3764c4e85aeb34caa145370f833f63"
+    }
+  },
+  "d75": {
+    "assetId": "asset-3009d7f4168bf0cfca7eb3e3",
+    "subject": "Boroughbridge bridge over the River Ure",
+    "file": "File:Boroughbridge Bridge 1785 River Ure.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Boroughbridge_Bridge_1785_River_Ure.jpg",
+    "author": "Johndhall",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/8bad7b789f39be8d912f1ef5-card.webp",
+      "width": 360,
+      "height": 240,
+      "bytes": 19990,
+      "sha256": "8bad7b789f39be8d912f1ef53c5e787006ea585c4b105ce6b81cafe9cc405a35"
+    },
+    "detail": {
+      "path": "photos/5ef70b17f61ce9fb8fb2e4f2-detail.webp",
+      "width": 800,
+      "height": 533,
+      "bytes": 87200,
+      "sha256": "5ef70b17f61ce9fb8fb2e4f2a71bc777ba887671cfa30527c9bfdb914cf10884"
+    }
+  },
+  "d76": {
+    "assetId": "asset-96336ea98c6cb53ae18ac39a",
+    "subject": "Walking path on Malmsmead Hill, Exmoor",
+    "file": "File:Malmsmead Hill, Exmoor - geograph.org.uk - 80944.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Malmsmead_Hill,_Exmoor_-_geograph.org.uk_-_80944.jpg",
+    "author": "Kevin Young",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/8710209ce0fc43a8994e8a17-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 23198,
+      "sha256": "8710209ce0fc43a8994e8a17aac9872f9ab73b79df1e832e2936062935ee2b80"
+    },
+    "detail": {
+      "path": "photos/559608a7616f250cb971d8de-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 80292,
+      "sha256": "559608a7616f250cb971d8dedc966eede46ccfbbfe71b63cc203b113136da337"
+    }
+  },
+  "d77": {
+    "assetId": "asset-bc1acdae31d100c6ccbde933",
+    "subject": "Heather moor above Farndale, North York Moors",
+    "file": "File:The heather moor above Farndale - Explore 05-10-2023 - Flickr - Stephen Poole.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_heather_moor_above_Farndale_-_Explore_05-10-2023_-_Flickr_-_Stephen_Poole.jpg",
+    "author": "Stephen Poole from Malton, England",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/3130db712947d7588d4ca78f-card.webp",
+      "width": 180,
+      "height": 270,
+      "bytes": 14776,
+      "sha256": "3130db712947d7588d4ca78f06aa43b082b85eab62ba61b6f8d44b1a51c0f38c"
+    },
+    "detail": {
+      "path": "photos/469439afa118dd0f92adba35-detail.webp",
+      "width": 401,
+      "height": 600,
+      "bytes": 74280,
+      "sha256": "469439afa118dd0f92adba35958a20ea214cc56f60a271a588bcd4a7d76d285b"
+    }
+  },
+  "d78": {
+    "assetId": "asset-d0b5976ecae9f5cd556fc89e",
+    "subject": "Rydal Water from Nab Scar",
+    "file": "File:Rydal Water - geograph.org.uk - 1544864.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rydal_Water_-_geograph.org.uk_-_1544864.jpg",
+    "author": "Alexander P Kapp",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/e3d7f37e23b6f9bc8ed4d8ef-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 25168,
+      "sha256": "e3d7f37e23b6f9bc8ed4d8ef46056123dda92294577784b24555a1bc6967a233"
+    },
+    "detail": {
+      "path": "photos/abbfe26896ed74cbb821cbc9-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 72996,
+      "sha256": "abbfe26896ed74cbb821cbc960f2a39856d9f0c176a0195db0cd42e8193fcf52"
+    }
+  },
+  "d79": {
+    "assetId": "asset-7026e52c456038b439589d77",
+    "subject": "View towards Mynydd Preseli",
+    "file": "File:View towards Mynydd Preseli - geograph.org.uk - 520848.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:View_towards_Mynydd_Preseli_-_geograph.org.uk_-_520848.jpg",
+    "author": "Simon Mortimer",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/c38d5eed6f34080c22710289-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 14866,
+      "sha256": "c38d5eed6f34080c227102892593a1a82dc291030ecede3b0eae585fe47e9d8b"
+    },
+    "detail": {
+      "path": "photos/057798c7e0d136c5eb607405-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 40462,
+      "sha256": "057798c7e0d136c5eb6074059e3b0e7c324591efd8d7067ea0bb9f07c6e3c330"
+    }
+  },
+  "d80": {
+    "assetId": "asset-ac3d6edbf6e61f54cf7ad276",
+    "subject": "Mount's Bay from the hill above Newlyn",
+    "file": "File:Mount's Bay, West Cornwall - geograph.org.uk - 214294.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mount%27s_Bay,_West_Cornwall_-_geograph.org.uk_-_214294.jpg",
+    "author": "Frances Watts",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/0a069dee8a06fc8a56a15490-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 33874,
+      "sha256": "0a069dee8a06fc8a56a154906d91175cbd9938a1bc43e8a67aad00ce9d44c43f"
+    },
+    "detail": {
+      "path": "photos/40a90c688ff0667b58ba39f4-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 105874,
+      "sha256": "40a90c688ff0667b58ba39f4d9e3995879265a443b53a64b0ecca68578daf07d"
+    }
+  },
+  "d81": {
+    "assetId": "asset-b73621ed3cf71874de7389c0",
+    "subject": "Mam Tor and Winnats Pass in the Peak District",
+    "file": "File:Mam Tor.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mam_Tor.jpg",
+    "author": "Evilbish",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/8eba7ec64be53c8caf4784ae-card.webp",
+      "width": 360,
+      "height": 240,
+      "bytes": 14942,
+      "sha256": "8eba7ec64be53c8caf4784ae3d7fdffee0e9a3f0176f4d6427c151422f164868"
+    },
+    "detail": {
+      "path": "photos/f090b04864b93813018377c1-detail.webp",
+      "width": 800,
+      "height": 533,
+      "bytes": 52218,
+      "sha256": "f090b04864b93813018377c17e74f9893c3179fded61873a279f330e60ca08a2"
+    }
+  },
+  "d82": {
+    "assetId": "asset-8d7625b6897b77519e5c36d4",
+    "subject": "Monsal Dale railway viaduct",
+    "file": "File:Monsal Dale - geograph.org.uk - 1589877.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Monsal_Dale_-_geograph.org.uk_-_1589877.jpg",
+    "author": "Dave Hitchborne",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/e19ae7bd1f092a635ac4b149-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 36038,
+      "sha256": "e19ae7bd1f092a635ac4b1494d933ff6f84caae989670262a7f0a4cc1335bbd9"
+    },
+    "detail": {
+      "path": "photos/66befc45043e36c054f67c6f-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 108712,
+      "sha256": "66befc45043e36c054f67c6f70680b495d8c745c020d5dc2defabb9e16a8002a"
+    }
+  },
+  "d83": {
+    "assetId": "asset-18821b1a9f333d17681ff012",
+    "subject": "The Roaches and Hen Cloud viewed from the moors",
+    "file": "File:Staffordshire Moorlands - geograph.org.uk - 182547.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Staffordshire_Moorlands_-_geograph.org.uk_-_182547.jpg",
+    "author": "Mike Fowkes",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/1d54b0cfeca46c1210480574-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 14774,
+      "sha256": "1d54b0cfeca46c1210480574f5f5171558b8097ccf5065bc2ac2ca406ee6a2a6"
+    },
+    "detail": {
+      "path": "photos/817c1e676fa3739fedcc0d7c-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 43206,
+      "sha256": "817c1e676fa3739fedcc0d7c98cf658e6da1954ebe44e4e18314ab9fd10f8ea4"
+    }
+  },
+  "d84": {
+    "assetId": "asset-c42d0a89a67e0de270b72472",
+    "subject": "Holkham Beach, North Norfolk Coast",
+    "file": "File:Holkham Beach - geograph.org.uk - 543981.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Holkham_Beach_-_geograph.org.uk_-_543981.jpg",
+    "author": "DS Pugh",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/b47ee3132a173111338a3b12-card.webp",
+      "width": 360,
+      "height": 269,
+      "bytes": 2806,
+      "sha256": "b47ee3132a173111338a3b1259bcaf20e3d8efa1289f36cfb14e77a01fcf11c6"
+    },
+    "detail": {
+      "path": "photos/73200ef6a50dec97e1f6851c-detail.webp",
+      "width": 640,
+      "height": 478,
+      "bytes": 7282,
+      "sha256": "73200ef6a50dec97e1f6851c9faa3293cfa01cec0b6a0a99417d3c899f41faaa"
+    }
+  },
+  "d85": {
+    "assetId": "asset-db769239cf018339b2fc7a10",
+    "subject": "Happisburgh cliffs and beach",
+    "file": "File:Happisburgh cliffs and beach - geograph.org.uk - 3101895.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Happisburgh_cliffs_and_beach_-_geograph.org.uk_-_3101895.jpg",
+    "author": "Roger Jones",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/6bf2e26ebae576297582a9d6-card.webp",
+      "width": 360,
+      "height": 222,
+      "bytes": 13752,
+      "sha256": "6bf2e26ebae576297582a9d6f55f5ca9c1f586ad97607447d639e978690f788b"
+    },
+    "detail": {
+      "path": "photos/97bb5f83209ace2287af9020-detail.webp",
+      "width": 800,
+      "height": 494,
+      "bytes": 73134,
+      "sha256": "97bb5f83209ace2287af902013a75793cdcd38f5746f4aad90685ffd7f70b6bb"
+    }
+  },
+  "d86": {
+    "assetId": "asset-c93f8363ed476390c212861f",
+    "subject": "Byland Abbey ruins and surrounding grass",
+    "file": "File:BylandAbbey-7Je11-24105.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:BylandAbbey-7Je11-24105.jpg",
+    "author": "Antony McCallum",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/7233676161c04979f188759e-card.webp",
+      "width": 360,
+      "height": 239,
+      "bytes": 20680,
+      "sha256": "7233676161c04979f188759e9f0ce957e7b7c975d3d94907696e677202200a44"
+    },
+    "detail": {
+      "path": "photos/150d53ec82dab633805f9528-detail.webp",
+      "width": 800,
+      "height": 532,
+      "bytes": 107630,
+      "sha256": "150d53ec82dab633805f9528420ffdc9cf20c261bca9b8dee9cef864c1e9065f"
+    }
+  },
+  "d87": {
+    "assetId": "asset-eac675eda1e9088e24e7abc7",
+    "subject": "River Glaslyn near Bethania Bridge downstream from Llyn Gwynant",
+    "file": "File:River Glaslyn near Bethania Bridge - geograph.org.uk - 1045436.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:River_Glaslyn_near_Bethania_Bridge_-_geograph.org.uk_-_1045436.jpg",
+    "author": "Eirian Evans",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/9521320122350f0f33bc5564-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 32534,
+      "sha256": "9521320122350f0f33bc55645c21bdb3741bcc930e1347fa1ec343cc18e3932d"
+    },
+    "detail": {
+      "path": "photos/9d4073261ce66fbe48ce6e1c-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 87866,
+      "sha256": "9d4073261ce66fbe48ce6e1c9c4b9ee2bdf26cff3215eeb33fbaee4c5e09016f"
+    }
+  },
+  "d88": {
+    "assetId": "asset-4a0da53a3d6283feaa816d39",
+    "subject": "Beech trees in Mallard Wood, New Forest",
+    "file": "File:Beech trees in Mallard Wood, New Forest - geograph.org.uk - 779513.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Beech_trees_in_Mallard_Wood,_New_Forest_-_geograph.org.uk_-_779513.jpg",
+    "author": "Jim Champion",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/a3aa68585f758a18133c26a9-card.webp",
+      "width": 360,
+      "height": 240,
+      "bytes": 33198,
+      "sha256": "a3aa68585f758a18133c26a9bca9302e937d9aa634e653378f41e88d7ed132bd"
+    },
+    "detail": {
+      "path": "photos/f557e566e4e4b4c69fb05943-detail.webp",
+      "width": 640,
+      "height": 427,
+      "bytes": 111966,
+      "sha256": "f557e566e4e4b4c69fb0594302a36ec82a798e56ba745cfacebb5130cc675ff6"
+    }
+  },
+  "d89": {
+    "assetId": "asset-0b18ae3bd9be8c8533780d23",
+    "subject": "Lincolnshire Wolds from the hill above North Willingham",
+    "file": "File:Lincolnshire Wolds view.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lincolnshire_Wolds_view.jpg",
+    "author": "Richard Croft",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/990bac65fb67ce9086e3d6ab-card.webp",
+      "width": 360,
+      "height": 240,
+      "bytes": 14226,
+      "sha256": "990bac65fb67ce9086e3d6ab97aafe6a232f109656347fa40b614b13763c1d18"
+    },
+    "detail": {
+      "path": "photos/189a02d61173d511c2cd648c-detail.webp",
+      "width": 640,
+      "height": 427,
+      "bytes": 42122,
+      "sha256": "189a02d61173d511c2cd648c608c3771f445f29511aa07a319302e3ffae3f91e"
+    }
+  },
+  "d90": {
+    "assetId": "asset-ffdacf9c3e804140e4b9fc44",
+    "subject": "Aerial view along the coast from Gibraltar Point",
+    "file": "File:Looking up the coast from Gibraltar Point to Mablethorpe, aerial 2014 - geograph.org.uk - 4271298.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Looking_up_the_coast_from_Gibraltar_Point_to_Mablethorpe,_aerial_2014_-_geograph.org.uk_-_4271298.jpg",
+    "author": "Chris",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/27f557060536998b2b1970ef-card.webp",
+      "width": 360,
+      "height": 240,
+      "bytes": 10116,
+      "sha256": "27f557060536998b2b1970ef9da22d295415d7e70f591fce2116d302b9ade473"
+    },
+    "detail": {
+      "path": "photos/4080004468064c29ad5d49dd-detail.webp",
+      "width": 640,
+      "height": 427,
+      "bytes": 29122,
+      "sha256": "4080004468064c29ad5d49dd418d0d4bae3930e5ca96da3ec625624558ede0e2"
+    }
+  },
+  "d92": {
+    "assetId": "asset-260e06d6746d27db6a1c0ef3",
+    "subject": "The Cheviot viewed from Coldburn Hill",
+    "file": "File:The Cheviot - geograph.org.uk - 246415.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Cheviot_-_geograph.org.uk_-_246415.jpg",
+    "author": "Stuart Meek",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/b9a147e00285a73473b3adde-card.webp",
+      "width": 356,
+      "height": 270,
+      "bytes": 14314,
+      "sha256": "b9a147e00285a73473b3adde189bf195c739dc470452747e4e444b2f8d6e3419"
+    },
+    "detail": {
+      "path": "photos/360533348b0cb6e1628c4035-detail.webp",
+      "width": 640,
+      "height": 486,
+      "bytes": 44882,
+      "sha256": "360533348b0cb6e1628c4035f0c648bc290740f4c21836f65c98ec81bdec452f"
+    }
+  },
+  "d93": {
+    "assetId": "asset-0f9a99bfdf462a34eaf3558f",
+    "subject": "Sunlit beech woodland at Two Mile Bottom, Thetford Forest",
+    "file": "File:Sunlit beech woodland, Two Mile Bottom - geograph.org.uk - 278421.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunlit_beech_woodland,_Two_Mile_Bottom_-_geograph.org.uk_-_278421.jpg",
+    "author": "Katy Walters",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/8c2b772377eb3cb45d6a80b8-card.webp",
+      "width": 202,
+      "height": 270,
+      "bytes": 25112,
+      "sha256": "8c2b772377eb3cb45d6a80b8ffe92da417a0ca2a7e176d8b6968228383bf50f4"
+    },
+    "detail": {
+      "path": "photos/422d8a86ab71182a02c2f395-detail.webp",
+      "width": 450,
+      "height": 600,
+      "bytes": 110898,
+      "sha256": "422d8a86ab71182a02c2f3955ce5c40770a69498c2ddd40d04c1075cfa815bcc"
+    }
+  },
+  "d94": {
+    "assetId": "asset-8b134d349cce28c39d8702c8",
+    "subject": "Willows on the River Stour in Dedham Vale",
+    "file": "File:Willows in Dedham Vale - geograph.org.uk - 661725.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Willows_in_Dedham_Vale_-_geograph.org.uk_-_661725.jpg",
+    "author": "Evelyn Simak",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/8b9cccfb7931aed8b058ece4-card.webp",
+      "width": 202,
+      "height": 270,
+      "bytes": 20732,
+      "sha256": "8b9cccfb7931aed8b058ece4ba58224906907db0d12b9afdd98a72abe42eaafd"
+    },
+    "detail": {
+      "path": "photos/ae6d27ecdf0f3af30c382b14-detail.webp",
+      "width": 450,
+      "height": 600,
+      "bytes": 91996,
+      "sha256": "ae6d27ecdf0f3af30c382b140b8183d5e9ed7357823c98ec5c0cb45a685143d0"
+    }
+  },
+  "d95": {
+    "assetId": "asset-9bd5c6248f963cd1dbe186a9",
+    "subject": "White Cliffs of Dover",
+    "file": "File:White Cliffs of Dover 02.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:White_Cliffs_of_Dover_02.JPG",
+    "author": "Immanuel Giel",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/75b3cc5cc5c2c5c77e468f4f-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 14372,
+      "sha256": "75b3cc5cc5c2c5c77e468f4f860a418d94921c7cb2ebed026bb6f51b09e77a56"
+    },
+    "detail": {
+      "path": "photos/456bdaeb14dd5172c45bd0a4-detail.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 62868,
+      "sha256": "456bdaeb14dd5172c45bd0a4e6bd2d0e4f3b5f6caf58c429f0a2d62b7921fb41"
+    }
+  },
+  "d96": {
+    "assetId": "asset-457a378b6d5d3ac981fc34bb",
+    "subject": "Milburn village in the Eden Valley",
+    "file": "File:MilburnVillageCumbria(SimonLedingham)Oct2003.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:MilburnVillageCumbria(SimonLedingham)Oct2003.jpg",
+    "author": "Simon Ledingham",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/d76dd23e6f75b637c14d78b3-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 32012,
+      "sha256": "d76dd23e6f75b637c14d78b30a1ddf76b403b131efb0de1119caca75d450bdaf"
+    },
+    "detail": {
+      "path": "photos/6e59f6c698a5369627cf4d01-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 106990,
+      "sha256": "6e59f6c698a5369627cf4d014aa0d61ea48faba6972eec1e992271d6ebc8cf97"
+    }
+  },
+  "d97": {
+    "assetId": "asset-88301767eb0faf6b71a6d55c",
+    "subject": "Arlington Row cottages in Bibury",
+    "file": "File:Arlington Row Bibury.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Arlington_Row_Bibury.jpg",
+    "author": "Saffron Blaze",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/dfea8fc02634a792c8ee3927-card.webp",
+      "width": 360,
+      "height": 225,
+      "bytes": 32958,
+      "sha256": "dfea8fc02634a792c8ee39274dac1ec91e96556757b9256549d4117897a3c571"
+    },
+    "detail": {
+      "path": "photos/990636d823cb9bf6a612304b-detail.webp",
+      "width": 800,
+      "height": 501,
+      "bytes": 139242,
+      "sha256": "990636d823cb9bf6a612304bb2dc1254eb01dda02cfc427373ef2dccdcc15fc9"
+    }
+  },
+  "d98": {
+    "assetId": "asset-b58dd671d51430174b1dcc53",
+    "subject": "Traeth Harlech beach",
+    "file": "File:Traeth Harlech - Harlech Beach - geograph.org.uk - 4010411.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Traeth_Harlech_-_Harlech_Beach_-_geograph.org.uk_-_4010411.jpg",
+    "author": "Ian Medcalf",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/96646feb8336142d72d2ecb5-card.webp",
+      "width": 360,
+      "height": 240,
+      "bytes": 5970,
+      "sha256": "96646feb8336142d72d2ecb56243f340634e53bcea8f931504ece39f27e16bee"
+    },
+    "detail": {
+      "path": "photos/2b8f33fcd7064aa713b6e9b0-detail.webp",
+      "width": 800,
+      "height": 533,
+      "bytes": 28172,
+      "sha256": "2b8f33fcd7064aa713b6e9b06f4950412a6e34d674fd77f6d3cf9665d0ae23c1"
+    }
+  },
+  "d99": {
+    "assetId": "asset-8f7f92fdc7c3ee0ed21519eb",
+    "subject": "Sand Craig, Cruden Bay",
+    "file": "File:Sand Craig, Cruden Bay - geograph.org.uk - 1832419.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sand_Craig,_Cruden_Bay_-_geograph.org.uk_-_1832419.jpg",
+    "author": "JThomas",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/05176099b31085de50eb083c-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 4232,
+      "sha256": "05176099b31085de50eb083cd7b6d40c8ef31694f44546e3ba75c010af8898c4"
+    },
+    "detail": {
+      "path": "photos/58c44a75311c1b7d9e1e307d-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 10582,
+      "sha256": "58c44a75311c1b7d9e1e307d8c7a93c0a285402ba530ee0c32e45b19d82a3e64"
+    }
+  },
+  "d100": {
+    "assetId": "asset-d3c4f485bf24a753ba66b8b1",
+    "subject": "Balintore shoreline and boats",
+    "file": "File:Balintore Central.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Balintore_Central.JPG",
+    "author": "Rudhach ( talk ) ( Uploads )",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/40e4306a1be212d1ed8d0f84-card.webp",
+      "width": 360,
+      "height": 160,
+      "bytes": 16128,
+      "sha256": "40e4306a1be212d1ed8d0f8426cf71957f54634d8689a5f2eb2864a881c98865"
+    },
+    "detail": {
+      "path": "photos/24c19e6feedb8bd5d913889a-detail.webp",
+      "width": 800,
+      "height": 356,
+      "bytes": 78634,
+      "sha256": "24c19e6feedb8bd5d913889a083422a37eed2db8b5172feddbab5264b970879f"
+    }
+  },
+  "d101": {
+    "assetId": "asset-bd79db809b4cad61454b3393",
+    "subject": "Beach at Cross Dike Scar, Walney Island",
+    "file": "File:Beach at Cross Dike Scar, Walney Island - geograph.org.uk - 224089.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Beach_at_Cross_Dike_Scar,_Walney_Island_-_geograph.org.uk_-_224089.jpg",
+    "author": "Chris Upson",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/7137e60f89d4ed1ef665ff3f-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 7330,
+      "sha256": "7137e60f89d4ed1ef665ff3f160d095e3fcbcc6a39dd504ac5a8fe34a49cc2ed"
+    },
+    "detail": {
+      "path": "photos/afb61aff700f30849fc974e5-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 17030,
+      "sha256": "afb61aff700f30849fc974e54c8994ec3ce14d20289f06bab2a8b36eedcbd92f"
+    }
+  },
+  "d102": {
+    "assetId": "asset-0e6427f45f72371f06ef5422",
+    "subject": "Budle Bay coastal path and sea",
+    "file": "File:Budle Bay in Northumberland - geograph.org.uk - 5873103.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Budle_Bay_in_Northumberland_-_geograph.org.uk_-_5873103.jpg",
+    "author": "Mat Fascione",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/79f359f0333167dcd7146986-card.webp",
+      "width": 360,
+      "height": 270,
+      "bytes": 22440,
+      "sha256": "79f359f0333167dcd7146986df0e25527c5c395f388a4f85b4bd3125b1ba499b"
+    },
+    "detail": {
+      "path": "photos/0e4416d494d01cb7e1a6073f-detail.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 61748,
+      "sha256": "0e4416d494d01cb7e1a6073f14b8bdff4722d15e52ff663997aeaf8ccb4c23f3"
+    }
+  },
+  "d103": {
+    "assetId": "asset-6c9d9e1f09ceae0b0035d334",
+    "subject": "Nyfer Estuary at Newport, Pembrokeshire",
+    "file": "File:The Nyfer Estuary, Newport - geograph.org.uk - 1491529.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Nyfer_Estuary,_Newport_-_geograph.org.uk_-_1491529.jpg",
+    "author": "Dylan Moore",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/c0465a7be3ff17f39f3c66ca-card.webp",
+      "width": 360,
+      "height": 246,
+      "bytes": 14488,
+      "sha256": "c0465a7be3ff17f39f3c66caad48046e7c00c410cddd437dec774f19e1844909"
+    },
+    "detail": {
+      "path": "photos/d6d9a8bfd96ca4818f405098-detail.webp",
+      "width": 640,
+      "height": 438,
+      "bytes": 47906,
+      "sha256": "d6d9a8bfd96ca4818f405098018af0a1eecf6e5c81bc3699da2092cd465cdf2c"
+    }
+  },
+  "d91": {
+    "assetId": "asset-260e06d6746d27db6a1c0ef3",
+    "subject": "The Cheviot viewed from Coldburn Hill",
+    "file": "File:The Cheviot - geograph.org.uk - 246415.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Cheviot_-_geograph.org.uk_-_246415.jpg",
+    "author": "Stuart Meek",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "Resized and re-encoded to WebP; display may crop.",
+    "card": {
+      "path": "photos/b9a147e00285a73473b3adde-card.webp",
+      "width": 356,
+      "height": 270,
+      "bytes": 14314,
+      "sha256": "b9a147e00285a73473b3adde189bf195c739dc470452747e4e444b2f8d6e3419"
+    },
+    "detail": {
+      "path": "photos/360533348b0cb6e1628c4035-detail.webp",
+      "width": 640,
+      "height": 486,
+      "bytes": 44882,
+      "sha256": "360533348b0cb6e1628c4035f0c648bc290740f4c21836f65c98ec81bdec452f"
+    }
+  }
+}
