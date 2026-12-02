@@ -19,6 +19,16 @@ licences=load("photos/licences.json")
 report=inventory(rows,records)
 assert report["mapped"]==len(rows) and report["missing"]==0
 assert approvals["approvalStatus"]=="complete"
+if approvals.get("additionalReviewArtifacts"):
+    for item in approvals["additionalReviewArtifacts"]:
+        for k in item["destinations"]:
+            choice=approvals["approved"][k]
+            candidate=next(c for c in review[k]["candidates"] if c["preview"]==choice["preview"])
+            assert choice["sourceArtifact"]==candidate["acquisitionArtifact"]==item["artifact"]
+            assert choice["sourceRun"]==candidate["acquisitionRun"]==item["run"]
+            assert choice["originalPreview"]==candidate["originalPreview"]
+            assert choice["previewSha256"]==candidate["previewSha256"]
+            assert records[k]["precision"]=="place"
 assert len(approvals["approved"]) >= (len(rows)*9+9)//10
 assert set(records)==set(licences)
 assets={}
