@@ -3,9 +3,10 @@ on:
   push:
     branches: [main]
     paths:
-      - 'index.html'
-      - 'sw.js'
-      - 'version.json'
+      - '*.html'
+      - '*.js'
+      - '*.json'
+      - 'uk-catalogue/**'
       - '.github/workflows/publish-main.yml'
   workflow_dispatch:
 permissions:
