@@ -136,3 +136,5 @@ jobs:
             scripts/scenic-photo-approvals.json
             scripts/destination-visit-review.json
 
+
+# Run the complete gate with the standalone offline VM loading the new day-planner module.
