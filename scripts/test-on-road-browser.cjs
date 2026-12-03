@@ -26,7 +26,7 @@ const baseline={settings:{home:'PRIVATE DEPARTURE ADDRESS',lat:51.08,lon:-4.06,m
   await p.evaluate(()=>openTrip('d0'));
   await p.getByRole('button',{name:'Commit to trip',exact:true}).click();
   await p.locator('#commitJourneySheet').waitFor();
-  assert.ok(await p.locator('#commitJourneySheet').getByText('Woolacombe',{exact:true}).isVisible());
+  assert.ok(await p.locator('#commitJourneySheet').getByRole('heading',{name:'Woolacombe',exact:true}).isVisible());
   await p.getByRole('button',{name:'Cancel',exact:true}).click();
   assert.equal(await p.evaluate(()=>state.committedJourneys.length),0);
   await p.getByRole('button',{name:'Commit to trip',exact:true}).click();
@@ -56,6 +56,26 @@ const baseline={settings:{home:'PRIVATE DEPARTURE ADDRESS',lat:51.08,lon:-4.06,m
   assert.equal(await p.evaluate(()=>state.committedJourneys.length),1);
   assert.equal(await p.evaluate(()=>JSON.stringify({saved:state.saved,stops:state.stops,roadTrips:state.roadTrips,visited:state.visited})),preserved);
   record('commit summary, cancellation, storage fault recovery, saved route, reload, deduplication and existing private data');
+  await p.evaluate(()=>{state.search.filters.start='2026-12-11';state.search.filters.end='2026-12-13';openTrip('d0');});
+  await p.getByRole('button',{name:'Commit to trip',exact:true}).click();
+  await p.getByRole('button',{name:'Confirm & go',exact:true}).click();
+  assert.equal(await p.evaluate(()=>state.committedJourneys.length),2);
+  assert.ok(await p.evaluate(id=>state.committedJourneys.some(x=>x.id===id),committed.id));
+  await p.evaluate(()=>openTrip('d0'));
+  await p.getByRole('button',{name:'Commit to trip',exact:true}).click();
+  const beforeReadFault=await p.evaluate(()=>localStorage.getItem(KEY));
+  await p.evaluate(()=>{window.__originalGet=Storage.prototype.getItem;window.__dropRead=false;window.__originalSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){window.__originalSet.call(this,k,v);if(k===KEY)window.__dropRead=true;};Storage.prototype.getItem=function(k){if(k===KEY&&window.__dropRead){window.__dropRead=false;return null;}return window.__originalGet.call(this,k);};});
+  await p.getByRole('button',{name:'Confirm & go',exact:true}).click();
+  assert.match(await p.locator('#commitJourneyError').innerText(),/Journey not saved/);
+  await p.evaluate(()=>{Storage.prototype.setItem=window.__originalSet;Storage.prototype.getItem=window.__originalGet;});
+  assert.equal(await p.evaluate(()=>localStorage.getItem(KEY)),beforeReadFault);
+  assert.equal(await p.evaluate(()=>state.committedJourneys.length),2);
+  await p.getByRole('button',{name:'Cancel',exact:true}).click();
+  await c.setOffline(true);await p.evaluate(()=>go('saved'));
+  assert.ok(await p.locator('#committedJourneys').getByRole('link',{name:'Navigate to stop',exact:true}).count());
+  await c.setOffline(false);
+  record('different dates are distinct; readback fault rolls back durable state; journeys open without network');
+
 
   assert.deepEqual(errors,[]);record('no uncaught browser errors');await c.close();
  }finally{await b.close();}}}finally{server.close();fs.mkdirSync('evidence',{recursive:true});fs.writeFileSync('evidence/on-road-browser.json',JSON.stringify(results,null,2));}

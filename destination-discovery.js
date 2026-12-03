@@ -49,5 +49,21 @@
   return {points,eligible:eligible.length,selectedDestinations:points.filter(p=>destIds.has(p.id)).length};
  }
  function ranked(items,score){return items.map((item,i)=>({item,i,score:score(item)})).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.item);}
- return {index,routeTargets,ranked,normal};
+
+ // Existing saved maxima remain maxima. A target is an explicit preference,
+ // with a separate hard cap; distances refer to home -> destination.
+ function distanceIntent(f){
+  const round=f.distanceBasis==='round',cap=Math.max(0,Number(f.maxDistance)||0)/(round?2:1);
+  const target=f.distanceMode==='around'?cap:null;
+  const ratio=Number(f.targetBand);return {cap,target,min:target===null?0:target*(Number.isFinite(ratio)&&ratio>=.1&&ratio<=1?ratio:.7),round};
+ }
+ function distanceGroup(mi,f){const d=distanceIntent(f);return d.target!==null&&mi<d.min?1:0;}
+ function distanceScore(mi,f){const d=distanceIntent(f);return d.target===null?-mi*.12:-Math.abs(d.target-mi)*.4;}
+ function parseDistance(query,f){
+  const q=String(query||'').toLowerCase(),m=q.match(/(?:(up to|within|under|around|about|roughly)\s+)?(\d+(?:\.\d+)?)\s*[- ]?\s*miles?\b/);
+  if(!m)return f;const amount=Number(m[2]);if(!(amount>0&&amount<=4000))return f;
+  const mode=['up to','within','under'].includes(m[1])?'upto':'around';
+  f.maxDistance=amount;f.distanceMode=mode;f.distanceBasis=/\bround[ -]?trip\b|\breturn journey\b/.test(q)?'round':'oneway';return f;
+ }
+ return {index,routeTargets,ranked,normal,distanceIntent,distanceGroup,distanceScore,parseDistance};
 });

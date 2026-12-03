@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      BASELINE: 5f9227871a0a1ca978fb6074c4d7627bf5acde6d
+      BASELINE: 328656b453c2903198fe7ea63b03aaeb2d6a4766
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,6 +42,7 @@ jobs:
           python -m pip install Pillow==11.3.0
           python -m unittest discover -s scripts -p 'test_photo*.py'
           python scripts/photo_inventory.py > evidence/photo-inventory.json
+          node --test scripts/test-distance-intent.cjs | tee evidence/distance-intent.log
           node scripts/test-stay-history.cjs | tee evidence/stay-history.log
           node scripts/test-private-history.cjs | tee evidence/private-history.log
           node scripts/test-destination-discovery.cjs | tee evidence/destination-discovery.log
@@ -90,6 +91,7 @@ jobs:
           node scripts/test-independent-native-audit.cjs | tee evidence/independent-native.log
           node scripts/test-sol-browser.cjs | tee evidence/sol-browser.log
           node scripts/test-v1.1.34-browser.cjs | tee evidence/v1.1.34-browser.log
+          node scripts/test-search-navigation-browser.cjs | tee evidence/search-navigation-browser.log
           node scripts/test-on-road-browser.cjs | tee evidence/on-road-browser.log
           node scripts/test-sol-screenshots.cjs | tee evidence/screenshots.log
           node test-audit-browser.cjs | tee evidence/audit-browser.log
