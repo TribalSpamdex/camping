@@ -138,3 +138,5 @@ jobs:
 # Rerun all release gates after replacing obsolete banner expectations with the approved clean UI and preserving overnight evidence checks.
 
 # Re-run complete gates after whole-route overnight picker, return-leg and race-fixture corrections.
+
+# Verify touring stop swaps retain every staged night and revalidate whole-trip limits.
