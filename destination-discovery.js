@@ -63,21 +63,21 @@
  function tripMatch(p,d,home,f,E){
   if(f.journeySchema!==1)return true;
   const total=+f.maxDistance,reach=E.road(home,d);
-  return Number.isFinite(p.mi)&&p.mi>=total*.75&&p.mi<=total+.001&&reach>=total*.25&&p.dayMinutes.every((m,i)=>m<=((i===0&&p.plan.length)?Math.min(+f.fridayMax/43*60,(22-timeHours(f.departureTime))*60):Math.min(+f.drivingHours*60,(i===p.dayMinutes.length-1?timeHours(f.returnTime)-9-3:10)*60))+.01);
+  return Number.isFinite(p.mi)&&p.mi>=total*.75&&p.mi<=total+.001&&reach>=total*.25&&p.dayMinutes.every((m,i)=>{const first=i===0&&p.plan.length,window=(first?22-timeHours(f.departureTime):i===p.dayMinutes.length-1?timeHours(f.returnTime)-9-3:10)*60,limit=first?+f.fridayMax/43*60:+f.drivingHours*60,breaks=Math.floor(Math.max(0,m-1)/120)*15;return m<=limit+.01&&m+breaks<=window+.01;});
  }
  function timeHours(s){const m=/^(\d{2}):(\d{2})$/.exec(s||'');return m?+m[1]+ +m[2]/60:18;}
  function tourActivities(home,d,days,catalogue,E,f){
   if(days===1)return [d];
   const base=E.road(home,d),turn=Math.max(1,Math.floor((days-1)/2)),used=new Set([d.id]),out=[];
-  const pick=want=>{
-   const list=catalogue.filter(x=>x.id!==d.id&&E.road(home,x)+E.road(x,d)<=base*1.12+10);
+  const pick=(want,last=false)=>{
+   const list=catalogue.filter(x=>x.id!==d.id&&(!last||E.road(home,x)<=want+15)&&E.road(home,x)+E.road(x,d)<=base*1.12+10);
    list.sort((a,b)=>(Math.abs(E.road(home,a)-want)+(E.road(home,a)+E.road(a,d)-base)*3)-(Math.abs(E.road(home,b)-want)+(E.road(home,b)+E.road(b,d)-base)*3)||String(a.id).localeCompare(String(b.id)));
-   const x=list.find(x=>!used.has(x.id))||list[0]||d;used.add(x.id);return x;
+   const x=list.find(x=>!used.has(x.id))||(last?{...home,id:'home',name:'Return home',description:'Travel home',tags:'',home:true}:list[0]||d);used.add(x.id);return x;
   };
   for(let i=0;i<days;i++){
    if(i===turn){out.push(d);continue;}
    const want=i===0?Math.min(base/(turn+1),+f.fridayMax*.8):i<turn?base*(i+1)/(turn+1):base*(days-i)/(days-turn);
-   out.push(pick(i===days-1?Math.min(40,base*.2):want));
+   out.push(pick(i===days-1?Math.min(40,base*.2):want,i===days-1));
   }
   return out;
  }

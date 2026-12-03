@@ -5,7 +5,7 @@ const root=process.cwd(),baseline=path.resolve(root,'../baseline');
 const version=JSON.parse(fs.readFileSync('version.json')).version;
 let serving=root,generation=0,passed=0,htmlAsset=false;
 const record=name=>{passed++;console.log('PASS',name)};
-const data={settings:{home:'Barnstaple',lat:51.08,lon:-4.06,mpg:30,fuel:1.5,tank:70,parkingBays:1,selfContained:true,weight:3000,length:5,height:2.1,width:1.9},filters:{start:'2026-12-04',end:'2026-12-06',budget:500,maxDistance:200,fridayMax:120,accommodation:'any'},saved:[],visited:[],stops:[],supplies:[],history:[]};
+const data={settings:{home:'Barnstaple',lat:51.08,lon:-4.06,mpg:30,fuel:1.5,tank:70,parkingBays:1,selfContained:true,weight:3000,length:5,height:2.1,width:1.9},filters:{start:'2026-12-04',end:'2026-12-06',budget:500,maxDistance:40,fridayMax:120,accommodation:'any'},saved:[],visited:[],stops:[],supplies:[],history:[]};
 const server=http.createServer((req,res)=>{let file=path.join(serving,req.url.split('?')[0]);try{if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');if(htmlAsset&&file.endsWith('photo-data.js')){res.setHeader('Content-Type','text/html');res.end('<html>Provider error</html>');return;}res.setHeader('Content-Type',file.endsWith('.webp')?'image/webp':file.endsWith('.js')?'application/javascript':file.endsWith('.json')?'application/json':'text/html');res.setHeader('Cache-Control','no-store');res.end(fs.readFileSync(file));}catch{res.statusCode=404;res.end();}});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({...(process.env.ROAM_CHROME?{executablePath:process.env.ROAM_CHROME}:{}),headless:true,args:['--no-sandbox']});
