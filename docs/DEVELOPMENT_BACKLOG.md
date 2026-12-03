@@ -1,5 +1,12 @@
 # ROAM development backlog
 
+## Reconciliation at V1.1.48
+
+The original audit below is historical, not a current completion ledger. V1.1.45–47 added multi-stop touring, preserved route snapshots, Skip/Head home/Undo, a tested release/deployed-file gate and meaningful first-night progress. V1.1.48 adds daylight-aware suggested visit slots, editable allowances, arrival/return conflicts, per-activity weather fit and user-selected nearby weather alternatives. Timing notes persist in newly saved journeys and offline copies. R03 is partly addressed: no after-dusk allowance is represented as ready, but terrain horizons, measured trail durations, opening hours and live warnings remain unimplemented. D02 is partly addressed with transparent heuristics rather than calibrated safety thresholds. R04, A06/A10/A12, D01/D03 and physical iPhone acceptance remain open.
+
+Next priorities: broader usable overnight coverage with entrance/facility facts; sourced seasonal/opening hours and trail durations; weather-provider/route live checks; iPhone update, responsiveness and private-history confirmation.
+
+
 Based on the 29 November 2026 source audit and executed tests. These are future tasks, not claims of completed functionality. Effort: S small, M medium, L large, XL architectural. Priorities reflect correctness and useful trip coverage.
 
 Next ten actions: A01, A02, A03, A06, R01, F06, A07, Q01, Q02, Q03.

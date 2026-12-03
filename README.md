@@ -2,13 +2,17 @@
 
 Public application: https://tribalspamdex.github.io/camping/
 
-Version 0.7.1 strengthens evidence-backed planning. It excludes map-only sleeping permissions and unknown overnight prices from complete recommendations. The national OpenStreetMap snapshot remains a discovery source, not verified accommodation. Verified coverage is still small; in particular, free-only weekends from North Devon can return no complete result.
+Version 1.1.48 adds local UK daylight estimates, editable activity allowances and weather comparisons for nearby activities. Timing conflicts remain visible; changing an activity checks daylight, return time, route limits, budget and retained overnight choices. Weather fit is a planning heuristic using current daily forecasts, not a safety rating or opening-hours check. New saved/offline itineraries retain their timing summaries; existing saved journeys are unchanged.
+
+The touring planner measures whole-trip mileage including return and supports Skip, Head home now and Undo. Overnight records retain their source and price status; possible park-ups do not become confirmed free stays.
 
 ## Run and test
 
 Serve this folder over HTTP. Browser tests start their own local HTTP server.
 
 ```
+node --test scripts/test-day-planner.cjs
+node scripts/test-day-planner-browser.cjs
 node test-roam.cjs
 node --test test-independent.cjs
 npm install --no-save playwright@1.62.1

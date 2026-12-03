@@ -23,14 +23,14 @@ function createRoamOnRoad(E){
    if(n&&n.date!==date)throw Error('Invalid itinerary date');
    const overnight=n?stop(n.stop):null,other=p.plan.filter((x,j)=>j!==i&&ukPoint(x.stop)).map(x=>x.stop);
    if(overnight)other.push(overnight);
-   return {date,activity:location(activities[i]),nightMode:n?clean(n.mode,30):null,overnight,backups:n?alternatives(n,other):[],miles:money(p.dayMiles?.[i]),minutes:money(p.dayMinutes?.[i])};
+   return {date,activity:location(activities[i]),nightMode:n?clean(n.mode,30):null,overnight,backups:n?alternatives(n,other):[],miles:money(p.dayMiles?.[i]),minutes:money(p.dayMinutes?.[i]),...(p.timingNotes?.[i]?{timing:clean(p.timingNotes[i],700)}:{})};
   });
   return {schema:1,id:clean(d.id,60)+'|'+f.start+'|'+f.end,name:clean(d.name),destination:location(d),start:f.start,end:f.end,created:new Date(now).toISOString(),miles:money(p.mi),subtotal:money(p.cost?.subtotal),unknown:Array.isArray(p.cost?.unknown)?p.cost.unknown.map(x=>clean(x,80)).filter(Boolean).slice(0,20):[],roadVerified:p.roadVerified===true,days,...(Array.isArray(p.cost?.extra)?{costBasis:{extra:p.cost.extra.map(([k,v])=>[k,money(v)])}}:{})};
  }
  function restore(x){
   if(!x||x.schema!==1||typeof x.id!=='string'||x.id.length>100||!E.validTrip(x)||!location(x.destination)||!Number.isFinite(Date.parse(x.created))||!Array.isArray(x.days)||x.days.length!==(Date.parse(x.end)-Date.parse(x.start))/86400000+1)return null;
   const safeStop=y=>{const p=location(y);return p?{...p,cost:money(y.cost),status:clean(y.status,100)||'Unverified · check terms'}:null;};
-  const days=x.days.map((y,i)=>{const date=new Date(Date.parse(x.start)+i*86400000).toISOString().slice(0,10);if(!y||y.date!==date)return null;return {date,activity:location(y.activity),nightMode:i<x.days.length-1?clean(y.nightMode,30)||'unknown':null,overnight:i<x.days.length-1?safeStop(y.overnight):null,backups:Array.isArray(y.backups)&&i<x.days.length-1?y.backups.slice(0,4).map(safeStop).filter(Boolean):[],miles:money(y.miles),minutes:money(y.minutes)};});
+  const days=x.days.map((y,i)=>{const date=new Date(Date.parse(x.start)+i*86400000).toISOString().slice(0,10);if(!y||y.date!==date)return null;return {date,activity:location(y.activity),nightMode:i<x.days.length-1?clean(y.nightMode,30)||'unknown':null,overnight:i<x.days.length-1?safeStop(y.overnight):null,backups:Array.isArray(y.backups)&&i<x.days.length-1?y.backups.slice(0,4).map(safeStop).filter(Boolean):[],miles:money(y.miles),minutes:money(y.minutes),...(clean(y.timing,700)?{timing:clean(y.timing,700)}:{})};});
   if(days.some(y=>!y))return null;
   const selected=days.map(d=>d.overnight).filter(Boolean);for(const day of days){const unique=[];for(const backup of day.backups){if(selected.some(x=>E.distance(x,backup)<.10)||unique.some(x=>E.distance(x,backup)<.10))continue;unique.push(backup);}day.backups=unique;}
   return {schema:1,id:clean(x.id,100),name:clean(x.name)||clean(x.destination.name),destination:location(x.destination),start:x.start,end:x.end,created:new Date(x.created).toISOString(),miles:money(x.miles),subtotal:money(x.subtotal),unknown:Array.isArray(x.unknown)?x.unknown.slice(0,20).map(y=>clean(y,80)).filter(Boolean):[],roadVerified:x.roadVerified===true,days,...(Array.isArray(x.costBasis?.extra)?{costBasis:{extra:x.costBasis.extra.filter(v=>Array.isArray(v)&&['parking','admission','tolls','pubSpend','food','contingency'].includes(v[0])).map(v=>[v[0],money(v[1])])}}:{}),...(x.edit&&['skip','home'].includes(x.edit.kind)&&E.validDate(x.edit.date)?{edit:{kind:x.edit.kind,date:x.edit.date,fromName:clean(x.edit.fromName),pointName:clean(x.edit.pointName)}}:{})};
@@ -46,6 +46,7 @@ function createRoamOnRoad(E){
    x.days=x.days.slice(0,index+1);x.end=day.date;day.activity=null;day.nightMode=null;day.overnight=null;day.backups=[];x.name='Heading home';
   }else{if(day.activity.name===x.destination.name)x.name='Updated road trip';day.activity=null;}
   const to=index===x.days.length-1?home:day.overnight;
+  delete day.timing;
   day.miles=ukPoint(from)&&ukPoint(to)?money(E.road(from,to)):null;
   day.minutes=day.miles===null?null:day.miles/43*60;
   x.miles=x.days.every(d=>d.miles!==null)?x.days.reduce((n,d)=>n+d.miles,0):null;x.roadVerified=false;
@@ -67,7 +68,7 @@ function createRoamOnRoad(E){
  const priceText=x=>money(x)===null?'Price unknown':money(x)===0?'Recorded/reported £0 (recheck)':'£'+money(x).toFixed(2)+' recorded (recheck)';
  function text(x){x=restore(x);if(!x)throw Error('Invalid offline trip');const lines=['ROAM • '+x.name,x.start+' to '+x.end,'Saved '+x.created.slice(0,10)+' · snapshot, not live availability · '+(x.roadVerified?'Road-calculated at save time':'Estimated roads'),x.miles===null?'Mileage unknown':'~'+Math.round(x.miles)+' miles, including return',x.subtotal===null?'Costs unknown':(x.unknown.length?'Incomplete subtotal: ':'Estimated total: ')+'£'+x.subtotal.toFixed(2)];
   if(x.unknown.length)lines.push('To check: '+x.unknown.join(', '));
-  for(const d of x.days){lines.push('',d.date+(d.miles===null?'':' · ~'+Math.round(d.miles)+' miles driving'));if(d.activity)lines.push('Activity: '+d.activity.name,navigation(d.activity));if(d.nightMode){if(d.overnight)lines.push('Overnight: '+d.overnight.name,d.overnight.status+' · '+priceText(d.overnight.cost),navigation(d.overnight));else lines.push('Overnight unresolved');for(const a of d.backups)lines.push('Backup: '+a.name+' · '+a.status+' · '+priceText(a.cost),navigation(a));}}
+  for(const d of x.days){lines.push('',d.date+(d.miles===null?'':' · ~'+Math.round(d.miles)+' miles driving'));if(d.timing)lines.push(d.timing);if(d.activity)lines.push('Activity: '+d.activity.name,navigation(d.activity));if(d.nightMode){if(d.overnight)lines.push('Overnight: '+d.overnight.name,d.overnight.status+' · '+priceText(d.overnight.cost),navigation(d.overnight));else lines.push('Overnight unresolved');for(const a of d.backups)lines.push('Backup: '+a.name+' · '+a.status+' · '+priceText(a.cost),navigation(a));}}
   lines.push('Check restrictions, availability, vehicle fit, weather and prices before travel. Navigation may need internet or downloaded maps.');return lines.join('\n');
  }
  return {ukPoint,location,navigation,radius,snapshot,restore,library,remember,text,priceText,amend};
