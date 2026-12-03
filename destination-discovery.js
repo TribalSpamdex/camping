@@ -53,17 +53,39 @@
  // Existing saved maxima remain maxima. A target is an explicit preference,
  // with a separate hard cap; distances refer to home -> destination.
  function distanceIntent(f){
-  const round=f.distanceBasis==='round',cap=Math.max(0,Number(f.maxDistance)||0)/(round?2:1);
+  const round=f.distanceBasis==='round'||f.journeySchema===1,cap=Math.max(0,Number(f.maxDistance)||0)/(round?2:1);
   const target=f.distanceMode==='around'?cap:null;
   const ratio=Number(f.targetBand);return {cap,target,min:target===null?0:target*(Number.isFinite(ratio)&&ratio>=.1&&ratio<=1?ratio:.7),round};
  }
  function distanceGroup(mi,f){const d=distanceIntent(f);return d.target!==null&&mi<d.min?1:0;}
  function distanceScore(mi,f){const d=distanceIntent(f);return d.target===null?-mi*.12:-Math.abs(d.target-mi)*.4;}
+ // A touring journey must leave the departure area and fit the entire loop.
+ function tripMatch(p,d,home,f,E){
+  if(f.journeySchema!==1)return true;
+  const total=+f.maxDistance,reach=E.road(home,d);
+  return Number.isFinite(p.mi)&&p.mi>=total*.75&&p.mi<=total+.001&&reach>=total*.25&&p.dayMinutes.every((m,i)=>m<=((i===0&&p.plan.length)?Math.min(+f.fridayMax/43*60,(22-timeHours(f.departureTime))*60):Math.min(+f.drivingHours*60,(i===p.dayMinutes.length-1?timeHours(f.returnTime)-9-3:10)*60))+.01);
+ }
+ function timeHours(s){const m=/^(\d{2}):(\d{2})$/.exec(s||'');return m?+m[1]+ +m[2]/60:18;}
+ function tourActivities(home,d,days,catalogue,E,f){
+  if(days===1)return [d];
+  const base=E.road(home,d),turn=Math.max(1,Math.floor((days-1)/2)),used=new Set([d.id]),out=[];
+  const pick=want=>{
+   const list=catalogue.filter(x=>x.id!==d.id&&E.road(home,x)+E.road(x,d)<=base*1.12+10);
+   list.sort((a,b)=>(Math.abs(E.road(home,a)-want)+(E.road(home,a)+E.road(a,d)-base)*3)-(Math.abs(E.road(home,b)-want)+(E.road(home,b)+E.road(b,d)-base)*3)||String(a.id).localeCompare(String(b.id)));
+   const x=list.find(x=>!used.has(x.id))||list[0]||d;used.add(x.id);return x;
+  };
+  for(let i=0;i<days;i++){
+   if(i===turn){out.push(d);continue;}
+   const want=i===0?Math.min(base/(turn+1),+f.fridayMax*.8):i<turn?base*(i+1)/(turn+1):base*(days-i)/(days-turn);
+   out.push(pick(i===days-1?Math.min(40,base*.2):want));
+  }
+  return out;
+ }
  function parseDistance(query,f){
   const q=String(query||'').toLowerCase(),m=q.match(/(?:(up to|within|under|around|about|roughly)\s+)?(\d+(?:\.\d+)?)\s*[- ]?\s*miles?\b/);
   if(!m)return f;const amount=Number(m[2]);if(!(amount>0&&amount<=4000))return f;
   const mode=['up to','within','under'].includes(m[1])?'upto':'around';
-  f.maxDistance=amount;f.distanceMode=mode;f.distanceBasis=/\bround[ -]?trip\b|\breturn journey\b/.test(q)?'round':'oneway';return f;
+  f.maxDistance=amount;f.distanceMode=mode;f.distanceBasis='trip';f.journeySchema=1;f.drivingHours=Number(f.drivingHours)||6;if(['within','up to','under'].includes(m[1])&&!/trip|journey/.test(q)){f.journeySchema=0;f.distanceBasis='oneway';}return f;
  }
- return {index,routeTargets,ranked,normal,distanceIntent,distanceGroup,distanceScore,parseDistance};
+ return {index,routeTargets,ranked,normal,distanceIntent,distanceGroup,distanceScore,parseDistance,tripMatch,tourActivities};
 });
