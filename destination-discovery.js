@@ -63,21 +63,32 @@
  function tripMatch(p,d,home,f,E){
   if(f.journeySchema!==1)return true;
   const total=+f.maxDistance,reach=E.road(home,d);
-  return Number.isFinite(p.mi)&&p.mi>=total*.75&&p.mi<=total+.001&&reach>=total*.25&&p.dayMinutes.every((m,i)=>{const first=i===0&&p.plan.length,window=(first?22-timeHours(f.departureTime):i===p.dayMinutes.length-1?timeHours(f.returnTime)-9-3:10)*60,limit=first?+f.fridayMax/43*60:+f.drivingHours*60,breaks=Math.floor(Math.max(0,m-1)/120)*15;return m<=limit+.01&&m+breaks<=window+.01;});
+  return (!p.plan.length||!p.plan[0].stop||firstNightFits(home,d,p.plan[0].stop,f,E))&&Number.isFinite(p.mi)&&p.mi>=total*.75&&p.mi<=total+.001&&reach>=total*.25&&p.dayMinutes.every((m,i)=>{const first=i===0&&p.plan.length,window=(first?22-timeHours(f.departureTime):i===p.dayMinutes.length-1?timeHours(f.returnTime)-9-3:10)*60,limit=first?+f.fridayMax/43*60:+f.drivingHours*60,breaks=Math.floor(Math.max(0,m-1)/120)*15;return m<=limit+.01&&m+breaks<=window+.01;});
  }
  function timeHours(s){const m=/^(\d{2}):(\d{2})$/.exec(s||'');return m?+m[1]+ +m[2]/60:18;}
+ function firstNightWindow(home,d,f,E){
+  const hours=Math.max(0,22-timeHours(f.departureTime));let minutes=hours*60;
+  // Leave driving breaks within the arrival window, not on top of it.
+  let drive=minutes;for(let i=0;i<3;i++)drive=Math.max(0,minutes-Math.floor(Math.max(0,drive-1)/120)*15);
+  const limit=Math.min(Math.max(0,+f.fridayMax||0),drive/60*43),base=E.road(home,d),target=Math.min(base*.9,limit*.9),minimum=Math.min(base,limit)>=60?Math.min(base,limit)*.7:0;
+  return {base,limit,target,minimum};
+ }
+ function firstNightFits(home,d,stop,f,E){
+  const w=firstNightWindow(home,d,f,E),to=E.road(home,stop),remaining=E.road(stop,d);
+  return to<=w.limit+.001&&to>=w.minimum-.001&&w.base-remaining>=w.minimum-.001&&to+remaining-w.base<=Math.min(25,Math.max(5,+f.stopRadius||30));
+ }
  function tourActivities(home,d,days,catalogue,E,f){
   if(days===1)return [d];
-  const base=E.road(home,d),turn=Math.max(1,Math.floor((days-1)/2)),used=new Set([d.id]),out=[];
-  const pick=(want,last=false)=>{
-   const list=catalogue.filter(x=>x.id!==d.id&&(!last||E.road(home,x)<=want+15)&&E.road(home,x)+E.road(x,d)<=base*1.12+10);
+  const base=E.road(home,d),turn=Math.max(1,Math.floor((days-1)/2)),used=new Set([d.id]),out=[],evening=firstNightWindow(home,d,f,E);
+  const pick=(want,last=false,first=false)=>{
+   const list=catalogue.filter(x=>x.id!==d.id&&(!first||firstNightFits(home,d,x,f,E))&&(!last||E.road(home,x)<=want+15)&&E.road(home,x)+E.road(x,d)<=base*1.12+10);
    list.sort((a,b)=>(Math.abs(E.road(home,a)-want)+(E.road(home,a)+E.road(a,d)-base)*3)-(Math.abs(E.road(home,b)-want)+(E.road(home,b)+E.road(b,d)-base)*3)||String(a.id).localeCompare(String(b.id)));
    const x=list.find(x=>!used.has(x.id))||(last?{...home,id:'home',name:'Return home',description:'Travel home',tags:'',home:true}:list[0]||d);used.add(x.id);return x;
   };
   for(let i=0;i<days;i++){
    if(i===turn){out.push(d);continue;}
-   const want=i===0?Math.min(base/(turn+1),+f.fridayMax*.8):i<turn?base*(i+1)/(turn+1):base*(days-i)/(days-turn);
-   out.push(pick(i===days-1?Math.min(40,base*.2):want,i===days-1));
+   const want=i===0?evening.target:i<turn?evening.target+(base-evening.target)*i/turn:base*(days-i)/(days-turn);
+   out.push(pick(i===days-1?Math.min(40,base*.2):want,i===days-1,i===0));
   }
   return out;
  }
@@ -87,5 +98,5 @@
   const mode=['up to','within','under'].includes(m[1])?'upto':'around';
   f.maxDistance=amount;f.distanceMode=mode;f.distanceBasis='trip';f.journeySchema=1;f.drivingHours=Number(f.drivingHours)||6;if(['within','up to','under'].includes(m[1])&&!/trip|journey/.test(q)){f.journeySchema=0;f.distanceBasis='oneway';}return f;
  }
- return {index,routeTargets,ranked,normal,distanceIntent,distanceGroup,distanceScore,parseDistance,tripMatch,tourActivities};
+ return {index,routeTargets,ranked,normal,distanceIntent,distanceGroup,distanceScore,parseDistance,tripMatch,tourActivities,firstNightWindow,firstNightFits};
 });
