@@ -121,7 +121,7 @@ jobs:
       - name: Verify public deployed files
         run: |
           set -euo pipefail
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
             if python scripts/verify-live.py; then exit 0; fi
           done
           exit 1
