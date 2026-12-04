@@ -157,3 +157,5 @@ jobs:
 # Keep the planning batch active when default filter fields are expanded for display.
 
 # Restore catalogue planning batches after reopening without expanding the workload.
+
+# Exercise additional planning batches and retained scope after reopening.
