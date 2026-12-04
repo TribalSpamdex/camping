@@ -153,3 +153,5 @@ jobs:
 # Verify full-catalogue browsing and precompute touring sort weights.
 
 # Bound initial planning to 100 matches; progressively search the rest.
+
+# Keep the planning batch active when default filter fields are expanded for display.
