@@ -1,0 +1,22 @@
+const {test}=require('node:test'),A=require('node:assert/strict'),E=require('../roam-engine'),O=require('../overnight-options')(E);
+const p={lat:51.1,lon:-4.1},date='2026-12-05',settings={stopRadius:30,height:2,width:2,length:5},filters={nightly:25,accommodationBudget:100,fridayMax:120,nightFacilities:{[date]:['showers']}};
+test('appended accommodation remains traceable, unique and unconfirmed',()=>{
+ const raw=require('../overnight-open.json'),review=require('./overnight-expansion-1.1.54.json'),all=new Map(raw.elements.map(r=>['osm-'+r.type+'-'+r.id,r]));
+ A.equal(all.size,raw.elements.length);A.equal(review.recordsAdded,143);A.equal(review.records.length,143);
+ for(const r of review.records){const source=all.get(r.id);A.ok(source);A.equal(source.lat,r.lat);A.equal(source.lon,r.lon);A.equal(source.sourceUrl,r.source);const x=E.classify(source);A.ok(x);A.equal(x.evidence,'map');A.equal(E.evidence(x),false);A.ok(x.coordinatePrecision);if(x.kind==='Campsite')A.equal(E.match(x,'free',25),false);}
+});
+test('flexible reported facilities remain provisional and preserve unknown overnight price',()=>{
+ const F=require('../flexible-parkups')(E),r={...p,id:'reported',name:'Reported',lat:51.11,cost:null,strictFree:false,status:'layby_tariff_unknown',parkingFeeReported:null,tags:{shower:'yes'}};
+ const list=F.nearby([r],p,p,settings,{...filters,start:date,maxDistance:100},false);A.equal(list.length,1);A.equal(list[0].cost,null);A.equal(list[0].facilityStatus.showers.status,'yes');A.match(list[0].facilityStatus.showers.note,/Map-reported/);
+});
+test('explicit mapped amenities reach mandatory filters without granting permission or free prices',()=>{
+ const r=E.classify({type:'node',id:1,...p,tags:{tourism:'camp_site',shower:'yes',toilets:'yes',drinking_water:'yes',fee:'no'}});
+ A.equal(E.facilityFits(r,filters,date),true);A.equal(r.facilityStatus.showers.source,'OpenStreetMap');A.match(r.facilityStatus.showers.note,/Map-reported/);A.equal(E.evidence(r),false);A.equal(E.nightCharge(r),null);A.equal(E.match(r,'free',25),false);
+ A.equal(E.facilityFits(E.classify({type:'node',id:2,...p,tags:{tourism:'camp_site'}}),filters,date),false);
+ A.equal(E.mappedFacilities({shower:'yes',showers:'no'}).showers.status,'no');A.equal(E.mappedFacilities({shower:'seasonal'}).showers.status,'unknown');
+});
+test('backup radius follows the setting and expands only after nearby choices',()=>{
+ const row=(id,n)=>({...p,id,name:id,lat:p.lat+n,cost:0,evidence:'official',kind:'Overnight parking',tags:{}}),primary=row('primary',0),near=row('near',.03),wide=row('wide',.28),far=row('far',.8),night={date,mode:'free',stop:primary};
+ const request=extra=>O.backups({rows:[wide,far,near],origin:p,target:p,night,plan:[night],filters:{...filters,nightFacilities:{}},settings,...extra});
+ A.deepEqual(request().map(r=>r.id),['near','wide']);A.deepEqual(request({settings:{...settings,stopRadius:15}}).map(r=>r.id),['near']);A.deepEqual(request({accessible:r=>r.id!=='wide'}).map(r=>r.id),['near']);A.deepEqual(request({accept:r=>r.id!=='wide'}).map(r=>r.id),['near']);
+});

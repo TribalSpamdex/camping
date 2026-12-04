@@ -27,12 +27,13 @@ function createFlexibleParkups(E){
   const out=[],excluded=proximity(used,.10);
   for(const r of localRows(rows,first?home:d,first?limit:radius)){if(excluded.has(r)||r.tags?.fee==='yes'||r.tags?.charge||r.tags?.['fee:amount']||r.tags?.highway==='motorway')continue;
    if(r.width&&(!E.num(settings.width)||+settings.width+.5>r.width)||r.length&&(!E.num(settings.length)||+settings.length+2>r.length))continue;
-   if(!E.facilityFits(r,filters,filters.start)||!E.fits({ ...r, tags:r.tags||{} },settings,filters.start))continue;
+   const site={...r,facilityStatus:r.facilityStatus||E.mappedFacilities(r.tags||{})};
+   if(!E.facilityFits(site,filters,filters.start)||!E.fits({ ...r, tags:r.tags||{} },settings,filters.start))continue;
    const near=first?E.road(r,d):E.road(d,r),to=E.road(home,r),detour=Math.max(0,to+near-base);
    if(first&&to>limit+.01)continue;
    if(!E.overnightPosition(base,to,near,limit,radius,first))continue;
    const quality=r.status==='explicit_map_free_report'?0:r.parkingFeeReported===0&&r.observedOvernight?8:r.parkingFeeReported===0?18:r.status==='overnight_fee_unknown'?32:55;
-   out.push({...r,near,to,score:quality+(first?detour+E.overnightProgressPenalty(base,near,limit,true):near)});
+   out.push({...site,near,to,score:quality+(first?detour+E.overnightProgressPenalty(base,near,limit,true):near)});
   }
   out.sort((a,b)=>a.score-b.score||a.id.localeCompare(b.id));
   const unique=[];for(const r of out){if(unique.some(x=>E.distance(x,r)<.10))continue;unique.push(r);if(unique.length>=Math.max(1,Math.min(30,Number(maxResults)||6)))break;}return unique;
@@ -41,7 +42,7 @@ function createFlexibleParkups(E){
  function fromMappedRows(records){const out=[];for(const x of records){const t=x.tags||{},m=/^osm-(node|way|relation)-([1-9]\d*)$/.exec(x.id||'');if(!m||x.evidence!=='map'||x.kind!=='Overnight parking'||x.conditional||x.prohibited||x.requiresConfirmation||x.requiredPurchase||x.hostTermsUnknown||x.cost!==null||!E.coord(x)||!x.name||/^Unnamed/i.test(x.name)||t.fee==='yes'||t.charge||t['fee:amount']||['pub','restaurant','social_club'].includes(t.amenity)||t.highway==='motorway'||(t.seasonal&&t.seasonal!=='no')||(t.opening_hours&&t.opening_hours!=='24/7'))continue;
   const classified=E.classify({type:m[1],id:m[2],lat:x.lat,lon:x.lon,tags:t});if(!classified||classified.conditional||classified.kind!=='Overnight parking'||classified.cost!==null)continue;
   if(['access','motor_vehicle','vehicle','motorhome','motorcaravan','motorhome_stopover','overnight','camping:overnight','camping'].some(k=>/^(no|private|prohibited|customers_only|customers|members_only|members|permit|destination|permissive)$/i.test(String(t[k]||''))||t[k+':conditional'])||t['fee:conditional'])continue;
-  out.push({id:x.id,name:x.name,lat:x.lat,lon:x.lon,status:'overnight_fee_unknown',tags:t,source:'https://www.openstreetmap.org/'+m[1]+'/'+m[2],sourceKind:'osm',parkingFeeReported:null,cost:null,strictFree:false});}return out;}
+  out.push({id:x.id,name:x.name,lat:x.lat,lon:x.lon,status:'overnight_fee_unknown',tags:t,facilityStatus:classified.facilityStatus,source:'https://www.openstreetmap.org/'+m[1]+'/'+m[2],sourceKind:'osm',parkingFeeReported:null,cost:null,strictFree:false});}return out;}
  function label(r){return r.status==='explicit_map_free_report'?'Map reports free overnight use':r.parkingFeeReported===0&&r.observedOvernight?'Mapped free parking + historical overnight vehicle use':r.parkingFeeReported===0?'Mapped free parking · overnight use unconfirmed':r.status==='overnight_fee_unknown'?'Mapped overnight use · price unknown':'Possible roadside rest · tariff unknown';}
  function completePlan(rows,base,home,d,settings,filters,selected={},blocked=[]){
   if(filters.strictBudget)return base.map(n=>({...n}));

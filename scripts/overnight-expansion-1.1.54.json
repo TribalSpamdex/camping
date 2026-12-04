@@ -1,0 +1,1296 @@
+{
+  "schema": 1,
+  "primarySnapshot": "2026-11-30T05:55:10.386059+00:00",
+  "additionalSnapshot": "2026-11-29T21:21:19Z",
+  "recordsAdded": 143,
+  "measurement": "Missing mapped accommodation only. Nearby aliases deduplicated within 0.06 miles. No availability, permission or nightly tariff independently confirmed.",
+  "records": [
+    {
+      "id": "osm-way-603008706",
+      "name": "Housedean Farm Campsite",
+      "lat": 50.86745,
+      "lon": -0.05579,
+      "source": "https://www.openstreetmap.org/way/603008706",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1427567040",
+      "name": "Housedean Farm Campsite",
+      "lat": 50.86834,
+      "lon": -0.05626,
+      "source": "https://www.openstreetmap.org/way/1427567040",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-495570659",
+      "name": "Castlewellan Touring-in-the-Trees",
+      "lat": 54.26841,
+      "lon": -5.94253,
+      "source": "https://www.openstreetmap.org/node/495570659",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-794269643",
+      "name": "Mourne Camping",
+      "lat": 54.17371,
+      "lon": -5.87473,
+      "source": "https://www.openstreetmap.org/node/794269643",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-9676408484",
+      "name": "Carrick Little Glamping",
+      "lat": 54.13266,
+      "lon": -5.94279,
+      "source": "https://www.openstreetmap.org/node/9676408484",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-106695046",
+      "name": "Tollymore Forest",
+      "lat": 54.22629,
+      "lon": -5.9355,
+      "source": "https://www.openstreetmap.org/way/106695046",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-172146497",
+      "name": "Sunnyholme Caravan Park",
+      "lat": 54.2251,
+      "lon": -5.89158,
+      "source": "https://www.openstreetmap.org/way/172146497",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-172147478",
+      "name": "",
+      "lat": 54.23192,
+      "lon": -5.8748,
+      "source": "https://www.openstreetmap.org/way/172147478",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-172147480",
+      "name": "Windsor Holiday Park",
+      "lat": 54.22587,
+      "lon": -5.88473,
+      "source": "https://www.openstreetmap.org/way/172147480",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-178638356",
+      "name": "Annalong Caravan Park",
+      "lat": 54.10468,
+      "lon": -5.90051,
+      "source": "https://www.openstreetmap.org/way/178638356",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-223284663",
+      "name": "Castle Ward Caravan Park",
+      "lat": 54.36467,
+      "lon": -5.56982,
+      "source": "https://www.openstreetmap.org/way/223284663",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-498031378",
+      "name": "EDYC Caravan and Camping Area",
+      "lat": 54.41359,
+      "lon": -5.64633,
+      "source": "https://www.openstreetmap.org/way/498031378",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-498119095",
+      "name": "Delamont Country Park",
+      "lat": 54.38477,
+      "lon": -5.67302,
+      "source": "https://www.openstreetmap.org/way/498119095",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-571349346",
+      "name": "Quoile Yacht Club Caravan Park",
+      "lat": 54.36683,
+      "lon": -5.67847,
+      "source": "https://www.openstreetmap.org/way/571349346",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-608619058",
+      "name": "Meelmore Lodge",
+      "lat": 54.20865,
+      "lon": -5.99789,
+      "source": "https://www.openstreetmap.org/way/608619058",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-685664696",
+      "name": "Castlewellan Forest Park - Caravan Site",
+      "lat": 54.26006,
+      "lon": -5.94951,
+      "source": "https://www.openstreetmap.org/way/685664696",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-685665272",
+      "name": "Castlewellan Forest Park - Camping",
+      "lat": 54.26166,
+      "lon": -5.95024,
+      "source": "https://www.openstreetmap.org/way/685665272",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-791822027",
+      "name": "",
+      "lat": 54.38312,
+      "lon": -5.5488,
+      "source": "https://www.openstreetmap.org/way/791822027",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-816997531",
+      "name": "Woodcroft Caravan Park",
+      "lat": 54.22402,
+      "lon": -5.88688,
+      "source": "https://www.openstreetmap.org/way/816997531",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-906850230",
+      "name": "Strangford Holiday Park",
+      "lat": 54.34297,
+      "lon": -5.54936,
+      "source": "https://www.openstreetmap.org/way/906850230",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1034495215",
+      "name": "",
+      "lat": 54.23265,
+      "lon": -5.93051,
+      "source": "https://www.openstreetmap.org/way/1034495215",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1044600550",
+      "name": "The Rock Caravan Site",
+      "lat": 54.21999,
+      "lon": -5.99895,
+      "source": "https://www.openstreetmap.org/way/1044600550",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1173795893",
+      "name": "",
+      "lat": 54.07967,
+      "lon": -5.95174,
+      "source": "https://www.openstreetmap.org/way/1173795893",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1183578439",
+      "name": "",
+      "lat": 54.13488,
+      "lon": -5.94177,
+      "source": "https://www.openstreetmap.org/way/1183578439",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1188957052",
+      "name": "",
+      "lat": 54.25551,
+      "lon": -5.89647,
+      "source": "https://www.openstreetmap.org/way/1188957052",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1190951359",
+      "name": "",
+      "lat": 54.25963,
+      "lon": -5.98755,
+      "source": "https://www.openstreetmap.org/way/1190951359",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1270872700",
+      "name": "",
+      "lat": 54.26405,
+      "lon": -5.62802,
+      "source": "https://www.openstreetmap.org/way/1270872700",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1279040120",
+      "name": "Mourne Camping",
+      "lat": 54.17451,
+      "lon": -5.87657,
+      "source": "https://www.openstreetmap.org/way/1279040120",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1478654645",
+      "name": "The Lodge at Quarterland Bay Camp Site",
+      "lat": 54.45083,
+      "lon": -5.65465,
+      "source": "https://www.openstreetmap.org/way/1478654645",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-58744625",
+      "name": "Kilbroney Caravan Park",
+      "lat": 54.09951,
+      "lon": -6.18557,
+      "source": "https://www.openstreetmap.org/way/58744625",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-58962941",
+      "name": "Touring in the Trees - Kilbroney",
+      "lat": 54.10115,
+      "lon": -6.184,
+      "source": "https://www.openstreetmap.org/way/58962941",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-67365625",
+      "name": "Clare Glen Caravan Park",
+      "lat": 54.3405,
+      "lon": -6.43171,
+      "source": "https://www.openstreetmap.org/way/67365625",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-80520690",
+      "name": "Kinnego Marina Camping & Caravanning",
+      "lat": 54.48867,
+      "lon": -6.36629,
+      "source": "https://www.openstreetmap.org/way/80520690",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-469765547",
+      "name": "Cranfield Caravan Park",
+      "lat": 54.02871,
+      "lon": -6.06617,
+      "source": "https://www.openstreetmap.org/way/469765547",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-469765549",
+      "name": "Cranfield Bay Holiday Village",
+      "lat": 54.03241,
+      "lon": -6.07164,
+      "source": "https://www.openstreetmap.org/way/469765549",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-469765550",
+      "name": "Loughside Holiday Park",
+      "lat": 54.03259,
+      "lon": -6.07538,
+      "source": "https://www.openstreetmap.org/way/469765550",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-469768790",
+      "name": "Sandilands Holiday Park",
+      "lat": 54.03346,
+      "lon": -6.04632,
+      "source": "https://www.openstreetmap.org/way/469768790",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-550853270",
+      "name": "Chestnutt Holiday Park",
+      "lat": 54.03156,
+      "lon": -6.06694,
+      "source": "https://www.openstreetmap.org/way/550853270",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-550853272",
+      "name": "Shanlieve Caravan Park",
+      "lat": 54.02969,
+      "lon": -6.06222,
+      "source": "https://www.openstreetmap.org/way/550853272",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-550857197",
+      "name": "",
+      "lat": 54.03222,
+      "lon": -6.06919,
+      "source": "https://www.openstreetmap.org/way/550857197",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1161165294",
+      "name": "",
+      "lat": 54.16716,
+      "lon": -6.12636,
+      "source": "https://www.openstreetmap.org/way/1161165294",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1181194791",
+      "name": "",
+      "lat": 54.30972,
+      "lon": -6.3572,
+      "source": "https://www.openstreetmap.org/way/1181194791",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1241979906",
+      "name": "",
+      "lat": 54.41929,
+      "lon": -6.0201,
+      "source": "https://www.openstreetmap.org/way/1241979906",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1461674040",
+      "name": "Slieve Gullion Getaways",
+      "lat": 54.12201,
+      "lon": -6.38752,
+      "source": "https://www.openstreetmap.org/way/1461674040",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-61595978",
+      "name": "",
+      "lat": 54.30794,
+      "lon": -6.51608,
+      "source": "https://www.openstreetmap.org/way/61595978",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-525138162",
+      "name": "Dungannon Park Caravan & Camping",
+      "lat": 54.49028,
+      "lon": -6.75706,
+      "source": "https://www.openstreetmap.org/way/525138162",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-775134343",
+      "name": "",
+      "lat": 54.49879,
+      "lon": -6.85781,
+      "source": "https://www.openstreetmap.org/way/775134343",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1055977031",
+      "name": "The View",
+      "lat": 54.30711,
+      "lon": -6.51433,
+      "source": "https://www.openstreetmap.org/way/1055977031",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1124994747",
+      "name": "Dungannon Park Caravan & Camping",
+      "lat": 54.48905,
+      "lon": -6.75799,
+      "source": "https://www.openstreetmap.org/way/1124994747",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-6246766635",
+      "name": "Round Lake Caravan Park",
+      "lat": 54.39603,
+      "lon": -7.31888,
+      "source": "https://www.openstreetmap.org/node/6246766635",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-208855885",
+      "name": "Lisnaskea Caravan Park",
+      "lat": 54.26774,
+      "lon": -7.48266,
+      "source": "https://www.openstreetmap.org/way/208855885",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-262716593",
+      "name": "",
+      "lat": 54.12785,
+      "lon": -7.36378,
+      "source": "https://www.openstreetmap.org/way/262716593",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-331899492",
+      "name": "",
+      "lat": 54.21117,
+      "lon": -7.47729,
+      "source": "https://www.openstreetmap.org/way/331899492",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-relation-4658500",
+      "name": "",
+      "lat": 54.21036,
+      "lon": -7.48072,
+      "source": "https://www.openstreetmap.org/relation/4658500",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-relation-5484072",
+      "name": "",
+      "lat": 54.39368,
+      "lon": -7.20528,
+      "source": "https://www.openstreetmap.org/relation/5484072",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-relation-9802265",
+      "name": "Crom Campsite",
+      "lat": 54.16346,
+      "lon": -7.43361,
+      "source": "https://www.openstreetmap.org/relation/9802265",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1480037817",
+      "name": "Round Lake Caravan Park",
+      "lat": 54.38347,
+      "lon": -7.31678,
+      "source": "https://www.openstreetmap.org/way/1480037817",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-1789140299",
+      "name": "Castle Archdale",
+      "lat": 54.47858,
+      "lon": -7.73088,
+      "source": "https://www.openstreetmap.org/node/1789140299",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-13061448149",
+      "name": "Clareview Caravan Park",
+      "lat": 54.49875,
+      "lon": -7.74282,
+      "source": "https://www.openstreetmap.org/node/13061448149",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-relation-3558233",
+      "name": "Castle Archdale Caravan Park",
+      "lat": 54.47952,
+      "lon": -7.72931,
+      "source": "https://www.openstreetmap.org/relation/3558233",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-relation-3565346",
+      "name": "Drumhoney Holiday Park",
+      "lat": 54.46499,
+      "lon": -7.69923,
+      "source": "https://www.openstreetmap.org/relation/3565346",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-275067937",
+      "name": "Rushin House Caravan Park",
+      "lat": 54.30323,
+      "lon": -7.88825,
+      "source": "https://www.openstreetmap.org/way/275067937",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-473019619",
+      "name": "",
+      "lat": 54.43077,
+      "lon": -7.73659,
+      "source": "https://www.openstreetmap.org/way/473019619",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-677510137",
+      "name": "",
+      "lat": 54.43152,
+      "lon": -7.7759,
+      "source": "https://www.openstreetmap.org/way/677510137",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-704886528",
+      "name": "",
+      "lat": 54.20976,
+      "lon": -7.50438,
+      "source": "https://www.openstreetmap.org/way/704886528",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1036346786",
+      "name": "Riverside Farm, Marina & Caravan Park",
+      "lat": 54.32963,
+      "lon": -7.6506,
+      "source": "https://www.openstreetmap.org/way/1036346786",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-539236736",
+      "name": "Melvin Centre",
+      "lat": 54.41441,
+      "lon": -8.09152,
+      "source": "https://www.openstreetmap.org/way/539236736",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-808269246",
+      "name": "",
+      "lat": 54.56861,
+      "lon": -5.49966,
+      "source": "https://www.openstreetmap.org/way/808269246",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1164813003",
+      "name": "",
+      "lat": 54.52814,
+      "lon": -5.47439,
+      "source": "https://www.openstreetmap.org/way/1164813003",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-10053086522",
+      "name": "Lorne Estate",
+      "lat": 54.656,
+      "lon": -5.79502,
+      "source": "https://www.openstreetmap.org/node/10053086522",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-43763364",
+      "name": "Ballywhiskin Caravan and Camping Park",
+      "lat": 54.58523,
+      "lon": -5.50777,
+      "source": "https://www.openstreetmap.org/way/43763364",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-308891759",
+      "name": "",
+      "lat": 54.55015,
+      "lon": -5.94413,
+      "source": "https://www.openstreetmap.org/way/308891759",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-328949780",
+      "name": "Dundonald Touring Caravan Park",
+      "lat": 54.58836,
+      "lon": -5.81705,
+      "source": "https://www.openstreetmap.org/way/328949780",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-567943519",
+      "name": "Carnfunnock Caravan Park",
+      "lat": 54.88898,
+      "lon": -5.84675,
+      "source": "https://www.openstreetmap.org/way/567943519",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-604424449",
+      "name": "Jordanstown Loughshore Caravan Park",
+      "lat": 54.68052,
+      "lon": -5.88472,
+      "source": "https://www.openstreetmap.org/way/604424449",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-704805046",
+      "name": "",
+      "lat": 54.88944,
+      "lon": -5.84524,
+      "source": "https://www.openstreetmap.org/way/704805046",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-976673591",
+      "name": "Crawfordsburn Scout Centre",
+      "lat": 54.66556,
+      "lon": -5.73186,
+      "source": "https://www.openstreetmap.org/way/976673591",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1035214144",
+      "name": "",
+      "lat": 54.85195,
+      "lon": -5.76386,
+      "source": "https://www.openstreetmap.org/way/1035214144",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1412584974",
+      "name": "Glenarm Castle Ocean View Pods",
+      "lat": 54.9705,
+      "lon": -5.96236,
+      "source": "https://www.openstreetmap.org/way/1412584974",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1444734760",
+      "name": "Curran Caravan Park",
+      "lat": 54.85069,
+      "lon": -5.80486,
+      "source": "https://www.openstreetmap.org/way/1444734760",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1576294681",
+      "name": "",
+      "lat": 54.78044,
+      "lon": -5.71727,
+      "source": "https://www.openstreetmap.org/way/1576294681",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-5383917909",
+      "name": "Rams Island",
+      "lat": 54.58482,
+      "lon": -6.30683,
+      "source": "https://www.openstreetmap.org/node/5383917909",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-310949735",
+      "name": "Six Mile Water Caravan Park",
+      "lat": 54.71829,
+      "lon": -6.23551,
+      "source": "https://www.openstreetmap.org/way/310949735",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-804091457",
+      "name": "",
+      "lat": 54.83274,
+      "lon": -6.41444,
+      "source": "https://www.openstreetmap.org/way/804091457",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-810890553",
+      "name": "Standing Stones Lodge Caravan Park",
+      "lat": 54.60296,
+      "lon": -6.04619,
+      "source": "https://www.openstreetmap.org/way/810890553",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1370511079",
+      "name": "",
+      "lat": 54.7952,
+      "lon": -6.07142,
+      "source": "https://www.openstreetmap.org/way/1370511079",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-1662444343",
+      "name": "",
+      "lat": 54.54599,
+      "lon": -6.75669,
+      "source": "https://www.openstreetmap.org/node/1662444343",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-4267889390",
+      "name": "Hillfoot Campsite",
+      "lat": 54.94278,
+      "lon": -6.89658,
+      "source": "https://www.openstreetmap.org/node/4267889390",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-128989571",
+      "name": "",
+      "lat": 54.71036,
+      "lon": -6.53083,
+      "source": "https://www.openstreetmap.org/way/128989571",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-462801877",
+      "name": "",
+      "lat": 54.64468,
+      "lon": -6.8274,
+      "source": "https://www.openstreetmap.org/way/462801877",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-473318153",
+      "name": "",
+      "lat": 54.72431,
+      "lon": -6.67809,
+      "source": "https://www.openstreetmap.org/way/473318153",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1443288613",
+      "name": "Shepherds Rest",
+      "lat": 54.74946,
+      "lon": -6.89726,
+      "source": "https://www.openstreetmap.org/way/1443288613",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1475387666",
+      "name": "Wood Hall",
+      "lat": 54.94759,
+      "lon": -6.54986,
+      "source": "https://www.openstreetmap.org/way/1475387666",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-9090606461",
+      "name": "",
+      "lat": 54.68518,
+      "lon": -7.24276,
+      "source": "https://www.openstreetmap.org/node/9090606461",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-681153029",
+      "name": "",
+      "lat": 54.68456,
+      "lon": -7.25446,
+      "source": "https://www.openstreetmap.org/way/681153029",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1425305591",
+      "name": "The meadows camping field",
+      "lat": 54.72762,
+      "lon": -7.26447,
+      "source": "https://www.openstreetmap.org/way/1425305591",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-183716880",
+      "name": "Edgewater Holiday Park & Marina",
+      "lat": 54.53022,
+      "lon": -7.75569,
+      "source": "https://www.openstreetmap.org/way/183716880",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-228459055",
+      "name": "",
+      "lat": 54.52664,
+      "lon": -7.73638,
+      "source": "https://www.openstreetmap.org/way/228459055",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-828258511",
+      "name": "Thistle-Do CL",
+      "lat": 54.64855,
+      "lon": -7.5309,
+      "source": "https://www.openstreetmap.org/way/828258511",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-5804226653",
+      "name": "Glenmore Camping",
+      "lat": 55.22011,
+      "lon": -6.31355,
+      "source": "https://www.openstreetmap.org/node/5804226653",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-104372744",
+      "name": "",
+      "lat": 55.16654,
+      "lon": -6.12586,
+      "source": "https://www.openstreetmap.org/way/104372744",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-208722728",
+      "name": "",
+      "lat": 55.01474,
+      "lon": -6.11001,
+      "source": "https://www.openstreetmap.org/way/208722728",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-relation-3888675",
+      "name": "Cushendun Caravan Park",
+      "lat": 55.12944,
+      "lon": -6.04701,
+      "source": "https://www.openstreetmap.org/relation/3888675",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-436140007",
+      "name": "",
+      "lat": 55.05832,
+      "lon": -6.06288,
+      "source": "https://www.openstreetmap.org/way/436140007",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-436263746",
+      "name": "Cushendall Caravan Holiday Park",
+      "lat": 55.07691,
+      "lon": -6.05417,
+      "source": "https://www.openstreetmap.org/way/436263746",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-relation-6674165",
+      "name": "Maguire's Stranf Caravan Park",
+      "lat": 55.20779,
+      "lon": -6.21026,
+      "source": "https://www.openstreetmap.org/relation/6674165",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-546471915",
+      "name": "Charlie's Hideaway Camping & Caravanning",
+      "lat": 55.14194,
+      "lon": -6.35706,
+      "source": "https://www.openstreetmap.org/way/546471915",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1170405927",
+      "name": "Craig House Campsite",
+      "lat": 55.22846,
+      "lon": -6.43566,
+      "source": "https://www.openstreetmap.org/way/1170405927",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1287368257",
+      "name": "",
+      "lat": 55.17619,
+      "lon": -6.1296,
+      "source": "https://www.openstreetmap.org/way/1287368257",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1287368258",
+      "name": "Watertop Camping",
+      "lat": 55.17542,
+      "lon": -6.12656,
+      "source": "https://www.openstreetmap.org/way/1287368258",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1314372940",
+      "name": "Rathlin Glamping Pods",
+      "lat": 55.28928,
+      "lon": -6.19049,
+      "source": "https://www.openstreetmap.org/way/1314372940",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1466341351",
+      "name": "",
+      "lat": 55.21344,
+      "lon": -6.49114,
+      "source": "https://www.openstreetmap.org/way/1466341351",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-315375086",
+      "name": "Benone Tourist Complex",
+      "lat": 55.16374,
+      "lon": -6.87031,
+      "source": "https://www.openstreetmap.org/node/315375086",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-1861860342",
+      "name": "Irving (Private)",
+      "lat": 55.19546,
+      "lon": -6.68243,
+      "source": "https://www.openstreetmap.org/node/1861860342",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-6010259730",
+      "name": "",
+      "lat": 55.09017,
+      "lon": -6.77319,
+      "source": "https://www.openstreetmap.org/node/6010259730",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-node-9938022425",
+      "name": "Maddybenny",
+      "lat": 55.17733,
+      "lon": -6.66363,
+      "source": "https://www.openstreetmap.org/node/9938022425",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Mapped location; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-relation-15905956",
+      "name": "Juniper Hill Caravan Park",
+      "lat": 55.19243,
+      "lon": -6.68698,
+      "source": "https://www.openstreetmap.org/relation/15905956",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-200835993",
+      "name": "Golflinks Holiday Home Park",
+      "lat": 55.1971,
+      "lon": -6.63409,
+      "source": "https://www.openstreetmap.org/way/200835993",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-200922482",
+      "name": "Dhu Varren Caravan Park",
+      "lat": 55.19679,
+      "lon": -6.66964,
+      "source": "https://www.openstreetmap.org/way/200922482",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-221282687",
+      "name": "Ballyness Caravan Park",
+      "lat": 55.19446,
+      "lon": -6.51525,
+      "source": "https://www.openstreetmap.org/way/221282687",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-221548162",
+      "name": "Hayes Caravans",
+      "lat": 55.16718,
+      "lon": -6.79866,
+      "source": "https://www.openstreetmap.org/way/221548162",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-298912189",
+      "name": "Golden Sands",
+      "lat": 55.16394,
+      "lon": -6.88372,
+      "source": "https://www.openstreetmap.org/way/298912189",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-298912195",
+      "name": "",
+      "lat": 55.16637,
+      "lon": -6.87772,
+      "source": "https://www.openstreetmap.org/way/298912195",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-308434562",
+      "name": "Drumaheglis",
+      "lat": 55.06754,
+      "lon": -6.59064,
+      "source": "https://www.openstreetmap.org/way/308434562",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-324758036",
+      "name": "Hilltop Camping",
+      "lat": 55.18964,
+      "lon": -6.66333,
+      "source": "https://www.openstreetmap.org/way/324758036",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-relation-4523821",
+      "name": "Millfield",
+      "lat": 55.18078,
+      "lon": -6.70673,
+      "source": "https://www.openstreetmap.org/relation/4523821",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-relation-4596335",
+      "name": "",
+      "lat": 55.1624,
+      "lon": -6.78281,
+      "source": "https://www.openstreetmap.org/relation/4596335",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-338109164",
+      "name": "Deighans Caravan Park",
+      "lat": 55.16157,
+      "lon": -6.8856,
+      "source": "https://www.openstreetmap.org/way/338109164",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-338109165",
+      "name": "Benone Caravan Park",
+      "lat": 55.16426,
+      "lon": -6.87394,
+      "source": "https://www.openstreetmap.org/way/338109165",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-480223277",
+      "name": "Bellemont Caravan Park",
+      "lat": 55.17205,
+      "lon": -6.67352,
+      "source": "https://www.openstreetmap.org/way/480223277",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-480223278",
+      "name": "Ballyleese Town and Country Caravan Park",
+      "lat": 55.1714,
+      "lon": -6.68959,
+      "source": "https://www.openstreetmap.org/way/480223278",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-480223280",
+      "name": "",
+      "lat": 55.17095,
+      "lon": -6.71812,
+      "source": "https://www.openstreetmap.org/way/480223280",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-480458977",
+      "name": "Ballymacrea Touring Caravan Park",
+      "lat": 55.19821,
+      "lon": -6.60026,
+      "source": "https://www.openstreetmap.org/way/480458977",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-480459362",
+      "name": "Holiday Home Park",
+      "lat": 55.21427,
+      "lon": -6.54583,
+      "source": "https://www.openstreetmap.org/way/480459362",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-594550941",
+      "name": "Craigahulliar Holiday Park",
+      "lat": 55.19206,
+      "lon": -6.61926,
+      "source": "https://www.openstreetmap.org/way/594550941",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-678636348",
+      "name": "Tullans Farm Caravan Park",
+      "lat": 55.1253,
+      "lon": -6.627,
+      "source": "https://www.openstreetmap.org/way/678636348",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-820887465",
+      "name": "Skerries Holiday Park",
+      "lat": 55.1959,
+      "lon": -6.62675,
+      "source": "https://www.openstreetmap.org/way/820887465",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1225749805",
+      "name": "",
+      "lat": 55.16697,
+      "lon": -6.78296,
+      "source": "https://www.openstreetmap.org/way/1225749805",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1270694791",
+      "name": "Bush Caravan Park",
+      "lat": 55.17528,
+      "lon": -6.57075,
+      "source": "https://www.openstreetmap.org/way/1270694791",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1270695218",
+      "name": "Highview Holiday Park",
+      "lat": 55.1973,
+      "lon": -6.59596,
+      "source": "https://www.openstreetmap.org/way/1270695218",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1466824312",
+      "name": "",
+      "lat": 55.19551,
+      "lon": -6.51711,
+      "source": "https://www.openstreetmap.org/way/1466824312",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-way-1485905854",
+      "name": "",
+      "lat": 55.09185,
+      "lon": -6.9985,
+      "source": "https://www.openstreetmap.org/way/1485905854",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    },
+    {
+      "id": "osm-relation-19650402",
+      "name": "Haggerston Castle Holiday Park",
+      "lat": 55.69084,
+      "lon": -1.92885,
+      "source": "https://www.openstreetmap.org/relation/19650402",
+      "sourceSnapshot": "2026-11-29T21:21:19Z",
+      "coordinatePrecision": "Approximate mapped feature centre; confirm the vehicle entrance"
+    }
+  ]
+}
