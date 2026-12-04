@@ -151,3 +151,5 @@ jobs:
 # Select the outer nightly disclosure explicitly now that facilities have nested disclosures.
 
 # Verify full-catalogue browsing and precompute touring sort weights.
+
+# Bound initial planning to 100 matches; progressively search the rest.
