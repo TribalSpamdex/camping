@@ -165,3 +165,5 @@ jobs:
 # Keep initial and further planning batches to 40 destinations for the mobile search latency gate.
 
 # Exercise overnight controls at the existing Woolacombe fixture, independent of expanded search ranking.
+
+# Use an explicit local-distance request for the local overnight-alternatives fixture.
