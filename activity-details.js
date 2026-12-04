@@ -15,7 +15,7 @@
    (r.note?'<p class="small">'+esc(r.note)+'</p>':'')+
    '<p class="small muted">'+esc(access?access.name+' · '+access.notes:'Trail entrance, campervan parking, opening hours and charges: check the guide. Destination coordinates are an area reference.')+'</p>'+
    (guide?'<a class="btn smallbtn outline" href="'+esc(guide)+'" target="_blank" rel="noopener noreferrer">'+(r.mapReported?'Mapped location':'Official guide')+'</a>':'')+
-   '<p class="small muted">'+(r.mapReported?'© OpenStreetMap contributors · mapped scenery; access and trail conditions unverified.':'Reference checked '+esc(r.reviewed)+'. Check current access before travelling.')+' '+(access?.overnight==='prohibited'?'No overnight parking at this activity car park.':'A day visit does not establish overnight permission.')+'</p></details>';
+   '<p class="small muted">'+(r.mapReported?'© OpenStreetMap contributors · ODbL · source snapshot 29 Nov 2026. Access and trail conditions unverified.':'Reference checked '+esc(r.reviewed)+'. Check current access before travelling.')+' '+(access?.overnight==='prohibited'?'No overnight parking at this activity car park.':'A day visit does not establish overnight permission.')+'</p></details>';
  }
  return {record,markup,safeURL};
 });

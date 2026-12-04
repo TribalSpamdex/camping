@@ -13,7 +13,7 @@
  const types={beach:['beach','beaches','sandy bay','sandy bays'],waterfall:['waterfall','waterfalls'],forest:['forest','forests','woodland','woodlands','woods'],coast:['coast','coastal','seaside'],walk:['walk','walks','walking','hike','hikes','hiking','trail','trails'],mountain:['mountain','mountains'],lake:['lake','lakes','loch','lochs'],garden:['garden','gardens'],wildlife:['wildlife'],quiet:['quiet'],countryside:['countryside']};
  const country=c=>wales.has(c)?'wales':scotland.has(c)?'scotland':ni.has(c)?'northern ireland':'england';
  function index(catalogue){
-  const rows=catalogue.map(d=>({id:d.id,name:normal(d.name),county:normal(d.county),lat:+d.lat,tags:new Set(String(d.tags||'').split(/\s+/))}));
+  const rows=catalogue.map(d=>({id:d.id,name:normal(d.name),county:normal(d.county),country:normal(d.country||country(normal(d.county))),lat:+d.lat,tags:new Set(String(d.tags||'').split(/\s+/))}));
   const byId=new Map(rows.map(d=>[d.id,d])),counties=[...new Set(rows.map(d=>d.county))].sort((a,b)=>b.length-a.length);
   const names=rows.filter(d=>d.name.length>3).sort((a,b)=>b.name.length-a.name.length);
   let last=null,predicate=null;
@@ -28,7 +28,7 @@
    const tags=Object.entries(types).filter(([,words])=>words.some(w=>has(rest,w))).map(([tag])=>tag),any=has(rest,'or');
    predicate=d=>{const r=byId.get(d.id);if(!r)return false;
     if(named.size&&!named.has(r.id))return false;
-    if(countries.length&&!countries.includes(country(r.county)))return false;
+    if(countries.length&&!countries.includes(r.country))return false;
     if(requested.length&&!requested.includes(r.county))return false;
     if((nw||sw||mw)&&!(nw&&north.has(r.county)||sw&&(south.has(r.county)||r.county==='powys'&&r.lat<52.1)||mw&&(r.county==='ceredigion'||r.county==='powys'&&r.lat>=52.1)))return false;
     if(nd&&!(r.county==='devon'&&r.lat>=50.9))return false;
