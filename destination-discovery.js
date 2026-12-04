@@ -82,7 +82,8 @@
   const base=E.road(home,d),turn=Math.max(1,Math.floor((days-1)/2)),used=new Set([d.id]),out=[],evening=firstNightWindow(home,d,f,E);
   const pick=(want,last=false,first=false)=>{
    const list=catalogue.filter(x=>x.id!==d.id&&(!first||firstNightFits(home,d,x,f,E))&&(!last||E.road(home,x)<=want+15)&&E.road(home,x)+E.road(x,d)<=base*1.12+10);
-   list.sort((a,b)=>(Math.abs(E.road(home,a)-want)+(E.road(home,a)+E.road(a,d)-base)*3)-(Math.abs(E.road(home,b)-want)+(E.road(home,b)+E.road(b,d)-base)*3)||String(a.id).localeCompare(String(b.id)));
+   const weights=new Map(list.map(x=>[x.id,Math.abs(E.road(home,x)-want)+(E.road(home,x)+E.road(x,d)-base)*3]));
+   list.sort((a,b)=>weights.get(a.id)-weights.get(b.id)||String(a.id).localeCompare(String(b.id)));
    const x=list.find(x=>!used.has(x.id))||(last?{...home,id:'home',name:'Return home',description:'Travel home',tags:'',home:true}:list[0]||d);used.add(x.id);return x;
   };
   for(let i=0;i<days;i++){

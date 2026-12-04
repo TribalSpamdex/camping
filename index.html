@@ -2938,7 +2938,7 @@ function quickParkPanel(){return `<details class="panel" ${quickParkHTML?'open':
    if(token!==searchToken||page!=='results')return false;
    planFor(d,f,false);
    if(!f.strictBudget&&dates(f).length){planFor(d,f,true);if(free&&flexibleRows.length)planFor(d,f,'flexible');}
-   if(++chunk%8===0)await new Promise(resolve=>setTimeout(resolve,0));
+   await new Promise(resolve=>setTimeout(resolve,0));
   }
   return token===searchToken&&page==='results';
  }

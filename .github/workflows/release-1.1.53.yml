@@ -98,6 +98,7 @@ jobs:
           node scripts/test-sol-browser.cjs | tee evidence/sol-browser.log
           node scripts/test-v1.1.34-browser.cjs | tee evidence/v1.1.34-browser.log
           node scripts/test-overnight-options-browser.cjs | tee evidence/overnight-options-browser.log
+          node scripts/test-destination-expansion-browser.cjs | tee evidence/destination-expansion-browser.log
           node scripts/test-day-planner-browser.cjs | tee evidence/day-planner-browser.log
           node scripts/test-touring-browser.cjs | tee evidence/touring-browser.log
           node scripts/test-search-navigation-browser.cjs | tee evidence/search-navigation-browser.log
@@ -148,3 +149,5 @@ jobs:
 # Settle backup inventory refresh before the frozen Skip regression snapshot.
 
 # Select the outer nightly disclosure explicitly now that facilities have nested disclosures.
+
+# Verify full-catalogue browsing and precompute touring sort weights.
