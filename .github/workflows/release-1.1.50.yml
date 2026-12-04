@@ -143,3 +143,5 @@ jobs:
 # Run the complete gate with the standalone offline VM loading the new day-planner module.
 
 # Settle backup inventory refresh before the frozen Skip regression snapshot.
+
+# Select the outer nightly disclosure explicitly now that facilities have nested disclosures.
