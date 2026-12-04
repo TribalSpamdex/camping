@@ -59,8 +59,8 @@
   const issues=[];
   if(activity&&!sun)issues.push('Daylight could not be calculated.');
   if(activity&&sun&&end>sun.set-30)issues.push('This activity allowance does not fit before dusk. Choose a nearer or shorter visit.');
-  const deadline=last?time(input.returnTime,1200):1320;
-  if(arrival>deadline)issues.push(last?'Later than your preferred return time.':'Overnight arrival would be after 22:00.');
+  const deadline=last?time(input.returnTime,1200):Math.min(1320,time(overnight?.latestArrival,1320));
+  if(arrival>deadline)issues.push(last?'Later than your preferred return time.':deadline<1320?'Later than the site’s published latest arrival time.':'Overnight arrival would be after 22:00.');
   return {status:issues.length?'adjust':'ready',depart,start,end,arrival,allowance,breaks:rest,daylight:sun,issues};
  }
  function summary(t,last=false){

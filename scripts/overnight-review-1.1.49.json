@@ -1,0 +1,633 @@
+{
+  "schema": 1,
+  "checked": "2026-12-03",
+  "records": [
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-fls-back-o-bennachie",
+      "name": "Back O Bennachie · Stay the Night",
+      "lat": 57.309933454,
+      "lon": -2.56430599926,
+      "cost": 10,
+      "kind": "Overnight parking",
+      "source": "Forestry and Land Scotland",
+      "website": "https://forestryandland.gov.scot/visit/destinations/back-o-bennachie/visitor-information",
+      "permission": "Designated overnight bays for self-contained vehicles. One night; no return for 48 hours. Pay on arrival.",
+      "selfContained": true,
+      "maxNights": 1,
+      "noReturnHours": 48,
+      "arrival": "18:00",
+      "leave": "10:00",
+      "capacity": 5,
+      "priceBasis": "Vehicle / overnight period",
+      "locationSource": "https://forestryandland.gov.scot/visit/destinations/back-o-bennachie/visitor-information",
+      "coordinatePrecision": "Operator directions point; exact bay entrance not surveyed",
+      "accessNote": "Single-track approach via Oyne; follow forest signs beyond the nearest postcode.",
+      "facilityStatus": {
+        "toilets": {
+          "status": "yes",
+          "closedMonths": [
+            1,
+            2,
+            3,
+            11,
+            12
+          ],
+          "note": "April–October only"
+        }
+      }
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-fls-fearnoch",
+      "name": "Fearnoch · Stay the Night",
+      "lat": 56.440202,
+      "lon": -5.296529,
+      "cost": 10,
+      "kind": "Overnight parking",
+      "source": "Forestry and Land Scotland",
+      "website": "https://forestryandland.gov.scot/visit/destinations/fearnoch/visitor-information",
+      "permission": "Designated overnight bays for self-contained vehicles. One night; no return for 48 hours. Pay on arrival.",
+      "selfContained": true,
+      "maxNights": 1,
+      "noReturnHours": 48,
+      "arrival": "18:00",
+      "leave": "10:00",
+      "capacity": 4,
+      "priceBasis": "Vehicle / overnight period",
+      "locationSource": "https://forestryandland.gov.scot/visit/destinations/fearnoch/visitor-information",
+      "coordinatePrecision": "Operator directions point; exact bay entrance not surveyed",
+      "accessNote": "Use the upper car park for larger vehicles; allow for forestry traffic.",
+      "facilityStatus": {
+        "toilets": {
+          "status": "no",
+          "note": "Public facilities are in the nearby town"
+        }
+      }
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-fls-glentrool",
+      "name": "Glentrool · Stay the Night",
+      "lat": 55.0750125904,
+      "lon": -4.55155458214,
+      "cost": 10,
+      "kind": "Overnight parking",
+      "source": "Forestry and Land Scotland",
+      "website": "https://forestryandland.gov.scot/visit/destinations/glentrool/visitor-information",
+      "permission": "Designated overnight bays for self-contained vehicles. One night; no return for 48 hours. Pay on arrival.",
+      "selfContained": true,
+      "maxNights": 1,
+      "noReturnHours": 48,
+      "arrival": "18:00",
+      "leave": "10:00",
+      "capacity": 10,
+      "priceBasis": "Vehicle / overnight period",
+      "locationSource": "https://forestryandland.gov.scot/visit/destinations/glentrool/visitor-information",
+      "coordinatePrecision": "Operator directions point; exact bay entrance not surveyed",
+      "accessNote": "Use the designated forest car park; cafe and toilets close over winter.",
+      "facilityStatus": {
+        "toilets": {
+          "status": "yes",
+          "closedMonths": [
+            11,
+            12,
+            1,
+            2
+          ],
+          "note": "During cafe opening hours only; winter closure"
+        }
+      }
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-fls-kirroughtree",
+      "name": "Kirroughtree · Stay the Night",
+      "lat": 54.9520271739,
+      "lon": -4.41876274118,
+      "cost": 10,
+      "kind": "Overnight parking",
+      "source": "Forestry and Land Scotland",
+      "website": "https://forestryandland.gov.scot/visit/destinations/kirroughtree/visitor-information",
+      "permission": "Designated overnight bays for self-contained vehicles. One night; no return for 48 hours. Pay on arrival.",
+      "selfContained": true,
+      "maxNights": 1,
+      "noReturnHours": 48,
+      "arrival": "18:00",
+      "leave": "10:00",
+      "capacity": 30,
+      "priceBasis": "Vehicle / overnight period",
+      "locationSource": "https://forestryandland.gov.scot/visit/destinations/kirroughtree/visitor-information",
+      "coordinatePrecision": "Operator directions point; exact bay entrance not surveyed",
+      "accessNote": "Approach from the A75 at Palnure, following Kirroughtree signs.",
+      "facilityStatus": {
+        "toilets": {
+          "status": "yes",
+          "note": "Check building hours"
+        },
+        "showers": {
+          "status": "yes",
+          "note": "Check opening hours and any charge"
+        }
+      }
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-fls-braeval",
+      "name": "Braeval · Stay the Night",
+      "lat": 56.1757721148,
+      "lon": -4.35017334687,
+      "cost": 10,
+      "kind": "Overnight parking",
+      "source": "Forestry and Land Scotland",
+      "website": "https://forestryandland.gov.scot/visit/destinations/braeval/visitor-information",
+      "permission": "Designated overnight bays for self-contained vehicles. One night; no return for 48 hours. Pay on arrival.",
+      "selfContained": true,
+      "maxNights": 1,
+      "noReturnHours": 48,
+      "arrival": "18:00",
+      "leave": "10:00",
+      "capacity": 3,
+      "priceBasis": "Vehicle / overnight period",
+      "locationSource": "https://forestryandland.gov.scot/visit/destinations/braeval/visitor-information",
+      "coordinatePrecision": "Operator directions point; exact bay entrance not surveyed",
+      "accessNote": "Steep, uneven entrance from the A81; use levelling blocks if needed.",
+      "facilityStatus": {
+        "toilets": {
+          "status": "no",
+          "note": "Public facilities are in the nearby town"
+        }
+      }
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-fls-innerleithen",
+      "name": "Innerleithen · Stay the Night",
+      "lat": 55.6102914237,
+      "lon": -3.05562938627,
+      "cost": 10,
+      "kind": "Overnight parking",
+      "source": "Forestry and Land Scotland",
+      "website": "https://forestryandland.gov.scot/visit/destinations/innerleithen/visitor-information",
+      "permission": "Designated overnight bays for self-contained vehicles. One night; no return for 48 hours. Pay on arrival.",
+      "selfContained": true,
+      "maxNights": 1,
+      "noReturnHours": 48,
+      "arrival": "18:00",
+      "leave": "10:00",
+      "capacity": 8,
+      "priceBasis": "Vehicle / overnight period",
+      "locationSource": "https://forestryandland.gov.scot/visit/destinations/innerleithen/visitor-information",
+      "coordinatePrecision": "Operator directions point; exact bay entrance not surveyed",
+      "accessNote": "Turn at the 7stanes sign by St James Church; flooding can affect the car park. Busy event 4–5 December 2026.",
+      "facilityStatus": {
+        "toilets": {
+          "status": "no",
+          "note": "Public facilities are in the nearby town"
+        }
+      }
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-fls-red-deer-range",
+      "name": "Red Deer Range · Stay the Night",
+      "lat": 55.0302928319,
+      "lon": -4.31553819831,
+      "cost": 10,
+      "kind": "Overnight parking",
+      "source": "Forestry and Land Scotland",
+      "website": "https://forestryandland.gov.scot/visit/destinations/red-deer-range/visitor-information",
+      "permission": "Designated overnight bays for self-contained vehicles. One night; no return for 48 hours. Pay on arrival.",
+      "selfContained": true,
+      "maxNights": 1,
+      "noReturnHours": 48,
+      "arrival": "18:00",
+      "leave": "10:00",
+      "capacity": 4,
+      "priceBasis": "Vehicle / overnight period",
+      "locationSource": "https://forestryandland.gov.scot/visit/destinations/red-deer-range/visitor-information",
+      "coordinatePrecision": "Operator directions point; exact bay entrance not surveyed",
+      "accessNote": "Use the specified overnight parking area; check the January maintenance closure.",
+      "facilityStatus": {},
+      "closedMonths": [
+        1
+      ]
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-fls-wild-goat-park",
+      "name": "Wild Goat Park · Stay the Night",
+      "lat": 55.0196661763,
+      "lon": -4.35403700067,
+      "cost": 10,
+      "kind": "Overnight parking",
+      "source": "Forestry and Land Scotland",
+      "website": "https://forestryandland.gov.scot/visit/destinations/wild-goat-park/visitor-information",
+      "permission": "Designated overnight bays for self-contained vehicles. One night; no return for 48 hours. Pay on arrival.",
+      "selfContained": true,
+      "maxNights": 1,
+      "noReturnHours": 48,
+      "arrival": "18:00",
+      "leave": "10:00",
+      "capacity": 4,
+      "priceBasis": "Vehicle / overnight period",
+      "locationSource": "https://forestryandland.gov.scot/visit/destinations/wild-goat-park/visitor-information",
+      "coordinatePrecision": "Operator directions point; exact bay entrance not surveyed",
+      "accessNote": "Enter from the A712 and use designated overnight bays.",
+      "facilityStatus": {}
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-bagwell",
+      "name": "Bagwell Farm Touring Park",
+      "lat": 50.6348,
+      "lon": -2.5272,
+      "cost": null,
+      "kind": "Campsite",
+      "source": "Bagwell Farm Touring Park",
+      "website": "https://bagwellfarm.co.uk/",
+      "permission": "Operator accepts touring stays; confirm dates, price and a suitable pitch before arrival.",
+      "overnightPermission": true,
+      "priceBasis": "Date-specific booking quote required",
+      "coordinatePrecision": "Coordinates published by operator for arrival",
+      "locationSource": "https://bagwellfarm.co.uk/location/",
+      "facilityStatus": {
+        "toilets": "yes",
+        "showers": "yes",
+        "water": {
+          "status": "yes",
+          "note": "On serviced pitches"
+        }
+      },
+      "arrival": "12:00",
+      "latestArrival": "21:00",
+      "leave": "11:00",
+      "openingNote": "Open all year; winter pitch availability varies",
+      "navigationQuery": "Bagwell Farm Touring Park, Knights in the Bottom, Chickerell DT3 4EA",
+      "accessNote": "Follow the B3157 entrance signs. Postcode alone may stop half a mile early; larger vehicles should approach via Weymouth.",
+      "permissionSources": [
+        "https://bagwellfarm.co.uk/booking-terms-conditions/",
+        "https://bagwellfarm.co.uk/wp-content/uploads/2025/11/2026-Touring-Prices.pdf"
+      ],
+      "publishedPrice": {
+        "min": 27.5,
+        "max": 30.5,
+        "from": "2026-11-01",
+        "until": "2026-12-17",
+        "basis": "2026 winter super / XL pitch guide for two adults; extras and availability separate; quote required"
+      }
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-portesham",
+      "name": "Portesham Dairy Farm Campsite",
+      "lat": 50.66742,
+      "lon": -2.5654,
+      "cost": null,
+      "kind": "Campsite",
+      "source": "Portesham Dairy Farm Campsite",
+      "website": "https://www.porteshamdairyfarm.co.uk/touring-camping",
+      "permission": "Operator accepts touring stays; confirm dates, price and a suitable pitch before arrival.",
+      "overnightPermission": true,
+      "priceBasis": "Date-specific booking quote required",
+      "coordinatePrecision": "Mapped site point; exact entrance not surveyed",
+      "locationSource": "https://www.openstreetmap.org/way/149815924",
+      "facilityStatus": {
+        "toilets": "yes",
+        "showers": "yes",
+        "water": "yes",
+        "waste": "yes"
+      },
+      "arrival": "13:00",
+      "latestArrival": "21:00",
+      "leave": "11:00",
+      "navigationQuery": "Portesham Dairy Farm Campsite",
+      "openingNote": "Open all year for touring",
+      "accessNote": "Navigate by the campsite name. Operator warns that postcode and street number can lead up to 500 yards away. From the village follow B3157 signs to the campsite entrance.",
+      "permissionSources": [
+        "https://www.porteshamdairyfarm.co.uk/contact-us",
+        "https://www.porteshamdairyfarm.co.uk/arrivials-departures"
+      ]
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-highlands-end",
+      "name": "Highlands End Holiday Park",
+      "lat": 50.71852,
+      "lon": -2.77735,
+      "cost": null,
+      "kind": "Campsite",
+      "source": "Highlands End Holiday Park",
+      "website": "https://wdlh.co.uk/holiday-parks/highlands-end/motorhome-touring-pitches/",
+      "permission": "Operator accepts touring stays; confirm dates, price and a suitable pitch before arrival.",
+      "overnightPermission": true,
+      "priceBasis": "Date-specific booking quote required",
+      "coordinatePrecision": "Mapped site point; exact entrance not surveyed",
+      "locationSource": "https://www.openstreetmap.org/way/231199870",
+      "facilityStatus": {
+        "toilets": "yes",
+        "showers": "yes",
+        "water": "yes",
+        "waste": "yes"
+      },
+      "arrival": "13:00",
+      "leave": "11:00",
+      "navigationQuery": "Highlands End Holiday Park, Eype DT6 6AR",
+      "openingNote": "Hard-base and gravel pitches available all year; grass is seasonal",
+      "accessNote": "Use the main park entrance and reception. Confirm any single-night booking by phone; minimum stays may apply online.",
+      "permissionSources": [
+        "https://wdlh.co.uk/contact-us/"
+      ]
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-golden-cap",
+      "name": "Golden Cap Holiday Park",
+      "lat": 50.72426,
+      "lon": -2.8203,
+      "cost": null,
+      "kind": "Campsite",
+      "source": "Golden Cap Holiday Park",
+      "website": "https://wdlh.co.uk/holiday-parks/golden-cap/motorhomes-touring-caravans/",
+      "permission": "Operator accepts touring stays; confirm dates, price and a suitable pitch before arrival.",
+      "overnightPermission": true,
+      "priceBasis": "Date-specific booking quote required",
+      "coordinatePrecision": "Mapped site point; exact entrance not surveyed",
+      "locationSource": "https://www.openstreetmap.org/way/132953243",
+      "facilityStatus": {
+        "toilets": "yes",
+        "showers": "yes"
+      },
+      "arrival": "13:00",
+      "leave": "11:00",
+      "navigationQuery": "Golden Cap Holiday Park, Seatown DT6 6JX",
+      "openingNote": "Hard-base pitches available all year; other pitches seasonal",
+      "accessNote": "Confirm a suitable pitch and any single-night stay with the operator. Follow park signs at Seatown.",
+      "permissionSources": [
+        "https://wdlh.co.uk/contact-us/",
+        "https://wdlh.co.uk/faqs/"
+      ]
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-nantcellan",
+      "name": "Nantcellan Barns",
+      "lat": 52.4392942,
+      "lon": -4.0617201,
+      "cost": null,
+      "kind": "Campsite",
+      "source": "Nantcellan Barns",
+      "website": "https://nantcellanbarns.com/camping/",
+      "permission": "Operator accepts touring stays; confirm dates, price and a suitable pitch before arrival.",
+      "overnightPermission": true,
+      "priceBasis": "Date-specific booking quote required",
+      "coordinatePrecision": "Operator-linked map point; follow signed meadow entrance",
+      "locationSource": "https://nantcellanbarns.com/camping/",
+      "facilityStatus": {
+        "toilets": "yes",
+        "showers": "yes",
+        "water": "yes",
+        "waste": "yes",
+        "bbq": {
+          "status": "yes",
+          "note": "Raised fire-bowls only; no disposable BBQs"
+        }
+      },
+      "navigationQuery": "Nantcellan Barns camping, Clarach",
+      "openingNote": "Check booking calendar for seasonal availability",
+      "accessNote": "Look for the marked meadow entrance; operator asks visitors not to turn in neighbouring drives. Bring a raised fire-bowl for BBQs; no disposable BBQs.",
+      "publishedPrice": {
+        "min": 24,
+        "max": 30,
+        "basis": "Two adult guide calculated from £12–£15 per adult; season and additional people change the total; confirm quote"
+      }
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-woodlands-devils-bridge",
+      "name": "Woodlands Caravan Park, Devils Bridge",
+      "lat": 52.37788,
+      "lon": -3.84546,
+      "cost": null,
+      "kind": "Campsite",
+      "source": "Woodlands Caravan Park, Devils Bridge",
+      "website": "https://woodlandsdevilsbridge.co.uk/camping-touring/",
+      "permission": "Operator accepts touring stays; confirm dates, price and a suitable pitch before arrival.",
+      "overnightPermission": true,
+      "priceBasis": "Date-specific booking quote required",
+      "coordinatePrecision": "Mapped site point; exact entrance not surveyed",
+      "locationSource": "https://www.openstreetmap.org/relation/16076108",
+      "facilityStatus": {
+        "toilets": "yes",
+        "showers": "yes",
+        "bbq": {
+          "status": "yes",
+          "note": "No campfires or fire-pits"
+        }
+      },
+      "arrival": "14:00",
+      "leave": "13:00",
+      "navigationQuery": "Woodlands Caravan Park, Devils Bridge SY23 3JW",
+      "openingNote": "Published touring tariffs cover March–October; winter opening not confirmed",
+      "closedMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "accessNote": "Select the booked touring area; check seasonal opening before travelling.",
+      "publishedPrice": {
+        "min": 22,
+        "max": 39,
+        "from": "2026-03-01",
+        "until": "2026-10-31",
+        "basis": "Published 2026 touring pitch range; date, pitch, occupants and extras change the quote"
+      }
+    },
+    {
+      "checked": "2026-12-03",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "evidence": "official",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independent factual review; operator text and photographs not reproduced",
+      "availability": "Confirm space and current site rules; no reservation made",
+      "id": "review-aberystwyth-rfc",
+      "name": "Aberystwyth Rugby Club motorhome parking",
+      "lat": 52.41019,
+      "lon": -4.07385,
+      "cost": null,
+      "kind": "Overnight parking",
+      "source": "Aberystwyth Rugby Club motorhome parking",
+      "website": "https://aberystwyth.rfc.wales/overnight-parking/",
+      "permission": "Operator accepts touring stays; confirm dates, price and a suitable pitch before arrival.",
+      "overnightPermission": true,
+      "priceBasis": "Date-specific booking quote required",
+      "coordinatePrecision": "Mapped site point; exact entrance not surveyed",
+      "locationSource": "https://www.openstreetmap.org/node/11704130958",
+      "facilityStatus": {
+        "water": "yes",
+        "waste": "yes"
+      },
+      "directHost": true,
+      "navigationQuery": "Aberystwyth Rugby Club, Plascrug Avenue SY23 1HL",
+      "openingNote": "Operator advertises January–December",
+      "accessNote": "Book with the club before arrival to arrange locked-gate access. Navigate by club name, not an approximate pin.",
+      "permissionSources": [
+        "https://aberystwyth.rfc.wales/contact-us/"
+      ],
+      "publishedPrice": {
+        "min": 15,
+        "max": null,
+        "basis": "Operator £15 guide for two people without electricity; indicative only; confirm current quote"
+      }
+    }
+  ],
+  "patches": [
+    {
+      "id": "verified-criccieth",
+      "facilityStatus": {
+        "bbq": "no",
+        "water": "yes",
+        "waste": "yes"
+      },
+      "checked": "2026-12-03",
+      "facilitySource": "https://www.gwynedd.llyw.cymru/en-gb/parking-roads-and-travel/parking-and-permits/motorhomes-arosfan",
+      "accessNote": "Use designated Arosfan bays only; no outdoor furniture or cooking. First come, first served.",
+      "noReturnHours": 168
+    },
+    {
+      "id": "verified-llanberis",
+      "facilityStatus": {
+        "bbq": "no",
+        "waste": "yes"
+      },
+      "checked": "2026-12-03",
+      "facilitySource": "https://www.gwynedd.llyw.cymru/en-gb/parking-roads-and-travel/parking-and-permits/motorhomes-arosfan",
+      "accessNote": "Use designated Arosfan bays only; no outdoor furniture or cooking. First come, first served.",
+      "noReturnHours": 168
+    },
+    {
+      "id": "verified-pwllheli",
+      "facilityStatus": {
+        "bbq": "no",
+        "water": "yes",
+        "waste": "yes"
+      },
+      "checked": "2026-12-03",
+      "facilitySource": "https://www.gwynedd.llyw.cymru/en-gb/parking-roads-and-travel/parking-and-permits/motorhomes-arosfan",
+      "accessNote": "Use designated Arosfan bays only; no outdoor furniture or cooking. First come, first served.",
+      "noReturnHours": 168
+    },
+    {
+      "id": "verified-caernarfon",
+      "facilityStatus": {
+        "bbq": "no",
+        "water": "yes"
+      },
+      "checked": "2026-12-03",
+      "facilitySource": "https://www.gwynedd.llyw.cymru/en-gb/parking-roads-and-travel/parking-and-permits/motorhomes-arosfan",
+      "accessNote": "Use designated Arosfan bays only; no outdoor furniture or cooking. First come, first served.",
+      "noReturnHours": 168
+    }
+  ]
+}
