@@ -27,7 +27,7 @@ function createFlexibleParkups(E){
   const out=[],excluded=proximity(used,.10);
   for(const r of localRows(rows,first?home:d,first?limit:radius)){if(excluded.has(r)||r.tags?.fee==='yes'||r.tags?.charge||r.tags?.['fee:amount']||r.tags?.highway==='motorway')continue;
    if(r.width&&(!E.num(settings.width)||+settings.width+.5>r.width)||r.length&&(!E.num(settings.length)||+settings.length+2>r.length))continue;
-   if(!E.fits({ ...r, tags:r.tags||{} },settings,filters.start))continue;
+   if(!E.facilityFits(r,filters,filters.start)||!E.fits({ ...r, tags:r.tags||{} },settings,filters.start))continue;
    const near=first?E.road(r,d):E.road(d,r),to=E.road(home,r),detour=Math.max(0,to+near-base);
    if(first&&to>limit+.01)continue;
    if(!E.overnightPosition(base,to,near,limit,radius,first))continue;
