@@ -27,3 +27,8 @@ test('backup radius follows the setting and expands only after nearby choices',(
  const request=extra=>O.backups({rows:[wide,far,near],origin:p,target:p,night,plan:[night],filters:{...filters,nightFacilities:{}},settings,...extra});
  A.deepEqual(request().map(r=>r.id),['near','wide']);A.deepEqual(request({settings:{...settings,stopRadius:15}}).map(r=>r.id),['near']);A.deepEqual(request({accessible:r=>r.id!=='wide'}).map(r=>r.id),['near']);A.deepEqual(request({accept:r=>r.id!=='wide'}).map(r=>r.id),['near']);
 });
+test('nationwide inventory does not require road-area lookups for distant backup sites',()=>{
+ const row=(id,lat)=>({...p,id,name:id,lat,cost:0,evidence:'official',kind:'Overnight parking',tags:{}}),primary=row('primary',p.lat),night={date,mode:'free',stop:primary},seen=[];
+ const rows=[...Array.from({length:1000},(_,i)=>row('far-'+i,54+i*.001)),row('near',51.11)];
+ const out=O.backups({rows,origin:p,target:p,night,plan:[night],filters:{...filters,nightFacilities:{}},settings,accessible:r=>(seen.push(r.id),true)});A.deepEqual(out.map(r=>r.id),['near']);A.deepEqual(seen,['near']);
+});

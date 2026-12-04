@@ -16,7 +16,7 @@ function createOvernightOptions(E,F){
   const first=plan[0]?.date===date,cap=E.price(f.nightly)??E.price(s.campBudget)??25,radius=Math.min(100,Math.max(1,+s.stopRadius||30));
   const used=plan.map(n=>n.stop).filter(E.coord),occupied=x=>[...used,...blocked].some(y=>y.id===x.id||E.distance(x,y)<.10);
   const eligible=[];
-  for(const raw of rows){const x=E.pricedStop(raw,date);if(!accessible(x)||!E.facilityFits(x,f,date)||!E.coord(x)||occupied(x)||E.road(primary,x)>radius+.001)continue;
+  for(const raw of rows){const x=E.pricedStop(raw,date);if(!E.facilityFits(x,f,date)||!E.coord(x)||occupied(x)||E.road(primary,x)>radius+.001||!accessible(x))continue;
    if(!(E.fits(x,s,date)&&E.match(x,night.mode,cap))&&(f.strictBudget||!E.draftEligible(x,s,date,night.mode,cap,true)))continue;
    if(first&&E.road(origin,x)>(E.price(f.fridayMax)??120)+.001)continue;
    if(x.noReturnHours&&recentStays.some(y=>E.sameStayPlace(x,y)&&E.stayEvents(y).some(v=>{const hours=(Date.parse(date)-Date.parse(v.date))/3600000;return hours>=0&&hours<x.noReturnHours;})))continue;
