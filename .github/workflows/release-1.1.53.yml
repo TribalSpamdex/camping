@@ -155,3 +155,5 @@ jobs:
 # Bound initial planning to 100 matches; progressively search the rest.
 
 # Keep the planning batch active when default filter fields are expanded for display.
+
+# Restore catalogue planning batches after reopening without expanding the workload.
