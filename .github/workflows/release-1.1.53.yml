@@ -159,3 +159,5 @@ jobs:
 # Restore catalogue planning batches after reopening without expanding the workload.
 
 # Exercise additional planning batches and retained scope after reopening.
+
+# Decode photos for all expanded destinations and verify representative-image labels.

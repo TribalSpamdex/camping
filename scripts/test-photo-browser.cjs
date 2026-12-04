@@ -1,7 +1,7 @@
 // Full catalogue renderer, real local assets, fault and offline/upgrade coverage.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),A=require('node:assert/strict'),{chromium,webkit}=require('playwright');
 const root=process.cwd(),baseline=process.env.ROAM_PHOTO_BASELINE||'/photo-baseline',results=[];
-const manifest=JSON.parse(fs.readFileSync('photos/cache-manifest.json')),expectedCount=Object.keys(JSON.parse(fs.readFileSync('photo-data.json'))).length;A.equal(expectedCount,114);
+const manifest=JSON.parse(fs.readFileSync('photos/cache-manifest.json')),expectedCount=require('./destination-expansion.json').total;A.equal(Object.keys(JSON.parse(fs.readFileSync('photo-data.json'))).length,114);
 const version=JSON.parse(fs.readFileSync('version.json')).version;
 let serving=root,failPath=null,corrupt=false,failRequests=0,originOffline=false,disconnected=0;
 const server=http.createServer((req,res)=>{if(originOffline){disconnected++;req.socket.destroy();return;}try{
@@ -40,7 +40,7 @@ async function imageReady(p,selector='figure.place-photo img'){
    output.push({id:d.id,src:im.getAttribute('src'),index:im.parentElement.dataset.photoIndex,alt:im.alt,credit:host.querySelector('figcaption').textContent});
  }
  host.remove();return output;});
- A.equal(all.length,expectedCount);A.ok(all.every(x=>/^\.\/photos\/[0-9a-f]{24}-card\.webp$/.test(x.src)&&x.index==='0'&&x.alt&&x.credit));A.ok(['d0','d87','d91'].every(id=>{const x=all.find(v=>v.id===id);return x&&!/Representative image|Nearby view/.test(x.credit)})); A.ok(await p.evaluate(()=>Object.values(ROAM_PHOTOS).every(x=>x.precision==='place')));
+ A.equal(all.length,expectedCount);A.ok(all.slice(114).every(x=>x.credit.includes('Representative image')));A.ok(all.every(x=>/^\.\/photos\/[0-9a-f]{24}-card\.webp$/.test(x.src)&&x.index==='0'&&x.alt&&x.credit));A.ok(['d0','d87','d91'].every(id=>{const x=all.find(v=>v.id===id);return x&&!/Representative image|Nearby view/.test(x.credit)})); A.ok(await p.evaluate(()=>Object.values(ROAM_PHOTOS).every(x=>x.precision==='place')));
  record(name,'all '+expectedCount+' rendered local photographs decode with current attribution');
  const visits=await p.evaluate(()=>{const original=state.stops;try{const v=ROAM_VISITS.d110;state.stops=[...original,{name:'Prohibited fixture',lat:v.lat,lon:v.lon,permission:'Permission confirmed at time of visit',cost:0}];const eligible=roamCandidates().some(s=>s.name==='Prohibited fixture');detail='d110';page='trip';const markup=trip();return {eligible,markup,matched:Object.keys(ROAM_VISITS).every(id=>{const d=findDest(id),r=ROAM_VISITS[id];return d&&d.lat===r.lat&&d.lon===r.lon;})};}finally{state.stops=original;detail=null;page='saved';}});A.equal(visits.eligible,false);A.ok(visits.matched);A.match(visits.markup,/overnight parking prohibited/i);A.match(visits.markup,/Current parking rules/);record(name,'visitor sources and no-overnight exclusions are separate from scenic destination and personal storage');
  await p.evaluate(()=>go('saved'));await imageReady(p);
