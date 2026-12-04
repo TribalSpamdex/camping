@@ -163,3 +163,5 @@ jobs:
 # Decode photos for all expanded destinations and verify representative-image labels.
 
 # Keep initial and further planning batches to 40 destinations for the mobile search latency gate.
+
+# Exercise overnight controls at the existing Woolacombe fixture, independent of expanded search ranking.
