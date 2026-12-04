@@ -9,6 +9,13 @@ test('flexible reported facilities remain provisional and preserve unknown overn
  const F=require('../flexible-parkups')(E),r={...p,id:'reported',name:'Reported',lat:51.11,cost:null,strictFree:false,status:'layby_tariff_unknown',parkingFeeReported:null,tags:{shower:'yes'}};
  const list=F.nearby([r],p,p,settings,{...filters,start:date,maxDistance:100},false);A.equal(list.length,1);A.equal(list[0].cost,null);A.equal(list[0].facilityStatus.showers.status,'yes');A.match(list[0].facilityStatus.showers.note,/Map-reported/);
 });
+test('Northern Ireland can form two distinct provisional campsite nights without inventing prices',()=>{
+ const access=require('../destination-access'),land=require('../destination-land'),raw=require('../overnight-open.json'),belfast={lat:54.6,lon:-5.93},target={lat:55.195,lon:-6.05};
+ const rows=raw.elements.map(E.classify).filter(r=>r&&access.sameRoadArea(belfast,r,land));
+ const dates=['2026-12-04','2026-12-05'],f={start:dates[0],end:'2026-12-06',accommodation:'campsite',nightly:25,accommodationBudget:100,fridayMax:120},s={...settings,selfContained:true,mpg:30,fuel:1.5};
+ const plan=E.choose(rows,belfast,target,dates,f,s,{},'price-check');A.equal(plan.length,2);A.ok(plan.every(n=>n.stop&&n.stop.kind==='Campsite'));A.notEqual(plan[0].stop.id,plan[1].stop.id);A.ok(plan.every(n=>E.nightCharge(n.stop)===null&&!E.evidence(n.stop)));A.ok(E.budget(E.itineraryMiles(belfast,target,plan),plan,s,f).unknown.some(x=>/overnight/i.test(x)));
+ const report=JSON.parse(require('node:fs').readFileSync('evidence/destination-overnight-coverage.json'));A.equal(report.destinations,2305);A.equal(Object.keys(report.countries).length,4);A.equal(report.countries['Northern Ireland'].withTwoAccommodationLeadsBefore,0);A.equal(report.countries['Northern Ireland'].withTwoAccommodationLeads,66);
+});
 test('explicit mapped amenities reach mandatory filters without granting permission or free prices',()=>{
  const r=E.classify({type:'node',id:1,...p,tags:{tourism:'camp_site',shower:'yes',toilets:'yes',drinking_water:'yes',fee:'no'}});
  A.equal(E.facilityFits(r,filters,date),true);A.equal(r.facilityStatus.showers.source,'OpenStreetMap');A.match(r.facilityStatus.showers.note,/Map-reported/);A.equal(E.evidence(r),false);A.equal(E.nightCharge(r),null);A.equal(E.match(r,'free',25),false);
