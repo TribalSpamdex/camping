@@ -32,13 +32,14 @@ function createRoamOnRoad(E){
  function restore(x){
   if(!x||x.schema!==1||typeof x.id!=='string'||x.id.length>100||!E.validTrip(x)||!location(x.destination)||!Number.isFinite(Date.parse(x.created))||!Array.isArray(x.days)||x.days.length!==(Date.parse(x.end)-Date.parse(x.start))/86400000+1)return null;
   const safeStop=y=>{const p=location(y);return p?{...p,cost:money(y.cost),status:clean(y.status,100)||'Unverified · check terms',...detailFields(y)}:null;};
-  const days=x.days.map((y,i)=>{const date=new Date(Date.parse(x.start)+i*86400000).toISOString().slice(0,10);if(!y||y.date!==date)return null;return {date,activity:location(y.activity),nightMode:i<x.days.length-1?clean(y.nightMode,30)||'unknown':null,overnight:i<x.days.length-1?safeStop(y.overnight):null,backups:Array.isArray(y.backups)&&i<x.days.length-1?y.backups.slice(0,4).map(safeStop).filter(Boolean):[],miles:money(y.miles),minutes:money(y.minutes),...(clean(y.timing,700)?{timing:clean(y.timing,700)}:{})};});
+  const days=x.days.map((y,i)=>{const date=new Date(Date.parse(x.start)+i*86400000).toISOString().slice(0,10);if(!y||y.date!==date)return null;return {date,activity:location(y.activity),nightMode:i<x.days.length-1?clean(y.nightMode,30)||'unknown':null,overnight:i<x.days.length-1?safeStop(y.overnight):null,backups:Array.isArray(y.backups)&&i<x.days.length-1?y.backups.slice(0,4).map(safeStop).filter(Boolean):[],miles:money(y.miles),minutes:money(y.minutes),...(clean(y.timing,700)?{timing:clean(y.timing,700)}:{}),...(clean(y.travelNote,240)?{travelNote:clean(y.travelNote,240)}:{})};});
   if(days.some(y=>!y))return null;
   const selected=days.map(d=>d.overnight).filter(Boolean);for(const day of days){const unique=[];for(const backup of day.backups){if(selected.some(x=>E.distance(x,backup)<.10)||unique.some(x=>E.distance(x,backup)<.10))continue;unique.push(backup);}day.backups=unique;}
   return {schema:1,id:clean(x.id,100),name:clean(x.name)||clean(x.destination.name),destination:location(x.destination),start:x.start,end:x.end,created:new Date(x.created).toISOString(),miles:money(x.miles),subtotal:money(x.subtotal),unknown:Array.isArray(x.unknown)?x.unknown.slice(0,20).map(y=>clean(y,80)).filter(Boolean):[],roadVerified:x.roadVerified===true,days,...(Array.isArray(x.costBasis?.extra)?{costBasis:{extra:x.costBasis.extra.filter(v=>Array.isArray(v)&&['parking','admission','tolls','pubSpend','food','contingency'].includes(v[0])).map(v=>[v[0],money(v[1])])}}:{}),...(x.edit&&['skip','home','backup'].includes(x.edit.kind)&&E.validDate(x.edit.date)?{edit:{kind:x.edit.kind,date:x.edit.date,fromName:clean(x.edit.fromName),pointName:clean(x.edit.pointName)}}:{})};
  }
  // Route edits operate on the frozen trip; no discovery or original mileage target
  // is reapplied when a traveller decides to skip a stop or finish early.
+ const revisedTravel=minutes=>minutes===null?'Updated route: driving time is unknown; check the route.':'Updated route: ~'+Math.round(minutes)+' minutes driving'+(minutes>=120?' plus about '+(Math.floor(Math.max(0,minutes-1)/120)*15)+' minutes for breaks':'')+'. Recheck arrival time.';
  function amend(input,kind,index,home,settings={}){
   const x=restore(input);if(!x||!['skip','home'].includes(kind)||!Number.isInteger(index)||!x.days[index]||!ukPoint(home))throw Error('Open a valid itinerary and set your home location first');
   const day=x.days[index],from=index?x.days[index-1].overnight:home;
@@ -50,7 +51,7 @@ function createRoamOnRoad(E){
   const to=index===x.days.length-1?home:day.overnight;
   delete day.timing;
   day.miles=ukPoint(from)&&ukPoint(to)?money(E.road(from,to)):null;
-  day.minutes=day.miles===null?null:day.miles/43*60;
+  day.minutes=day.miles===null?null:day.miles/43*60;day.travelNote=revisedTravel(day.minutes);
   x.miles=x.days.every(d=>d.miles!==null)?x.days.reduce((n,d)=>n+d.miles,0):null;x.roadVerified=false;
   const unknown=x.unknown.filter(k=>!k.includes('overnight')&&!k.includes('fuel'));
   const extra=x.costBasis?.extra||[];
@@ -71,7 +72,7 @@ function createRoamOnRoad(E){
   if(!x||!Number.isInteger(index)||!Number.isInteger(backupIndex)||!day?.nightMode||!backup||!ukPoint(home))throw Error('Open a valid saved overnight and set your home location first');
   const old=day.overnight;day.overnight=backup;day.backups=[...(old?[old]:[]),...day.backups.filter((_,i)=>i!==backupIndex)].slice(0,3);
   for(const i of [index,index+1]){const d=x.days[i];if(!d)continue;const from=i?x.days[i-1].overnight:home,to=i===x.days.length-1?home:d.overnight;
-   const points=[from,...(d.activity?[d.activity]:[]),to];d.miles=points.every(ukPoint)?points.slice(1).reduce((n,p,j)=>n+E.road(points[j],p),0):null;d.minutes=d.miles===null?null:d.miles/43*60;delete d.timing;
+   const points=[from,...(d.activity?[d.activity]:[]),to];d.miles=points.every(ukPoint)?points.slice(1).reduce((n,p,j)=>n+E.road(points[j],p),0):null;d.minutes=d.miles===null?null:d.miles/43*60;d.travelNote=revisedTravel(d.minutes);delete d.timing;
   }
   x.miles=x.days.every(d=>d.miles!==null)?x.days.reduce((n,d)=>n+d.miles,0):null;x.roadVerified=false;
   const extra=x.costBasis?.extra||[],unknown=x.unknown.filter(k=>!k.includes('overnight')&&k!=='fuel');
@@ -87,7 +88,7 @@ function createRoamOnRoad(E){
  const priceText=x=>money(x)===null?'Price unknown':money(x)===0?'Recorded/reported £0 (recheck)':'£'+money(x).toFixed(2)+' recorded (recheck)';
  function text(x){x=restore(x);if(!x)throw Error('Invalid offline trip');const lines=['ROAM • '+x.name,x.start+' to '+x.end,'Saved '+x.created.slice(0,10)+' · snapshot, not live availability · '+(x.roadVerified?'Road-calculated at save time':'Estimated roads'),x.miles===null?'Mileage unknown':'~'+Math.round(x.miles)+' miles, including return',x.subtotal===null?'Costs unknown':(x.unknown.length?'Incomplete subtotal: ':'Estimated total: ')+'£'+x.subtotal.toFixed(2)];
   if(x.unknown.length)lines.push('To check: '+x.unknown.join(', '));
-  for(const d of x.days){lines.push('',d.date+(d.miles===null?'':' · ~'+Math.round(d.miles)+' miles driving'));if(d.timing)lines.push(d.timing);if(d.activity)lines.push('Activity: '+d.activity.name,navigation(d.activity));if(d.nightMode){if(d.overnight)lines.push('Overnight: '+d.overnight.name,d.overnight.status+' · '+priceText(d.overnight.cost),navigation(d.overnight));else lines.push('Overnight unresolved');if(d.overnight?.facilitySummary)lines.push(d.overnight.facilitySummary);if(d.overnight?.accessNote)lines.push(d.overnight.accessNote);for(const a of d.backups)lines.push('Backup: '+a.name+' · '+a.status+' · '+priceText(a.cost),navigation(a));}}
+  for(const d of x.days){lines.push('',d.date+(d.miles===null?'':' · ~'+Math.round(d.miles)+' miles driving'));if(d.timing)lines.push(d.timing);if(d.travelNote)lines.push(d.travelNote);if(d.activity)lines.push('Activity: '+d.activity.name,navigation(d.activity));if(d.nightMode){if(d.overnight)lines.push('Overnight: '+d.overnight.name,d.overnight.status+' · '+priceText(d.overnight.cost),navigation(d.overnight));else lines.push('Overnight unresolved');if(d.overnight?.facilitySummary)lines.push(d.overnight.facilitySummary);if(d.overnight?.accessNote)lines.push(d.overnight.accessNote);for(const a of d.backups)lines.push('Backup: '+a.name+' · '+a.status+' · '+priceText(a.cost),navigation(a));}}
   lines.push('Check restrictions, availability, vehicle fit, weather and prices before travel. Navigation may need internet or downloaded maps.');return lines.join('\n');
  }
  return {ukPoint,location,navigation,radius,snapshot,restore,library,remember,text,priceText,amend,useBackup};

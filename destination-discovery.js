@@ -80,16 +80,27 @@
  function tourActivities(home,d,days,catalogue,E,f){
   if(days===1)return [d];
   const base=E.road(home,d),turn=Math.max(1,Math.floor((days-1)/2)),used=new Set([d.id]),out=[],evening=firstNightWindow(home,d,f,E);
-  const pick=(want,last=false,first=false)=>{
-   const list=catalogue.filter(x=>x.id!==d.id&&(!first||firstNightFits(home,d,x,f,E))&&(!last||E.road(home,x)<=want+15)&&E.road(home,x)+E.road(x,d)<=base*1.12+10);
-   const weights=new Map(list.map(x=>[x.id,Math.abs(E.road(home,x)-want)+(E.road(home,x)+E.road(x,d)-base)*3]));
-   list.sort((a,b)=>weights.get(a.id)-weights.get(b.id)||String(a.id).localeCompare(String(b.id)));
-   const x=list.find(x=>!used.has(x.id))||(last?{...home,id:'home',name:'Return home',description:'Travel home',tags:'',home:true}:list[0]||d);used.add(x.id);return x;
+  const interests=new Set(Array.isArray(f.interests)?f.interests:[]),query=String(f.query||'').toLowerCase();
+  const points=catalogue.filter(x=>x.id!==d.id).map(x=>({x,h:E.road(home,x),t:E.road(x,d)})).filter(r=>r.h+r.t<=base*1.12+10&&r.h<=base+2&&(!E.distance||E.distance(r.x,d)>=.35));
+  const pick=(want,last=false,first=false,returning=false,remainingDays=0)=>{
+   const previous=out.at(-1),previousH=previous?E.road(home,previous):0,drive=Math.max(1,Number(f.drivingHours)||6)*43;
+   const list=[];
+   for(const r of points){const x=r.x;if(used.has(x.id)||out.some(y=>E.distance?E.distance(x,y)<.35:x.id===y.id))continue;
+    if(first&&!firstNightFits(home,d,x,f,E)||last&&r.h>want+15)continue;
+    if(!last&&returning&&r.h>remainingDays*drive+.001)continue;
+    if(previous&&(returning?r.h>previousH+2:r.h<previousH-2))continue;
+    const leg=previous?E.road(previous,x):r.h;if(!first&&(leg+(last?r.h:0)>drive+.001))continue;
+    const tags=String(x.tags||'').split(/\s+/),affinity=Math.min(12,tags.reduce((n,t)=>n+(query.includes(t)&&t.length>3?6:interests.has(t)?2:0),0));
+    const detour=Math.max(0,r.h+r.t-base),zigzag=previous?Math.max(0,leg+Math.abs((returning?0:base)-r.h)-Math.abs((returning?0:base)-previousH)):0;
+    list.push({x,score:Math.abs(r.h-want)+detour*3+zigzag*2-affinity});
+   }
+   list.sort((a,b)=>a.score-b.score||String(a.x.id).localeCompare(String(b.x.id)));
+   const x=list[0]?.x||(last?{...home,id:'home',name:'Return home',description:'Travel home',tags:'',home:true}:previous||d);used.add(x.id);return x;
   };
   for(let i=0;i<days;i++){
    if(i===turn){out.push(d);continue;}
    const want=i===0?evening.target:i<turn?evening.target+(base-evening.target)*i/turn:base*(days-i)/(days-turn);
-   out.push(pick(i===days-1?Math.min(40,base*.2):want,i===days-1,i===0));
+   out.push(pick(i===days-1?Math.min(40,base*.2):want,i===days-1,i===0,i>turn,days-1-i));
   }
   return out;
  }
