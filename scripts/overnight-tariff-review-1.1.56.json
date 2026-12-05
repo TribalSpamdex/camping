@@ -1,0 +1,617 @@
+{
+  "schema": 1,
+  "checked": "2026-12-05",
+  "baseline": "1.1.55",
+  "purpose": "Operator/council factual tariff evidence for future ingestion; not a production stop list or booking confirmation. Do not set unknown prices to zero or promote unresolved records. Check current signs and location coordinates. Verify rules for each vehicle and night. Source material paraphrased, not copied.",
+  "records": [
+    {
+      "country": "England",
+      "name": "St Mildreds Bay Car Park, Westgate-on-Sea",
+      "checked": "2026-12-05",
+      "source": "https://www.thanet.gov.uk/info-pages/motorhome-and-caravan-parking/?question=2198-1",
+      "tariff": {
+        "amount": 13,
+        "currency": "GBP",
+        "basis": "24-hour ticket"
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "markedBays": 5,
+        "water": "no",
+        "waste": "no",
+        "checkSigns": true
+      },
+      "status": "needs-location-and-integration-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "England",
+      "name": "Minnis Bay Car Park, Birchington",
+      "checked": "2026-12-05",
+      "source": "https://www.thanet.gov.uk/info-pages/motorhome-and-caravan-parking/?question=2198-1",
+      "tariff": {
+        "amount": 13,
+        "currency": "GBP",
+        "basis": "24-hour ticket"
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "markedBays": 5,
+        "water": "no",
+        "waste": "no",
+        "checkSigns": true
+      },
+      "status": "needs-location-and-integration-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "England",
+      "name": "Barnes Car Park, Margate",
+      "checked": "2026-12-05",
+      "source": "https://www.thanet.gov.uk/info-pages/motorhome-and-caravan-parking/?question=2198-1",
+      "tariff": {
+        "amount": 13,
+        "currency": "GBP",
+        "basis": "24-hour ticket"
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "markedBays": 5,
+        "water": "no",
+        "waste": "no",
+        "checkSigns": true
+      },
+      "status": "needs-location-and-integration-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "England",
+      "name": "Joss Bay Car Park, Broadstairs",
+      "checked": "2026-12-05",
+      "source": "https://www.thanet.gov.uk/info-pages/motorhome-and-caravan-parking/?question=2198-1",
+      "tariff": {
+        "amount": 13,
+        "currency": "GBP",
+        "basis": "24-hour ticket"
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "markedBays": 5,
+        "water": "no",
+        "waste": "no",
+        "checkSigns": true
+      },
+      "status": "needs-location-and-integration-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "England",
+      "name": "Marina Esplanade, Ramsgate",
+      "checked": "2026-12-05",
+      "source": "https://www.thanet.gov.uk/info-pages/motorhome-and-caravan-parking/?question=2198-1",
+      "tariff": {
+        "amount": 13,
+        "currency": "GBP",
+        "basis": "24-hour ticket"
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "markedBays": 5,
+        "water": "no",
+        "waste": "no",
+        "checkSigns": true
+      },
+      "status": "needs-location-and-integration-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "England",
+      "name": "Thrunscoe Land Car Park, Cleethorpes",
+      "checked": "2026-12-05",
+      "source": "https://www.nelincs.gov.uk/improvements-almost-complete-at-cleethorpes-motorhome-parking-area-ahead-of-holiday-season/",
+      "tariff": {
+        "amount": 12,
+        "currency": "GBP",
+        "basis": "24 hours",
+        "twoNights": 24
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "maxNights": 2,
+        "water": "yes",
+        "chemicalWaste": "yes",
+        "outdoorFurniture": false
+      },
+      "status": "needs-location-and-integration-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "England",
+      "name": "North Promenade, St Annes",
+      "checked": "2026-12-05",
+      "source": "https://www.fylde.gov.uk/resident/parking/car-parks/",
+      "tariff": {
+        "amount": 15,
+        "currency": "GBP",
+        "basis": "24 hours",
+        "twoNights": 25
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "maxNights": 2,
+        "noReturnDays": 4,
+        "maxLength": 6,
+        "perBay": null
+      },
+      "status": "needs-location-and-integration-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "England",
+      "name": "North Beach, St Annes",
+      "checked": "2026-12-05",
+      "source": "https://www.fylde.gov.uk/resident/parking/car-parks/",
+      "tariff": {
+        "amount": 10,
+        "currency": "GBP",
+        "basis": "24 hours",
+        "twoNights": 15
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "maxNights": 2,
+        "noReturnDays": 4,
+        "maxLength": 10,
+        "perBay": true
+      },
+      "status": "needs-location-and-integration-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "England",
+      "name": "St Annes Swimming Pool",
+      "checked": "2026-12-05",
+      "source": "https://www.fylde.gov.uk/resident/parking/car-parks/",
+      "tariff": {
+        "amount": 15,
+        "currency": "GBP",
+        "basis": "24 hours",
+        "twoNights": 25
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "maxNights": 2,
+        "noReturnDays": 4,
+        "maxLength": 8,
+        "perBay": null
+      },
+      "status": "needs-location-and-integration-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "England",
+      "name": "Fairhaven Road, St Annes",
+      "checked": "2026-12-05",
+      "source": "https://www.fylde.gov.uk/resident/parking/car-parks/",
+      "tariff": {
+        "amount": 15,
+        "currency": "GBP",
+        "basis": "24 hours",
+        "twoNights": 25
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "maxNights": 2,
+        "noReturnDays": 4,
+        "maxLength": 7,
+        "perBay": null
+      },
+      "status": "needs-location-and-integration-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "England",
+      "name": "St Paul's Avenue, St Annes",
+      "checked": "2026-12-05",
+      "source": "https://www.fylde.gov.uk/resident/parking/car-parks/",
+      "tariff": {
+        "amount": 10,
+        "currency": "GBP",
+        "basis": "24 hours",
+        "twoNights": 15
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "maxNights": 2,
+        "noReturnDays": 4,
+        "maxLength": 5,
+        "perBay": null
+      },
+      "status": "needs-location-and-integration-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Wales",
+      "name": "Castle car and coach park, Beaumaris",
+      "checked": "2026-12-05",
+      "source": "https://www.anglesey.gov.wales/en/residents/parking-roads-and-travel/parking/car-parks/beaumaris-castle-car-and-coach-park",
+      "tariff": {
+        "amount": 10,
+        "currency": "GBP",
+        "basis": "20:00–08:00 overnight tariff"
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "permissionSource": "https://www.anglesey.gov.wales/en/Residents/Parking-roads-and-travel/Motorhomes-and-campervans-guidance.aspx",
+        "arrival": "20:00",
+        "leave": "08:00",
+        "heightRestriction": "no",
+        "postcode": "LL58 8AL"
+      },
+      "status": "needs-location-and-integration-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Scotland",
+      "name": "Torvean Car Park, Inverness",
+      "checked": "2026-12-05",
+      "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/4",
+      "tariff": {
+        "amount": 40,
+        "currency": "GBP",
+        "basis": "optional 7-day vehicle membership, not a per-night charge",
+        "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/3",
+        "standaloneNightPrice": null
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "selfContained": true,
+        "arrival": "22:00",
+        "leave": "08:00",
+        "noReturnHours": 72,
+        "firstCome": true,
+        "daytimeChargesSeparate": true,
+        "showersAtSite": null
+      },
+      "status": "needs-scheme-cost-model-and-location-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Scotland",
+      "name": "Nairn Harbour",
+      "checked": "2026-12-05",
+      "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/4",
+      "tariff": {
+        "amount": 40,
+        "currency": "GBP",
+        "basis": "optional 7-day vehicle membership, not a per-night charge",
+        "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/3",
+        "standaloneNightPrice": null
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "selfContained": true,
+        "arrival": "22:00",
+        "leave": "08:00",
+        "noReturnHours": 72,
+        "firstCome": true,
+        "daytimeChargesSeparate": true,
+        "showersAtSite": null
+      },
+      "status": "needs-scheme-cost-model-and-location-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Scotland",
+      "name": "Dunnet Head Car Park",
+      "checked": "2026-12-05",
+      "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/4",
+      "tariff": {
+        "amount": 40,
+        "currency": "GBP",
+        "basis": "optional 7-day vehicle membership, not a per-night charge",
+        "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/3",
+        "standaloneNightPrice": null
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "selfContained": true,
+        "arrival": "22:00",
+        "leave": "08:00",
+        "noReturnHours": 72,
+        "firstCome": true,
+        "daytimeChargesSeparate": true,
+        "showersAtSite": null
+      },
+      "status": "needs-scheme-cost-model-and-location-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Scotland",
+      "name": "Dunnet Seadrift Car Park",
+      "checked": "2026-12-05",
+      "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/4",
+      "tariff": {
+        "amount": 40,
+        "currency": "GBP",
+        "basis": "optional 7-day vehicle membership, not a per-night charge",
+        "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/3",
+        "standaloneNightPrice": null
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "selfContained": true,
+        "arrival": "22:00",
+        "leave": "08:00",
+        "noReturnHours": 72,
+        "firstCome": true,
+        "daytimeChargesSeparate": true,
+        "showersAtSite": null
+      },
+      "status": "needs-scheme-cost-model-and-location-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Scotland",
+      "name": "Noss Head Car Park",
+      "checked": "2026-12-05",
+      "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/4",
+      "tariff": {
+        "amount": 40,
+        "currency": "GBP",
+        "basis": "optional 7-day vehicle membership, not a per-night charge",
+        "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/3",
+        "standaloneNightPrice": null
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "selfContained": true,
+        "arrival": "22:00",
+        "leave": "08:00",
+        "noReturnHours": 72,
+        "firstCome": true,
+        "daytimeChargesSeparate": true,
+        "showersAtSite": null
+      },
+      "status": "needs-scheme-cost-model-and-location-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Scotland",
+      "name": "Reiss Beach Car Park",
+      "checked": "2026-12-05",
+      "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/4",
+      "tariff": {
+        "amount": 40,
+        "currency": "GBP",
+        "basis": "optional 7-day vehicle membership, not a per-night charge",
+        "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/3",
+        "standaloneNightPrice": null
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "selfContained": true,
+        "arrival": "22:00",
+        "leave": "08:00",
+        "noReturnHours": 72,
+        "firstCome": true,
+        "daytimeChargesSeparate": true,
+        "showersAtSite": null
+      },
+      "status": "needs-scheme-cost-model-and-location-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Scotland",
+      "name": "Riverside Car Park, Wick",
+      "checked": "2026-12-05",
+      "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/4",
+      "tariff": {
+        "amount": 40,
+        "currency": "GBP",
+        "basis": "optional 7-day vehicle membership, not a per-night charge",
+        "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/3",
+        "standaloneNightPrice": null
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "selfContained": true,
+        "arrival": "22:00",
+        "leave": "08:00",
+        "noReturnHours": 72,
+        "firstCome": true,
+        "daytimeChargesSeparate": true,
+        "showersAtSite": null
+      },
+      "status": "needs-scheme-cost-model-and-location-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Scotland",
+      "name": "Durness Village Tourist Info Car Park",
+      "checked": "2026-12-05",
+      "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/4",
+      "tariff": {
+        "amount": 40,
+        "currency": "GBP",
+        "basis": "optional 7-day vehicle membership, not a per-night charge",
+        "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/3",
+        "standaloneNightPrice": null
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "selfContained": true,
+        "arrival": "22:00",
+        "leave": "08:00",
+        "noReturnHours": 72,
+        "firstCome": true,
+        "daytimeChargesSeparate": true,
+        "showersAtSite": null
+      },
+      "status": "needs-scheme-cost-model-and-location-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Scotland",
+      "name": "Golspie Shore Street Car Park",
+      "checked": "2026-12-05",
+      "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/4",
+      "tariff": {
+        "amount": 40,
+        "currency": "GBP",
+        "basis": "optional 7-day vehicle membership, not a per-night charge",
+        "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/3",
+        "standaloneNightPrice": null
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "selfContained": true,
+        "arrival": "22:00",
+        "leave": "08:00",
+        "noReturnHours": 72,
+        "firstCome": true,
+        "daytimeChargesSeparate": true,
+        "showersAtSite": null
+      },
+      "status": "needs-scheme-cost-model-and-location-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Scotland",
+      "name": "Ullapool Latheron Car Park",
+      "checked": "2026-12-05",
+      "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/4",
+      "tariff": {
+        "amount": 40,
+        "currency": "GBP",
+        "basis": "optional 7-day vehicle membership, not a per-night charge",
+        "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/3",
+        "standaloneNightPrice": null
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "selfContained": true,
+        "arrival": "22:00",
+        "leave": "08:00",
+        "noReturnHours": 72,
+        "firstCome": true,
+        "daytimeChargesSeparate": true,
+        "showersAtSite": null
+      },
+      "status": "needs-scheme-cost-model-and-location-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Scotland",
+      "name": "Gairloch Harbour Car Park",
+      "checked": "2026-12-05",
+      "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/4",
+      "tariff": {
+        "amount": 40,
+        "currency": "GBP",
+        "basis": "optional 7-day vehicle membership, not a per-night charge",
+        "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/3",
+        "standaloneNightPrice": null
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "selfContained": true,
+        "arrival": "22:00",
+        "leave": "08:00",
+        "noReturnHours": 72,
+        "firstCome": true,
+        "daytimeChargesSeparate": true,
+        "showersAtSite": null
+      },
+      "status": "needs-scheme-cost-model-and-location-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Scotland",
+      "name": "Little Gruinard Beach Car Park",
+      "checked": "2026-12-05",
+      "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/4",
+      "tariff": {
+        "amount": 40,
+        "currency": "GBP",
+        "basis": "optional 7-day vehicle membership, not a per-night charge",
+        "source": "https://www.highland.gov.uk/tourism-visitor-attractions/highland-campervan-motorhome-scheme/3",
+        "standaloneNightPrice": null
+      },
+      "conditions": {
+        "overnightPermission": true,
+        "selfContained": true,
+        "arrival": "22:00",
+        "leave": "08:00",
+        "noReturnHours": 72,
+        "firstCome": true,
+        "daytimeChargesSeparate": true,
+        "showersAtSite": null
+      },
+      "status": "needs-scheme-cost-model-and-location-review",
+      "coordinates": null,
+      "availability": "not checked"
+    },
+    {
+      "country": "Northern Ireland",
+      "name": "Dundonald Touring Caravan Park",
+      "checked": "2026-12-05",
+      "source": "https://www.dundonaldcaravanpark.com/touring-park/opening-times",
+      "tariff": {
+        "currency": "GBP",
+        "basis": "per vehicle per night",
+        "bands": [
+          {
+            "from": "2026-03-12",
+            "until": "2026-11-01",
+            "amount": 40
+          },
+          {
+            "from": "2026-11-15",
+            "until": "2027-03-11",
+            "amount": 22
+          }
+        ],
+        "conflict": "Page also gives winter period starting 2026-11-02 and another description of mid-November to end of March; use only conservative overlap; next summer tariff unconfirmed."
+      },
+      "conditions": {
+        "winterShowers": "no",
+        "winterWater": "yes",
+        "winterElectricity": "yes",
+        "winterWasteWater": "yes",
+        "commercialVehicles": "no"
+      },
+      "status": "guide-integrated-not-confirmed-cost",
+      "coordinates": {
+        "lat": 54.58836,
+        "lon": -5.81705,
+        "precision": "OSM mapped site centre, not entrance",
+        "source": "https://www.openstreetmap.org/way/328949780"
+      },
+      "availability": "not checked"
+    }
+  ]
+}
