@@ -66,8 +66,9 @@ function createRoamEngine(){
   return required.every(key=>{if(!['toilets','showers','water'].includes(key))return false;const v=x?.facilityStatus?.[key],r=typeof v==='string'?{status:v}:v;return r?.status==='yes'&&!r.closedMonths?.includes(+date.slice(5,7));});
  }
  function fits(x,s,date){if(!coord(x)||x.conditional||x.permission==='Not permitted'||x.prohibited||uncertainAccess(x.tags||{})||!weightFits(x.tags,s))return false;if(x.selfContained&&s.selfContained!==true)return false;if(x.maxWeight&&(!positive(s.weight)||+s.weight>=x.maxWeight))return false;for(const [p,k] of [['height','maxheight'],['width','maxwidth'],['length','maxlength']]){const raw=x.tags?.[k];if(raw!=null&&raw!==''&&raw!=='none'){const m=String(raw).match(/^(\d+(?:\.\d+)?)\s*(?:m)?$/);if(!m||!positive(s[p])||+s[p]>+m[1])return false;}}if(x.closedMonths?.includes(+date?.slice(5,7)))return false;if(x.closedWeekdays?.includes(new Date(date+'T12:00:00Z').getUTCDay()))return false;if(x.requiresConfirmation&&!x.confirmed)return false;if(x.closedJune&&date?.slice(5,7)==='06'&&+date.slice(8,10)<=14)return false;if(x.validUntil&&date>x.validUntil)return false;if(x.validFrom&&date<x.validFrom)return false;if(x.checked&&date&&Date.parse(date)-Date.parse(x.checked)>(x.refreshDays||365)*86400000)return false;return true;}
- function pricedStop(x,date){const guide=publishedGuide(x,date);if(guide)x={...x,guide};if(!x.seasonalCost)return x;const m=+date.slice(5,7),start=x.seasonalCost.startMonth??4,end=x.seasonalCost.endMonth??10,summer=start<=end?m>=start&&m<=end:m>=start||m<=end,value=price(x.seasonalCost[summer?'summer':'winter']);return {...x,cost:value};}
+ function pricedStop(x,date){const guide=publishedGuide(x,date);if(guide||x.guide)x={...x,guide:guide||undefined};if(!x.seasonalCost)return x;const m=+date.slice(5,7),start=x.seasonalCost.startMonth??4,end=x.seasonalCost.endMonth??10,summer=start<=end?m>=start&&m<=end:m>=start||m<=end,value=price(x.seasonalCost[summer?'summer':'winter']);return {...x,cost:value};}
  function nightCharge(x){const base=price(x?.cost),purchase=x?.requiredPurchase?price(x.requiredPurchaseCost):0;return base===null||purchase===null||(x?.kind==='Campsite'&&base===0)?null:base+purchase;}
+ function budgetNightCost(x){return nightCharge(x)??positive(x?.guide?.floor)??0;}
  function match(x,mode,cap){const charge=nightCharge(x);if(!evidence(x)||charge===null)return false;if(mode==='free')return x.kind!=='Campsite'&&charge===0&&!x.requiredPurchase&&!x.hostTermsUnknown&&x.tags?.fee!=='yes';if(mode==='cheap')return charge>0&&charge<=cap;if(mode==='campsite')return x.kind==='Campsite'&&charge<=cap;return charge<=cap;}
  // A bounded beam retains competing earlier-night choices. Greedy selection can
  // consume the only stop suitable for a later, stricter nightly preference.
@@ -86,16 +87,16 @@ function createRoamEngine(){
     if(!((fits(x,s,date)&&match(x,mode,cap))||(allowDraft&&draftEligible(x,s,date,mode,cap,allowDraft==='price-check'))))continue;
     const to=road(prev,x),from=road(x,d),near=i===0?from:road(d,x),charge=nightCharge(x);
     if(!overnightPosition(homeToDest,to,near,limit,rad,i===0))continue;
-    ranked.push({x,charge,score:to+from-prevToDest+distance(d,x)*(i===0?.25:1) +overnightProgressPenalty(homeToDest,near,limit,i===0)+(charge??0)*1.1+(evidence(x)?-30:45)+(charge===null?100:0)});
+    ranked.push({x,minimumCost:budgetNightCost(x),score:to+from-prevToDest+distance(d,x)*(i===0?.25:1) +overnightProgressPenalty(homeToDest,near,limit,i===0)+(charge??positive(x.guide?.min)??0)*1.1+(evidence(x)?-30:45)+(charge===null?100:0)});
    }
    ranked.sort((a,b)=>a.score-b.score);
    const futureIds=new Set(dates.slice(i+1).map(dt=>overrides[dt]).filter(Boolean));
    const reserved=rows.filter(x=>futureIds.has(x.id));
    let next=[];
    for(const path of beam){
-    const options=ranked.filter(({x,charge})=>!path.used.has(x.id)&&!path.out.some(n=>n.stop&&distance(n.stop,x)<.1)&&path.spent+(charge??0)<=total);
+    const options=ranked.filter(({x,minimumCost})=>!path.used.has(x.id)&&!path.out.some(n=>n.stop&&distance(n.stop,x)<.1)&&path.spent+minimumCost<=total+.001);
     const requested=overrides[date];const choices=requested?options.filter(o=>o.x.id===requested):options.filter(o=>!reserved.some(x=>x.id===o.x.id||distance(x,o.x)<.1)).slice(0,8);
-    for(const o of choices){next.push({out:[...path.out,{date,mode,stop:o.x,alternatives:options.filter(v=>v.x.id!==o.x.id).slice(0,8).map(v=>v.x)}],used:new Set([...path.used,o.x.id]),spent:path.spent+(nightCharge(o.x)??0),score:path.score+o.score});}
+    for(const o of choices){next.push({out:[...path.out,{date,mode,stop:o.x,alternatives:options.filter(v=>v.x.id!==o.x.id).slice(0,8).map(v=>v.x)}],used:new Set([...path.used,o.x.id]),spent:path.spent+o.minimumCost,score:path.score+o.score});}
     if(!choices.length)next.push({...path,out:[...path.out,{date,mode,stop:null,alternatives:[]}],score:path.score+100000});
    }
    next.sort((a,b)=>a.score-b.score);beam=next.slice(0,40);
@@ -114,7 +115,7 @@ function createRoamEngine(){
  }
  function cardSummary(p){const nights=p.plan.length,filled=p.plan.filter(n=>n.stop).length;return {nights,filled,partial:filled<nights,checks:p.plan.filter(n=>n.stop&&!evidence(n.stop)).length,unknown:p.cost.unknown.length>0};}
  function itineraryMiles(home,d,plan){let p=home,mi=0;for(let i=0;i<plan.length;i++){if(i===1){mi+=road(p,d);p=d;}const x=plan[i].stop;if(x){mi+=road(p,x);p=x;}else if(i===0){mi+=road(p,d);p=d;}if(i>=1){mi+=road(p,d);p=d;}}mi+=road(p,d)+road(d,home);return mi;}
- function budget(mi,plan,s,f){const fuelL=litres(mi,s.mpg),unit=positive(s.fuel),fuel=fuelL!==null&&unit!==null?fuelL*unit:null;let accommodation=0,unknownNights=0,guideMin=0,guideMax=0,guideNights=0,guideOpenEnded=false;for(const n of plan){const charge=nightCharge(n.stop);if(charge===null){unknownNights++;const g=n.stop?.guide;if(positive(g?.min)){guideMin+=g.min;guideMax+=g.max??g.min;if(price(g.max)===null||g.max<g.min)guideOpenEnded=true;guideNights++;}}else accommodation+=charge;}const donationSuggested=plan.reduce((a,n)=>a+(price(n.stop?.optionalDonation)??0),0);const extra=['parking','admission','tolls','pubSpend','food','contingency'].map(k=>[k,price(f[k])]);const unknown=extra.filter(([k,v])=>v===null).map(([k])=>k);if(unknownNights)unknown.push(unknownNights+' overnight cost(s)');const provisional=plan.filter(n=>n.stop&&!evidence(n.stop)).length;if(provisional)unknown.push(provisional+' overnight permission/price check(s)');if(fuel===null)unknown.push('fuel');const subtotal=(fuel??0)+accommodation+extra.reduce((a,[k,v])=>a+(v??0),0);return {fuelL,fuel,accommodation,guideMin,guideMax,guideNights,guideOpenEnded,donationSuggested,extra,unknown,subtotal,over:price(f.budget)!==null&&subtotal>+f.budget};}
+ function budget(mi,plan,s,f){const fuelL=litres(mi,s.mpg),unit=positive(s.fuel),fuel=fuelL!==null&&unit!==null?fuelL*unit:null;let accommodation=0,unknownNights=0,guideMin=0,guideMax=0,guideNights=0,guideOpenEnded=false,unpricedFloor=0;for(const n of plan){const charge=nightCharge(n.stop);if(charge===null){unknownNights++;unpricedFloor+=budgetNightCost(n.stop);const g=n.stop?.guide;if(positive(g?.min)){guideMin+=g.min;guideMax+=g.max??g.min;if(price(g.max)===null||g.max<g.min)guideOpenEnded=true;guideNights++;}}else accommodation+=charge;}const donationSuggested=plan.reduce((a,n)=>a+(price(n.stop?.optionalDonation)??0),0);const extra=['parking','admission','tolls','pubSpend','food','contingency'].map(k=>[k,price(f[k])]);const unknown=extra.filter(([k,v])=>v===null).map(([k])=>k);if(unknownNights)unknown.push(unknownNights+' overnight cost(s)');const provisional=plan.filter(n=>n.stop&&!evidence(n.stop)).length;if(provisional)unknown.push(provisional+' overnight permission/price check(s)');if(fuel===null)unknown.push('fuel');const subtotal=(fuel??0)+accommodation+extra.reduce((a,[k,v])=>a+(v??0),0);return {fuelL,fuel,accommodation,guideMin,guideMax,guideNights,guideOpenEnded,donationSuggested,extra,unknown,subtotal,unpricedFloor,over:(price(f.budget)!==null&&subtotal+unpricedFloor>+f.budget+.001)||(price(f.accommodationBudget)!==null&&accommodation+unpricedFloor>+f.accommodationBudget+.001)};}
  function fuelRange(mi,s){const capacity=positive(s.tank),level=price(s.fuelLevel),reserve=price(s.reserve)??10,need=litres(mi,s.mpg);if(capacity===null||level===null||level>capacity||reserve>=capacity||need===null)return null;return {need,capacity,level,reserve,purchase:Math.max(0,need+reserve-level),firstRange:Math.max(0,level-reserve)*s.mpg/4.54609,fullRange:(capacity-reserve)*s.mpg/4.54609,finalIfNoPurchase:level-need};}
 
  // Operator-published guides: exact name plus regional bounds, never live quotes.
@@ -127,9 +128,28 @@ function createRoamEngine(){
  {names:['highlands end holiday park','highlands end caravan park'],bounds:[50.70,50.79,-2.98,-2.65],url:'https://wdlh.co.uk/holiday-parks/highlands-end/motorhome-touring-pitches/',basis:'Gravel/hard-base pitches open all year; date-specific booking quote required.'},
  {names:['portesham dairy farm campsite','portesham dairy farm','portesham dairy farm caravan park'],bounds:[50.6,50.75,-2.7,-2.5],url:'https://www.porteshamdairyfarm.co.uk/touring-camping',basis:'All-year touring pitches; date-specific quote required.'}
  ];
+  // Reviewed nightly guides are keyed by inventory ID and checked against location.
+  // Each band is [first night, last night, guide low, guide high, optional mandatory pitch floor].
+  const reviewedTariffGuides=new Map([
+   ["osm-way-345048762",{"lat":57.001993,"lon":-3.395713,"url":"https://www.braemarcaravanpark.co.uk/campervans-and-motorhomes/","basis":"Two people on hardstanding. Metered electricity is extra.","bands":[["2026-12-01","2026-12-23",30,37],["2026-12-24","2027-01-05",38,45],["2027-01-06","2027-03-24",30,37],["2027-03-25","2027-04-02",38,45],["2027-04-03","2027-06-30",34,41],["2027-07-01","2027-09-07",38,45],["2027-09-08","2027-09-30",34,41],["2027-10-01","2027-10-31",30,37]]}],
+   ["osm-way-221282687",{"lat":55.19446,"lon":-6.51525,"url":"https://www.ballynesscaravanpark.com/touring-caravans/","basis":"Two adults on a serviced touring pitch. Check opening dates and any extras.","bands":[["2027-01-01","2027-12-31",38,38]]}],
+   ["osm-way-335753719",{"lat":54.591773,"lon":-3.109648,"url":"https://castleriggfarm.com/tariff/","basis":"Van hook-up pitch. Additional guests can cost extra.","bands":[["2026-12-05","2026-12-17",33.5,33.5],["2026-12-18","2026-12-31",38,38]]}],
+   ["osm-way-442089102",{"lat":50.72447,"lon":-3.10829,"url":"https://leacroft.com/PDF%20Forms/2027%20PDFs/2027%20tariff-web.pdf","basis":"Pitch plus two people aged five or over. Other extras are separate.","bands":[["2027-03-25","2027-04-03",35,35,25],["2027-04-04","2027-04-29",29,29,19],["2027-04-30","2027-05-02",35,35,25],["2027-05-03","2027-05-27",29,29,19],["2027-05-28","2027-06-05",35,35,25],["2027-06-06","2027-07-01",29,29,19],["2027-07-02","2027-08-29",35,35,25],["2027-08-30","2027-10-09",29,29,19]]}],
+   ["review-tretio-touring",{"lat":51.87842,"lon":-5.26365,"url":"https://www.tretio.com/camping-touring-seasonal-pitches/","basis":"Electric pitch for up to four people. Ask about the solo rate and motorhome pitch availability.","bands":[["2027-03-01","2027-03-19",28.35,28.35],["2027-03-20","2027-04-10",38.85,38.85],["2027-04-11","2027-05-28",28.35,28.35],["2027-05-29","2027-06-05",47.25,47.25],["2027-06-06","2027-07-16",28.35,28.35],["2027-07-17","2027-08-31",47.25,47.25],["2027-09-01","2027-10-31",28.35,28.35]]}],
+   ["review-nolton-cross-touring",{"lat":51.81511,"lon":-5.08017,"url":"https://www.noltoncross-holidays.co.uk/our-tariffs/","basis":"Standard pitch for two, with optional £5 electric hook-up. Published solo rate can be lower.","bands":[["2027-03-01","2027-03-25",20,25,16],["2027-03-26","2027-07-16",26,31,22],["2027-07-17","2027-08-30",31,36,27],["2027-08-31","2027-10-29",26,31,22],["2027-10-30","2027-11-30",20,25,16]]}]
+  ]);
  // Full forecast coverage always precedes missing/partial forecasts within the same itinerary class.
  function compareWeather(a,b){const av=num(a),bv=num(b);return av===null?(bv===null?0:1):bv===null?-1:bv-av;}
  function publishedGuide(x,date){
+  if(x?.kind==='Campsite'&&coord(x)&&validDate(date)){
+   const record=reviewedTariffGuides.get(x.id);
+   if(record&&distance(record,x)<.35){
+    const band=record.bands.find(([start,end])=>date>=start&&date<=end);
+    if(!band)return null;
+    const [,,,max,floor]=band;
+    return {min:band[2],max,basis:record.basis,source:record.url,checked:'2026-12-05',...(floor?{floor}:{})};
+   }
+  }
   const g=x?.publishedPrice;if(g&&validDate(date)&&(!g.from||date>=g.from)&&(!g.until||date<=g.until)&&positive(g.min)&&(!g.max||price(g.max)>=g.min))return {min:+g.min,max:price(g.max),basis:String(g.basis||'Published guide; quote required'),source:x.website,checked:x.checked};if(x?.kind!=='Campsite'||!coord(x)||!validDate(date))return null;const n=normalizeName(x.name),r=tariffGuides.find(g=>g.names.includes(n)&&x.lat>=g.bounds[0]&&x.lat<=g.bounds[1]&&x.lon>=g.bounds[2]&&x.lon<=g.bounds[3]);if(!r)return null;const band=r.bands?.find(b=>date>=b[0]&&date<=b[1]);return {source:r.url,checked:'2026-11-30',basis:r.basis,min:band?.[2]??(date<='2027-02-28'?r.from??null:null),max:band?.[3]??null};}
  function ukDay(v){const t=typeof v==='number'?v:Date.parse(v);if(!Number.isFinite(t))return '';return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(t);}
  function freshFuel(feed,now=Date.now()){const stamp=Date.parse(feed?.source_generated_at);return Number.isFinite(stamp)&&stamp<=now+300000&&ukDay(stamp)===ukDay(now)&&Array.isArray(feed.stations);}
@@ -177,6 +197,7 @@ function createRoamEngine(){
  function discoverable(x,s,date){
   if(!coord(x)||x.prohibited||x.permission==='Not permitted'||x.evidence==='personal'||(x.evidence==='official'&&evidence(x)))return false;
   const t=x.tags||{};if(['access','motor_vehicle','vehicle','motorhome','motorcaravan','motorhome_stopover','overnight','camping:overnight','camping'].some(k=>banned(t[k])))return false;
+  if(x.validFrom&&date<x.validFrom||x.validUntil&&date>x.validUntil)return false;
   if(x.closedMonths?.includes(+date.slice(5,7))||x.closedWeekdays?.includes(new Date(date+'T12:00:00Z').getUTCDay()))return false;
   if(x.maxWeight&&positive(s.weight)&&+s.weight>=x.maxWeight)return false;
   for(const [p,k] of [['height','maxheight'],['width','maxwidth'],['length','maxlength']]){const m=String(t[k]??'').match(/^(\d+(?:\.\d+)?)\s*(?:m)?$/);if(m&&positive(s[p])&&+s[p]>+m[1])return false;}
@@ -187,11 +208,12 @@ function createRoamEngine(){
   const radius=Math.min(100,positive(s.stopRadius)||30),maxFirst=price(f.fridayMax)??120,cap=price(f.nightly)??price(s.campBudget)??25,base=road(origin,d),maxDist=price(f.maxDistance)??Infinity;
   if(base>maxDist+.01)return [];
   const found=[];
-  for(const raw of rows){const x=pricedStop(raw,date);if(!coord(x)||(first?distance(origin,x)>maxFirst:distance(d,x)>radius))continue;if(!facilityFits(x,f,date)||!discoverable(x,s,date))continue;if(draftMode&&!draftEligible(pricedStop(x,date),s,date,mode,cap,draftMode==='price-check'))continue;
+  for(const raw of rows){const x=pricedStop(raw,date);if(!coord(x)||(first?distance(origin,x)>maxFirst:distance(d,x)>radius))continue;if(!facilityFits(x,f,date)||!discoverable(x,s,date))continue;if(draftMode&&!draftEligible(x,s,date,mode,cap,draftMode==='price-check'))continue;
    const charge=nightCharge(x),tags=x.tags||{},freeTag=charge===0&&!x.requiredPurchase,explicit=['yes','designated'].includes(tags.overnight)||['yes','designated'].includes(tags['camping:overnight'])||['yes','designated'].includes(tags.motorhome_stopover)||tags.caravan_site==='motorhome_stopover';
    if(mode==='free'&&(x.kind==='Campsite'||x.requiredPurchase||charge!==0||tags.fee==='yes'))continue;
    if(charge!==null&&charge>cap)continue;
    if(mode==='campsite'&&x.kind!=='Campsite')continue;
+   if(budgetNightCost(x)>cap)continue;
    
    const to=road(origin,x),near=road(d,x);
    if(first&&to>maxFirst+.01)continue;
@@ -217,7 +239,7 @@ function createRoamEngine(){
   if(!(operatorCampsite||host||community||powys||(x.evidence==='map'&&!x.conditional&&(explicit||x.kind==='Campsite'))))return false;if(t.caravans==='no'&&t.motorhome!=='yes'&&t.motorcaravan!=='yes')return false;
   if(!fits({...x,conditional:false,requiresConfirmation:false},s,date))return false;
   if(x.requiresConfirmation&&!powys&&!community)return false;
-  const charge=nightCharge(x);if(charge===null)return allowUnknown&&(!x.requiredPurchase||host)&&(mode!=='free'||t.fee!=='yes')&&(mode!=='campsite'||x.kind==='Campsite')&&!/^Unnamed/.test(x.name||'');
+  const charge=nightCharge(x);if(charge===null)return budgetNightCost(x)<=cap&&allowUnknown&&(!x.requiredPurchase||host)&&(mode!=='free'||t.fee!=='yes')&&(mode!=='campsite'||x.kind==='Campsite')&&!/^Unnamed/.test(x.name||'');
   if(mode==='free')return charge===0&&!x.requiredPurchase&&t.fee!=='yes'&&(!community&&!powys?explicit&&x.kind!=='Campsite':true);
   if(mode==='cheap')return charge>0&&charge<=cap;
   if(mode==='campsite')return x.kind==='Campsite'&&charge<=cap;
@@ -462,7 +484,7 @@ function createRoamEngine(){
   return output.sort((a,b)=>Number(b.freeHint)-Number(a.freeHint)||a.name.localeCompare(b.name)).slice(0,limit);
  }
 
- return {mappedFacilities,facilityFits,firstNightAreas,overnightPosition,overnightProgressPenalty,weekendDates,parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,historyPins,hasActualStay,sameStayPlace,stayEvents,mergePrivateHistory,removeHistoryEvent,recordStay,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,compareWeather,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validRoute,routeDayTotals,cardSummary,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
+ return {mappedFacilities,facilityFits,firstNightAreas,overnightPosition,overnightProgressPenalty,weekendDates,parseWaypointCsv,validateNationalSnapshot,nationalOvernightQuery,coverageStats,searchDirectory,nextRegionalAreas,regionalQuery,regionalRows,freeNightsCompatible,personalPins,historyPins,hasActualStay,sameStayPlace,stayEvents,mergePrivateHistory,removeHistoryEvent,recordStay,importStayHistory,confirmFreeStop,freeBackups,freeNightsMatch,importReports,ukDay,freshFuel,fuelBasis,publishedGuide,compareWeather,draftEligible,directoryFeed,discover,directoryMatches,normalizeName,num,price,coord,distance,road,setRoute,validRoute,routeDayTotals,cardSummary,validTrip,validDate,evidence,pricedStop,litres,classify,parseCharge,fits,nightCharge,budgetNightCost,match,choose,itineraryMiles,budget,fuelRange,stations,bestStation,routeStations,fuelSchedule};
 }
 const RoamEngine=createRoamEngine();
 if(typeof module!=='undefined')module.exports=RoamEngine;

@@ -29,7 +29,7 @@ function createOvernightOptions(E,F){
   const band=x=>E.road(primary,x)<=15?0:1;
   eligible.sort((a,b)=>band(a)-band(b)||Number(!E.evidence(a))-Number(!E.evidence(b))||Number(!!a.flexible)-Number(!!b.flexible)||E.road(primary,a)-E.road(primary,b)||String(a.id).localeCompare(String(b.id)));
   const out=[];for(const x of eligible){if(out.some(y=>y.id===x.id||E.distance(y,x)<.10))continue;
-   const next=plan.map(n=>n.date===date?{...n,stop:x}:n),known=next.reduce((n,v)=>n+(E.nightCharge(v.stop)??0),0);if(known>(E.price(f.accommodationBudget)??Infinity)+.001||!accept(x,next))continue;
+   const next=plan.map(n=>n.date===date?{...n,stop:x}:n),known=next.reduce((n,v)=>n+E.budgetNightCost(v.stop),0);if(known>(E.price(f.accommodationBudget)??Infinity)+.001||!accept(x,next))continue;
    out.push(x);if(out.length===3)break;
   }return out;
  }

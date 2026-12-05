@@ -1,6 +1,6 @@
 const ROAM_STOPS={
   "schema": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "stops": [
     {
       "id": "verified-riverbank",
@@ -5398,6 +5398,88 @@ const ROAM_STOPS={
         "max": null,
         "basis": "Operator £15 guide for two people without electricity; indicative only; confirm current quote"
       }
+    },
+    {
+      "checked": "2026-12-05",
+      "refreshDays": 365,
+      "currency": "GBP",
+      "evidence": "official",
+      "kind": "Campsite",
+      "availability": "Check pitch availability and booking terms with the operator.",
+      "coordinatePrecision": "Site location. Follow operator directions to the entrance.",
+      "tags": {},
+      "sourceLicence": "Independent factual review of published tariff and campsite rules",
+      "id": "review-tretio-touring",
+      "name": "Tretio Caravan and Camping Park",
+      "lat": 51.87842,
+      "lon": -5.26365,
+      "source": "Tretio Caravan and Camping Park",
+      "website": "https://www.tretio.com/camping-touring-seasonal-pitches/",
+      "locationSource": "https://www.visitwales.com/accommodation/holiday-touring-camping-park/tretio-caravan-camping-park-568251",
+      "cost": null,
+      "validFrom": "2027-03-01",
+      "validUntil": "2027-10-31",
+      "overnightPermission": true,
+      "permission": "Motorhomes use suitable touring pitches by arrangement.",
+      "accessNote": "Ask for a suitable motorhome pitch, including pitches 21 and 23.",
+      "facilityStatus": {
+        "toilets": "yes",
+        "showers": "yes"
+      }
+    },
+    {
+      "checked": "2026-12-05",
+      "refreshDays": 365,
+      "currency": "GBP",
+      "evidence": "official",
+      "kind": "Campsite",
+      "availability": "Check pitch availability and booking terms with the operator.",
+      "coordinatePrecision": "Site location. Follow operator directions to the entrance.",
+      "tags": {},
+      "sourceLicence": "Independent factual review of published tariff and campsite rules",
+      "id": "review-nolton-cross-touring",
+      "name": "Nolton Cross Caravan Park",
+      "lat": 51.81511,
+      "lon": -5.08017,
+      "source": "Nolton Cross Caravan Park",
+      "website": "https://www.noltoncross-holidays.co.uk/our-tariffs/",
+      "locationSource": "https://www.visitwales.com/accommodation/holiday-and-touring-park/nolton-cross-caravan-park-551841",
+      "cost": null,
+      "validFrom": "2027-03-01",
+      "validUntil": "2027-11-30",
+      "overnightPermission": true,
+      "permission": "Book a touring pitch with the site. Confirm vehicle fit and hook-up if needed."
+    },
+    {
+      "checked": "2026-12-05",
+      "refreshDays": 365,
+      "currency": "GBP",
+      "evidence": "official",
+      "kind": "Campsite",
+      "availability": "Check pitch availability and booking terms with the operator.",
+      "coordinatePrecision": "Site location. Follow operator directions to the entrance.",
+      "tags": {},
+      "sourceLicence": "Independent factual review of published tariff and campsite rules",
+      "id": "review-dundonald-winter-aire",
+      "seasonalOverlay": true,
+      "name": "Dundonald Touring Caravan Park · Winter aire",
+      "lat": 54.58836,
+      "lon": -5.81705,
+      "source": "Dundonald Touring Caravan Park",
+      "website": "https://www.dundonaldcaravanpark.com/touring-park/opening-times",
+      "locationSource": "https://www.openstreetmap.org/way/328949780",
+      "cost": 22,
+      "validFrom": "2026-12-05",
+      "validUntil": "2027-03-10",
+      "overnightPermission": true,
+      "permission": "Winter aire for touring vehicles. Check the site’s rules and availability before travel.",
+      "priceBasis": "Per overnight pitch during the published winter aire period. Water, electricity and wastewater facilities included.",
+      "facilityStatus": {
+        "showers": "no",
+        "water": "yes",
+        "waste": "yes"
+      },
+      "navigationQuery": "Dundonald Touring Caravan Park, 111 Old Dundonald Road, BT16 1XT"
     }
   ]
 };
