@@ -177,3 +177,5 @@ jobs:
 # Verify two distinct provisional Northern Ireland nights and full-catalogue audit counts.
 
 # Filter by local distance before expensive road-area checks on nationwide accommodation.
+
+# Pin Friday-only preset assertions and test Saturday/Sunday London dates explicitly.
