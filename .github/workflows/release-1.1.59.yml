@@ -148,3 +148,4 @@ jobs:
             scripts/test-private-history.cjs
             scripts/scenic-photo-approvals.json
             scripts/destination-visit-review.json
+# Re-run complete release gates after fixing stale browser version assertions.
