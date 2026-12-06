@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "stops": [
     {
       "id": "verified-riverbank",
@@ -5398,6 +5398,357 @@
         "max": null,
         "basis": "Operator £15 guide for two people without electricity; indicative only; confirm current quote"
       }
+    },
+    {
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "checked": "2026-12-06",
+      "refreshDays": 90,
+      "availability": "First come, first served; check current signs and space",
+      "currency": "GBP",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independently recorded factual details; operator wording not reproduced.",
+      "id": "review-thanet-st-mildreds",
+      "name": "St Mildreds Bay Car Park, Westgate-on-Sea",
+      "lat": 51.384911,
+      "lon": 1.345471,
+      "cost": 13,
+      "source": "Thanet District Council",
+      "website": "https://www.thanet.gov.uk/info-pages/motorhome-and-caravan-parking/?question=2198-1",
+      "permission": "Sleeping is permitted in designated motorhome bays. Pay the 24-hour motorhome tariff; check local signs. No water or waste service.",
+      "overnightPermission": true,
+      "priceBasis": "24-hour ticket",
+      "coordinatePrecision": "Council 2018 asset reference point converted from British National Grid; exact motorhome bays not surveyed",
+      "locationSource": "https://www.thanet.gov.uk/wp-content/uploads/2018/10/Local-authority-land-and-building-assets-updated-October-2018.pdf",
+      "navigationQuery": "St Mildreds Bay Car Park, Westgate-on-Sea CT8 8AA",
+      "facilityStatus": {
+        "water": "no",
+        "waste": "no"
+      },
+      "accessNote": "Five motorhome spaces; use marked bays. Navigate by named car park, not an approximate pin.",
+      "gridReference": {
+        "easting": 632877,
+        "northing": 170408,
+        "crs": "EPSG:27700"
+      }
+    },
+    {
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "checked": "2026-12-06",
+      "refreshDays": 90,
+      "availability": "First come, first served; check current signs and space",
+      "currency": "GBP",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independently recorded factual details; operator wording not reproduced.",
+      "id": "review-thanet-minnis",
+      "name": "Minnis Bay Car Park, Birchington",
+      "lat": 51.377463,
+      "lon": 1.280638,
+      "cost": 13,
+      "source": "Thanet District Council",
+      "website": "https://www.thanet.gov.uk/info-pages/motorhome-and-caravan-parking/?question=2198-1",
+      "permission": "Sleeping is permitted in designated motorhome bays. Pay the 24-hour motorhome tariff; check local signs. No water or waste service.",
+      "overnightPermission": true,
+      "priceBasis": "24-hour ticket",
+      "coordinatePrecision": "Council 2018 asset reference point converted from British National Grid; exact motorhome bays not surveyed",
+      "locationSource": "https://www.thanet.gov.uk/wp-content/uploads/2018/10/Local-authority-land-and-building-assets-updated-October-2018.pdf",
+      "navigationQuery": "Minnis Bay Car Park, Birchington CT7 9LX",
+      "facilityStatus": {
+        "water": "no",
+        "waste": "no"
+      },
+      "accessNote": "Five motorhome spaces; use marked bays. Navigate by named car park, not an approximate pin.",
+      "gridReference": {
+        "easting": 628404,
+        "northing": 169376,
+        "crs": "EPSG:27700"
+      }
+    },
+    {
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "checked": "2026-12-06",
+      "refreshDays": 90,
+      "availability": "First come, first served; check current signs and space",
+      "currency": "GBP",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independently recorded factual details; operator wording not reproduced.",
+      "id": "review-thanet-barnes",
+      "name": "Barnes Car Park, Margate",
+      "lat": 51.386338,
+      "lon": 1.354704,
+      "cost": 13,
+      "source": "Thanet District Council",
+      "website": "https://www.thanet.gov.uk/info-pages/motorhome-and-caravan-parking/?question=2198-1",
+      "permission": "Sleeping is permitted in designated motorhome bays. Pay the 24-hour motorhome tariff; check local signs. No water or waste service.",
+      "overnightPermission": true,
+      "priceBasis": "24-hour ticket",
+      "coordinatePrecision": "Council 2018 asset reference point converted from British National Grid; exact motorhome bays not surveyed",
+      "locationSource": "https://www.thanet.gov.uk/wp-content/uploads/2018/10/Local-authority-land-and-building-assets-updated-October-2018.pdf",
+      "navigationQuery": "Barnes Car Park, Margate CT9 5EJ",
+      "facilityStatus": {
+        "water": "no",
+        "waste": "no"
+      },
+      "accessNote": "Payment by RingGo only. Five motorhome spaces; use marked bays. Navigate by named car park, not an approximate pin.",
+      "gridReference": {
+        "easting": 633512,
+        "northing": 170596,
+        "crs": "EPSG:27700"
+      }
+    },
+    {
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "checked": "2026-12-06",
+      "refreshDays": 90,
+      "availability": "First come, first served; check current signs and space",
+      "currency": "GBP",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independently recorded factual details; operator wording not reproduced.",
+      "id": "review-thanet-joss",
+      "name": "Joss Bay Car Park, Broadstairs",
+      "lat": 51.378148,
+      "lon": 1.446512,
+      "cost": 13,
+      "source": "Thanet District Council",
+      "website": "https://www.thanet.gov.uk/info-pages/motorhome-and-caravan-parking/?question=2198-1",
+      "permission": "Sleeping is permitted in designated motorhome bays. Pay the 24-hour motorhome tariff; check local signs. No water or waste service.",
+      "overnightPermission": true,
+      "priceBasis": "24-hour ticket",
+      "coordinatePrecision": "Council 2018 asset reference point converted from British National Grid; exact motorhome bays not surveyed",
+      "locationSource": "https://www.thanet.gov.uk/wp-content/uploads/2018/10/Local-authority-land-and-building-assets-updated-October-2018.pdf",
+      "navigationQuery": "Joss Bay Car Park, Broadstairs CT10 3PG",
+      "facilityStatus": {
+        "water": "no",
+        "waste": "no"
+      },
+      "accessNote": "Five motorhome spaces; use marked bays. Navigate by named car park, not an approximate pin.",
+      "gridReference": {
+        "easting": 639941,
+        "northing": 169982,
+        "crs": "EPSG:27700"
+      }
+    },
+    {
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "checked": "2026-12-06",
+      "refreshDays": 90,
+      "availability": "First come, first served; check current signs and space",
+      "currency": "GBP",
+      "facilities": [],
+      "tags": {
+        "maxlength": "6"
+      },
+      "sourceLicence": "Independently recorded council facts; postcode coordinate is from public postcode data (ONS; contains Crown copyright/database right).",
+      "id": "review-fylde-north-promenade",
+      "name": "North Promenade, St Annes",
+      "lat": 53.752031,
+      "lon": -3.03626,
+      "cost": 15,
+      "source": "Fylde Council",
+      "website": "https://www.fylde.gov.uk/resident/parking/car-parks/",
+      "permission": "Overnight stays in marked motorhome bays only; maximum two days, no return within four days. Observe vehicle length limit and pay for all occupied bays.",
+      "overnightPermission": true,
+      "priceBasis": "24 hours",
+      "coordinatePrecision": "Council sat-nav postcode reference; not the car park entrance",
+      "locationSource": "https://www.doogal.co.uk/ShowMap?postcode=FY8+2NQ",
+      "navigationQuery": "North Promenade, Lytham St Annes car park FY8 2NQ",
+      "maxNights": 2,
+      "noReturnHours": 96,
+      "perBay": true,
+      "facilityStatus": {
+        "water": "no"
+      },
+      "accessNote": "Council postcode is for approximate planning only; use named car park and designated bays. Waste sluice at North Promenade costs £1; no water supply. Two-day price not applied to individual nights.",
+      "permissionSources": [
+        "https://new.fylde.gov.uk/resident/parking/motorhomes-coaches-and-other-vehicles/",
+        "https://www.discoverfylde.co.uk/visitor-info/"
+      ]
+    },
+    {
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "checked": "2026-12-06",
+      "refreshDays": 90,
+      "availability": "First come, first served; check current signs and space",
+      "currency": "GBP",
+      "facilities": [],
+      "tags": {
+        "maxlength": "10"
+      },
+      "sourceLicence": "Independently recorded council facts; postcode coordinate is from public postcode data (ONS; contains Crown copyright/database right).",
+      "id": "review-fylde-north-beach",
+      "name": "North Beach, St Annes",
+      "lat": 53.759269,
+      "lon": -3.043234,
+      "cost": 10,
+      "source": "Fylde Council",
+      "website": "https://www.fylde.gov.uk/resident/parking/car-parks/",
+      "permission": "Overnight stays in marked motorhome bays only; maximum two days, no return within four days. Observe vehicle length limit and pay for all occupied bays.",
+      "overnightPermission": true,
+      "priceBasis": "24 hours",
+      "coordinatePrecision": "Council sat-nav postcode reference; not the car park entrance",
+      "locationSource": "https://www.doogal.co.uk/ShowMap?postcode=FY8+2PP",
+      "navigationQuery": "North Beach, Lytham St Annes car park FY8 2PP",
+      "maxNights": 2,
+      "noReturnHours": 96,
+      "perBay": true,
+      "facilityStatus": {
+        "water": "no"
+      },
+      "accessNote": "Council postcode is for approximate planning only; use named car park and designated bays. Waste sluice at North Promenade costs £1; no water supply. Two-day price not applied to individual nights.",
+      "permissionSources": [
+        "https://new.fylde.gov.uk/resident/parking/motorhomes-coaches-and-other-vehicles/",
+        "https://www.discoverfylde.co.uk/visitor-info/"
+      ]
+    },
+    {
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "checked": "2026-12-06",
+      "refreshDays": 90,
+      "availability": "First come, first served; check current signs and space",
+      "currency": "GBP",
+      "facilities": [],
+      "tags": {
+        "maxlength": "8"
+      },
+      "sourceLicence": "Independently recorded council facts; postcode coordinate is from public postcode data (ONS; contains Crown copyright/database right).",
+      "id": "review-fylde-swimming-pool",
+      "name": "St Annes Swimming Pool",
+      "lat": 53.749229,
+      "lon": -3.032794,
+      "cost": 15,
+      "source": "Fylde Council",
+      "website": "https://www.fylde.gov.uk/resident/parking/car-parks/",
+      "permission": "Overnight stays in marked motorhome bays only; maximum two days, no return within four days. Observe vehicle length limit and pay for all occupied bays.",
+      "overnightPermission": true,
+      "priceBasis": "24 hours",
+      "coordinatePrecision": "Council sat-nav postcode reference; not the car park entrance",
+      "locationSource": "https://www.doogal.co.uk/ShowMap?postcode=FY8+1LS",
+      "navigationQuery": "Lytham St Annes Swimming Pool car park FY8 1LS",
+      "maxNights": 2,
+      "noReturnHours": 96,
+      "perBay": true,
+      "facilityStatus": {
+        "water": "no"
+      },
+      "accessNote": "Council postcode is for approximate planning only; use named car park and designated bays. Waste sluice at North Promenade costs £1; no water supply. Two-day price not applied to individual nights.",
+      "permissionSources": [
+        "https://new.fylde.gov.uk/resident/parking/motorhomes-coaches-and-other-vehicles/",
+        "https://www.discoverfylde.co.uk/visitor-info/"
+      ]
+    },
+    {
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "checked": "2026-12-06",
+      "refreshDays": 90,
+      "availability": "First come, first served; check current signs and space",
+      "currency": "GBP",
+      "facilities": [],
+      "tags": {
+        "maxlength": "7"
+      },
+      "sourceLicence": "Independently recorded council facts; postcode coordinate is from public postcode data (ONS; contains Crown copyright/database right).",
+      "id": "review-fylde-fairhaven",
+      "name": "Fairhaven Road, St Annes",
+      "lat": 53.74529,
+      "lon": -3.025783,
+      "cost": 15,
+      "source": "Fylde Council",
+      "website": "https://www.fylde.gov.uk/resident/parking/car-parks/",
+      "permission": "Overnight stays in marked motorhome bays only; maximum two days, no return within four days. Observe vehicle length limit and pay for all occupied bays.",
+      "overnightPermission": true,
+      "priceBasis": "24 hours",
+      "coordinatePrecision": "Council sat-nav postcode reference; not the car park entrance",
+      "locationSource": "https://www.doogal.co.uk/ShowMap?postcode=FY8+1NW",
+      "navigationQuery": "Fairhaven Road, Lytham St Annes car park FY8 1NW",
+      "maxNights": 2,
+      "noReturnHours": 96,
+      "perBay": true,
+      "facilityStatus": {
+        "water": "no"
+      },
+      "accessNote": "Council postcode is for approximate planning only; use named car park and designated bays. Waste sluice at North Promenade costs £1; no water supply. Two-day price not applied to individual nights.",
+      "permissionSources": [
+        "https://new.fylde.gov.uk/resident/parking/motorhomes-coaches-and-other-vehicles/",
+        "https://www.discoverfylde.co.uk/visitor-info/"
+      ]
+    },
+    {
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "checked": "2026-12-06",
+      "refreshDays": 90,
+      "availability": "First come, first served; check current signs and space",
+      "currency": "GBP",
+      "facilities": [],
+      "tags": {
+        "maxlength": "5"
+      },
+      "sourceLicence": "Independently recorded council facts; postcode coordinate is from public postcode data (ONS; contains Crown copyright/database right).",
+      "id": "review-fylde-st-pauls",
+      "name": "St Paul's Avenue, St Annes",
+      "lat": 53.738791,
+      "lon": -3.000246,
+      "cost": 10,
+      "source": "Fylde Council",
+      "website": "https://www.fylde.gov.uk/resident/parking/car-parks/",
+      "permission": "Overnight stays in marked motorhome bays only; maximum two days, no return within four days. Observe vehicle length limit and pay for all occupied bays.",
+      "overnightPermission": true,
+      "priceBasis": "24 hours",
+      "coordinatePrecision": "Council sat-nav postcode reference; not the car park entrance",
+      "locationSource": "https://www.doogal.co.uk/ShowMap?postcode=FY8+1BD",
+      "navigationQuery": "St Paul's Avenue, Lytham St Annes car park FY8 1BD",
+      "maxNights": 2,
+      "noReturnHours": 96,
+      "perBay": true,
+      "facilityStatus": {
+        "water": "no"
+      },
+      "accessNote": "Council postcode is for approximate planning only; use named car park and designated bays. Waste sluice at North Promenade costs £1; no water supply. Two-day price not applied to individual nights.",
+      "permissionSources": [
+        "https://new.fylde.gov.uk/resident/parking/motorhomes-coaches-and-other-vehicles/",
+        "https://www.discoverfylde.co.uk/visitor-info/"
+      ]
+    },
+    {
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "checked": "2026-12-06",
+      "refreshDays": 90,
+      "availability": "First come, first served; check current signs and space",
+      "currency": "GBP",
+      "facilities": [],
+      "tags": {},
+      "sourceLicence": "Independently recorded council facts; postcode coordinate from public postcode data (ONS; contains Crown copyright/database right).",
+      "id": "review-anglesey-beaumaris-castle",
+      "name": "Castle car and coach park, Beaumaris",
+      "lat": 53.264186,
+      "lon": -4.091744,
+      "cost": 10,
+      "source": "Isle of Anglesey County Council",
+      "website": "https://www.anglesey.gov.wales/en/residents/parking-roads-and-travel/parking/car-parks/beaumaris-castle-car-and-coach-park",
+      "permission": "Designated motorhome overnight parking, £10 for 20:00–08:00. Daytime parking is charged separately.",
+      "overnightPermission": true,
+      "priceBasis": "20:00–08:00 overnight tariff",
+      "coordinatePrecision": "Council sat-nav postcode reference; entrance not surveyed",
+      "locationSource": "https://www.doogal.co.uk/ShowMap?postcode=LL58+8AL",
+      "navigationQuery": "Castle car and coach park, Happy Valley, Beaumaris LL58 8AL",
+      "arrival": "20:00",
+      "leave": "08:00",
+      "accessNote": "Do not confuse with The Green car park. Motorhome PayByPhone code 811953.",
+      "permissionSources": [
+        "https://www.anglesey.gov.wales/en/Residents/Parking-roads-and-travel/Motorhomes-and-campervans-guidance.aspx"
+      ]
     }
   ]
 }
