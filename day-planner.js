@@ -46,6 +46,13 @@
  // A published walk is a choice, not an assumed route. Include a 30-minute
  // allowance for parking, preparation and ordinary pauses. Do not truncate long walks.
  function walkAllowance(record){const d=record?.durationMinutes;if(record?.kind!=='route'||!record.routeName||!Array.isArray(d)||d.length!==2||!d.every(n=>Number.isFinite(n)&&n>0)||d[1]<d[0])return null;return Math.max(30,Math.ceil((d[1]+30)/15)*15);}
+ // A dated operator timetable is evidence for its stated scope only.
+ function openingOn(record,date){
+  const o=record?.opening;if(!o||!validDate(date)||!validDate(o.from)||!validDate(o.until)||date<o.from||date>o.until)return {status:'unknown'};
+  if(Array.isArray(o.closedDates)&&o.closedDates.includes(date))return {status:'closed',scope:o.scope,source:o.source};
+  const windows=(Array.isArray(o.windows)?o.windows:[]).filter(w=>validDate(w.from)&&validDate(w.until)&&date>=w.from&&date<=w.until&&(!Array.isArray(w.weekdays)||w.weekdays.includes(new Date(date+'T12:00:00Z').getUTCDay()))).map(w=>({open:time(w.open,null),close:time(w.close,null)})).filter(w=>w.open!==null&&w.close!==null&&w.close>w.open).sort((a,b)=>a.open-b.open);
+  return windows.length?{status:'published',windows,scope:o.scope,source:o.source}: {status:'unknown'};
+ }
  const breaks=m=>Math.floor(Math.max(0,m-1)/120)*15;
  function schedule(input){
   const {date,activity,overnight,last,evening}=input;
@@ -58,21 +65,26 @@
   const total=before+after,rest=breaks(total),beforeRest=breaks(before),afterRest=rest-beforeRest;
   const requested=input.activityMinutes;
   const sun=activity?daylight(date,activity):null,allowance=activity?(Number.isFinite(requested)&&requested>=30&&requested<=480?requested:profile(activity).minutes):0;
-  const start=activity?Math.max(depart+before+beforeRest,sun?sun.rise+20:0):null;
+  const earliest=activity?Math.max(depart+before+beforeRest,sun?sun.rise+20:0):null;
+  const opening=activity?openingOn(input.activityRecord,date):{status:'unknown'};
+  const fit=opening.status==='published'?opening.windows.find(w=>Math.max(earliest,w.open)+allowance<=w.close):null;
+  const start=activity?(fit?Math.max(earliest,fit.open):earliest):null;
   const end=activity?start+allowance:null;
   const driveEnd=(end??depart+before+beforeRest)+after+afterRest;
   const arrival=Math.max(driveEnd,last?0:time(overnight?.arrival,0));
   const issues=[];
   if(Number.isFinite(input.previousArrival)&&input.previousArrival>=1440+depart)issues.push('Previous overnight arrival overlaps this morning’s departure. Adjust the previous day.');
+  if(opening.status==='closed')issues.push('Published closure: choose a different activity.');
+  if(opening.status==='published'&&!fit)issues.push('This visit does not fit the published opening hours. Choose another time or activity.');
   if(activity&&!sun)issues.push('Daylight could not be calculated.');
   if(activity&&sun&&end>sun.set-30)issues.push('This activity allowance does not fit before dusk. Choose a nearer or shorter visit.');
   const deadline=last?time(input.returnTime,1200):Math.min(1320,time(overnight?.latestArrival,1320));
   if(arrival>deadline)issues.push(last?'Later than your preferred return time.':deadline<1320?'Later than the site’s published latest arrival time.':'Overnight arrival would be after 22:00.');
-  return {status:issues.length?'adjust':'ready',depart,start,end,arrival,allowance,breaks:rest,daylight:sun,issues,leaveBy:leaveBy!==null&&leaveBy<usualDepart?leaveBy:null};
+  return {status:issues.length?'adjust':'ready',depart,start,end,arrival,allowance,breaks:rest,daylight:sun,issues,openingStatus:opening.status,leaveBy:leaveBy!==null&&leaveBy<usualDepart?leaveBy:null};
  }
  function summary(t,last=false){
   if(!t||t.status==='incomplete')return t?.issues?.[0]||'Times unavailable';
   return clock(t.depart)+' depart'+(t.start!==null?' · '+clock(t.start)+'–'+clock(t.end)+' suggested activity':'')+' · '+clock(t.arrival)+(last?' home estimate':' overnight arrival estimate')+(t.breaks?' · '+t.breaks+' min driving breaks':'');
  }
- return {walkAllowance,daylight,profile,weather,schedule,clock,time,summary};
+ return {openingOn,walkAllowance,daylight,profile,weather,schedule,clock,time,summary};
 });
