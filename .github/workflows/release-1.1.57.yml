@@ -180,3 +180,5 @@ jobs:
 # Filter by local distance before expensive road-area checks on nationwide accommodation.
 
 # Pin Friday-only preset assertions and test Saturday/Sunday London dates explicitly.
+
+# Retest compact overnight cards and timing selection following rerender.
