@@ -47,3 +47,23 @@ test('optional saved timing survives restore and share; changed-day timing is re
  const y=R.amend(x,'skip',0,{...devon,lat:51.1},{mpg:30,fuel:1.5});A.ok(!y.days[0].timing);A.equal(x.days[0].timing,p.timingNotes[0]);
  delete x.days[0].timing;A.ok(!Object.hasOwn(R.restore(x).days[0],'timing'));
 });
+
+test('published route duration adds a rounded preparation allowance and never truncates long circuits',()=>{
+ const route=(durationMinutes)=>({kind:'route',routeName:'Named route',durationMinutes});
+ A.equal(P.walkAllowance(route([60,75])),105);A.equal(P.walkAllowance(route([20,20])),60);A.equal(P.walkAllowance(route([840,840])),870);
+ for(const r of [null,{},route([90,30]),route([0,30]),route([30,null]),{...route([30,30]),kind:'destination'},{...route([30,30]),routeName:null}])A.equal(P.walkAllowance(r),null);
+});
+test('next-day departure respects overnight checkout without moving an ordinary departure later',()=>{
+ const early=P.schedule({...winter,previousOvernight:{leave:'08:00'}});A.equal(early.depart,480);A.equal(early.leaveBy,480);
+ A.equal(P.schedule({...winter,previousOvernight:{leave:'11:00'}}).depart,540);
+ A.equal(P.schedule({...winter,previousOvernight:{leave:'unknown'}}).depart,540);
+ A.equal(P.schedule({...winter,previousOvernight:{leave:'07:15'},previousArrival:1440+435}).status,'adjust');
+ A.equal(P.schedule({...winter,previousOvernight:{leave:'07:15'},previousArrival:1440+434}).issues.some(s=>s.includes('overlaps')),false);
+ const first=P.schedule({...winter,evening:true,departureTime:'18:00',previousOvernight:{leave:'08:00'},activity:null});A.equal(first.depart,1080);
+});
+test('all seven new source-backed route records have valid durations and stable identities',()=>{
+ const data=require('../activity-details.json'),ids=['d20','d22','d50','d52','d65','d70','d110'];
+ A.equal(data.records.length,2305);A.equal(data.records.filter(r=>r.durationMinutes).length,12);
+ for(const id of ids){const r=data.records.find(x=>x.id===id);A.ok(r.routeName);A.equal(r.kind,'route');A.ok(r.guide.startsWith('https://'));A.equal(r.reviewed,'2026-12-06');A.ok(P.walkAllowance(r)>=30&&P.walkAllowance(r)<=480);}
+ A.equal(P.walkAllowance(data.records.find(x=>x.id==='d70')),150);A.equal(P.walkAllowance(data.records.find(x=>x.id==='d44')),870);
+});
