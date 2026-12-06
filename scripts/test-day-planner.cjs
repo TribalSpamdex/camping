@@ -63,7 +63,7 @@ test('next-day departure respects overnight checkout without moving an ordinary 
 });
 test('all seven new source-backed route records have valid durations and stable identities',()=>{
  const data=require('../activity-details.json'),ids=['d20','d22','d50','d52','d65','d70','d110'];
- A.equal(data.records.length,2305);A.equal(data.records.filter(r=>r.durationMinutes).length,12);
+ A.equal(data.records.length,2305);A.equal(data.records.filter(r=>r.durationMinutes).length,17);
  for(const id of ids){const r=data.records.find(x=>x.id===id);A.ok(r.routeName);A.equal(r.kind,'route');A.ok(r.guide.startsWith('https://'));A.equal(r.reviewed,'2026-12-06');A.ok(P.walkAllowance(r)>=30&&P.walkAllowance(r)<=480);}
  A.equal(P.walkAllowance(data.records.find(x=>x.id==='d70')),150);A.equal(P.walkAllowance(data.records.find(x=>x.id==='d44')),870);
 });
