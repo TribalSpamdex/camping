@@ -182,3 +182,5 @@ jobs:
 # Pin Friday-only preset assertions and test Saturday/Sunday London dates explicitly.
 
 # Retest compact overnight cards and timing selection following rerender.
+
+# Re-run every release gate after verifying hidden timing details and visible daily driving in the compact itinerary browser regression.
