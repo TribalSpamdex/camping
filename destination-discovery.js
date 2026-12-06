@@ -60,10 +60,11 @@
  function distanceGroup(mi,f){const d=distanceIntent(f);return d.target!==null&&mi<d.min?1:0;}
  function distanceScore(mi,f){const d=distanceIntent(f);return d.target===null?-mi*.12:-Math.abs(d.target-mi)*.4;}
  // A touring journey must leave the departure area and fit the entire loop.
+ function reachMinimum(f){return f.journeySchema===1&&f.distanceMode!=='upto'?Math.max(0,Number(f.maxDistance)||0)*.25:0;}
  function tripMatch(p,d,home,f,E){
   if(f.journeySchema!==1)return true;
   const total=+f.maxDistance,reach=E.road(home,d);
-  return (!p.plan.length||!p.plan[0].stop||firstNightFits(home,d,p.plan[0].stop,f,E))&&Number.isFinite(p.mi)&&p.mi>=total*.75&&p.mi<=total+.001&&reach>=total*.25&&p.dayMinutes.every((m,i)=>{const first=i===0&&p.plan.length,window=(first?22-timeHours(f.departureTime):i===p.dayMinutes.length-1?timeHours(f.returnTime)-9-3:10)*60,limit=first?+f.fridayMax/43*60:+f.drivingHours*60,breaks=Math.floor(Math.max(0,m-1)/120)*15;return m<=limit+.01&&m+breaks<=window+.01;});
+  return (!p.plan.length||!p.plan[0].stop||firstNightFits(home,d,p.plan[0].stop,f,E))&&Number.isFinite(p.mi)&&p.mi>0&&(f.distanceMode==='upto'||p.mi>=total*.75)&&p.mi<=total+.001&&reach>=reachMinimum(f)&&p.dayMinutes.every((m,i)=>{const first=i===0&&p.plan.length,window=(first?22-timeHours(f.departureTime):i===p.dayMinutes.length-1?timeHours(f.returnTime)-9-3:10)*60,limit=first?+f.fridayMax/43*60:+f.drivingHours*60,breaks=Math.floor(Math.max(0,m-1)/120)*15;return m<=limit+.01&&m+breaks<=window+.01;});
  }
  function timeHours(s){const m=/^(\d{2}):(\d{2})$/.exec(s||'');return m?+m[1]+ +m[2]/60:18;}
  function firstNightWindow(home,d,f,E){
@@ -82,12 +83,13 @@
   const base=E.road(home,d),turn=Math.max(1,Math.floor((days-1)/2)),used=new Set([d.id]),out=[],evening=firstNightWindow(home,d,f,E);
   const interests=new Set(Array.isArray(f.interests)?f.interests:[]),query=String(f.query||'').toLowerCase();
   const points=catalogue.filter(x=>x.id!==d.id).map(x=>({x,h:E.road(home,x),t:E.road(x,d)})).filter(r=>r.h+r.t<=base*1.12+10&&r.h<=base+2&&(!E.distance||E.distance(r.x,d)>=.35));
-  const pick=(want,last=false,first=false,returning=false,remainingDays=0)=>{
+  const pick=(want,last=false,first=false,returning=false,remainingDays=0,dayIndex=0)=>{
    const previous=out.at(-1),previousH=previous?E.road(home,previous):0,drive=Math.max(1,Number(f.drivingHours)||6)*43;
    const list=[];
-   for(const r of points){const x=r.x;if(used.has(x.id)||out.some(y=>E.distance?E.distance(x,y)<.35:x.id===y.id))continue;
+   for(const r of points){const x=r.x;if(used.has(x.id)||out.some(y=>E.distance?E.distance(x,y)<.35:x.id===y.id)||(!first&&typeof f.activityAllowed==='function'&&!f.activityAllowed(x,dayIndex)))continue;
     if(first&&!firstNightFits(home,d,x,f,E)||last&&r.h>want+15)continue;
     if(!last&&returning&&r.h>remainingDays*drive+.001)continue;
+    if(!first&&!returning&&r.t>(turn-dayIndex)*drive+.001)continue;
     if(previous&&(returning?r.h>previousH+2:r.h<previousH-2))continue;
     const leg=previous?E.road(previous,x):r.h;if(!first&&(leg+(last?r.h:0)>drive+.001))continue;
     const tags=String(x.tags||'').split(/\s+/),affinity=Math.min(12,tags.reduce((n,t)=>n+(query.includes(t)&&t.length>3?6:interests.has(t)?2:0),0));
@@ -100,7 +102,7 @@
   for(let i=0;i<days;i++){
    if(i===turn){out.push(d);continue;}
    const want=i===0?evening.target:i<turn?evening.target+(base-evening.target)*i/turn:base*(days-i)/(days-turn);
-   out.push(pick(i===days-1?Math.min(40,base*.2):want,i===days-1,i===0,i>turn,days-1-i));
+   out.push(pick(i===days-1?Math.min(40,base*.2):want,i===days-1,i===0,i>turn,days-1-i,i));
   }
   return out;
  }
@@ -110,5 +112,5 @@
   const mode=['up to','within','under'].includes(m[1])?'upto':'around';
   f.maxDistance=amount;f.distanceMode=mode;f.distanceBasis='trip';f.journeySchema=1;f.drivingHours=Number(f.drivingHours)||6;if(['within','up to','under'].includes(m[1])&&!/trip|journey/.test(q)){f.journeySchema=0;f.distanceBasis='oneway';}return f;
  }
- return {index,routeTargets,ranked,normal,distanceIntent,distanceGroup,distanceScore,parseDistance,tripMatch,tourActivities,firstNightWindow,firstNightFits};
+ return {reachMinimum,index,routeTargets,ranked,normal,distanceIntent,distanceGroup,distanceScore,parseDistance,tripMatch,tourActivities,firstNightWindow,firstNightFits};
 });
