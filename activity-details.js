@@ -13,6 +13,7 @@
    (r.routeName?'<p><strong>'+esc(r.routeName)+'</strong></p><p class="small muted">One route option for this destination; your planned visit time is separate.</p>':'<p class="small muted">Destination guide — choose a specific walk before relying on a distance or grade.</p>')+
    '<p class="small">'+esc(length)+' · '+esc(time)+(r.grade?' · '+esc(r.grade):'')+'</p>'+
    (r.note?'<p class="small">'+esc(r.note)+'</p>':'')+
+   (r.opening?'<p class="small muted">'+esc(r.opening.scope)+' · '+esc(r.opening.note)+' <a href="'+esc(safeURL(r.opening.source))+'" target="_blank" rel="noopener noreferrer">Opening hours source</a></p>':'')+
    '<p class="small muted">'+esc(access?access.name+' · '+access.notes:'Trail entrance, campervan parking, opening hours and charges: check the guide. Destination coordinates are an area reference.')+'</p>'+
    (guide?'<a class="btn smallbtn outline" href="'+esc(guide)+'" target="_blank" rel="noopener noreferrer">'+(r.mapReported?'Mapped location':'Official guide')+'</a>':'')+
    '<p class="small muted">'+(r.mapReported?'© OpenStreetMap contributors · ODbL · source snapshot 29 Nov 2026. Access and trail conditions unverified.':'Reference checked '+esc(r.reviewed)+'. Check current access before travelling.')+' '+(access?.overnight==='prohibited'?'No overnight parking at this activity car park.':'A day visit does not establish overnight permission.')+'</p></details>';
