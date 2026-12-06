@@ -80,7 +80,26 @@
       "routeName": null,
       "reviewed": "2026-12-04",
       "landArea": "gb",
-      "country": "England"
+      "country": "England",
+      "opening": {
+        "source": "https://www.clovelly.co.uk/tickets/",
+        "reviewed": "2026-12-06",
+        "scope": "Village admission",
+        "from": "2026-12-06",
+        "until": "2027-02-28",
+        "windows": [
+          {
+            "from": "2026-12-06",
+            "until": "2027-02-28",
+            "open": "10:00",
+            "close": "16:00"
+          }
+        ],
+        "closedDates": [
+          "2026-12-25"
+        ],
+        "note": "Published winter times can vary; independent shops have their own hours."
+      }
     },
     {
       "id": "d5",
@@ -101,16 +120,37 @@
       "id": "d6",
       "name": "Lydford Gorge",
       "county": "Devon",
-      "guide": "https://www.nationaltrust.org.uk/visit/devon/lydford-gorge",
-      "guideTitle": "Lydford Gorge | Devon | National Trust",
-      "kind": "destination",
-      "distanceKm": null,
-      "durationMinutes": null,
-      "grade": null,
-      "routeName": null,
-      "reviewed": "2026-12-04",
+      "guide": "https://www.nationaltrust.org.uk/visit/devon/lydford-gorge/lydford-gorge-waterfall-trail",
+      "guideTitle": "Whitelady Waterfall circular",
+      "kind": "route",
+      "distanceKm": 2.8,
+      "durationMinutes": [
+        60,
+        60
+      ],
+      "grade": "Moderate",
+      "routeName": "Whitelady Waterfall circular",
+      "reviewed": "2026-12-06",
       "landArea": "gb",
-      "country": "England"
+      "country": "England",
+      "note": "Starts at the Waterfall entrance, not Devil’s Cauldron. Steep rocky paths; winter access limited to the waterfall and railway paths.",
+      "opening": {
+        "source": "https://www.nationaltrust.org.uk/visit/devon/lydford-gorge",
+        "reviewed": "2026-12-06",
+        "scope": "Waterfall trail",
+        "from": "2026-12-06",
+        "until": "2026-12-06",
+        "windows": [
+          {
+            "from": "2026-12-06",
+            "until": "2026-12-06",
+            "open": "10:00",
+            "close": "15:00"
+          }
+        ],
+        "closedDates": [],
+        "note": "The published daily timetable applies only to 6 December. Devil’s Cauldron and linking trails are closed for winter maintenance until planned reopening 15 March 2027."
+      }
     },
     {
       "id": "d7",
@@ -147,30 +187,38 @@
       "name": "Beer",
       "county": "Devon",
       "guide": "https://www.nationaltrust.org.uk/visit/devon/branscombe/branscombe-to-beer-coastal-walk",
-      "guideTitle": "Branscombe to Beer coastal walk | Devon | National Trust",
-      "kind": "destination",
-      "distanceKm": null,
-      "durationMinutes": null,
-      "grade": null,
-      "routeName": null,
-      "reviewed": "2026-12-04",
+      "guideTitle": "Branscombe to Beer coastal circular",
+      "kind": "route",
+      "distanceKm": 9.6,
+      "durationMinutes": [
+        180,
+        180
+      ],
+      "grade": "Moderate",
+      "routeName": "Branscombe to Beer coastal circular",
+      "reviewed": "2026-12-06",
       "landArea": "gb",
-      "country": "England"
+      "country": "England",
+      "note": "Starts at Branscombe, rather than Beer seafront; allow for reaching the actual trailhead. Steep coastal climb and uneven paths."
     },
     {
       "id": "d10",
       "name": "Boscastle",
       "county": "Cornwall",
-      "guide": "https://www.nationaltrust.org.uk/visit/cornwall/boscastle",
-      "guideTitle": "Boscastle | Cornwall | National Trust",
-      "kind": "destination",
-      "distanceKm": null,
-      "durationMinutes": null,
-      "grade": null,
-      "routeName": null,
-      "reviewed": "2026-12-04",
+      "guide": "https://www.nationaltrust.org.uk/visit/cornwall/boscastle/boscastle-and-the-valency-valley-walk",
+      "guideTitle": "Boscastle and Valency Valley circular",
+      "kind": "route",
+      "distanceKm": 6.4,
+      "durationMinutes": [
+        150,
+        150
+      ],
+      "grade": "Moderate",
+      "routeName": "Boscastle and Valency Valley circular",
+      "reviewed": "2026-12-06",
       "landArea": "gb",
-      "country": "England"
+      "country": "England",
+      "note": "Starts at Boscastle car park; short steep ascents on coastal and woodland sections."
     },
     {
       "id": "d11",
@@ -477,16 +525,20 @@
       "id": "d30",
       "name": "Aber Falls",
       "county": "Gwynedd",
-      "guide": "https://www.visitwales.com/attraction/nature-or-wildlife/coedydd-aber-national-nature-reserve-aber-falls-535021",
-      "guideTitle": "Coedydd Aber National Nature Reserve (Aber Falls) | VisitWales",
-      "kind": "destination",
-      "distanceKm": null,
-      "durationMinutes": null,
-      "grade": null,
-      "routeName": null,
-      "reviewed": "2026-12-04",
+      "guide": "https://naturalresources.wales/coedyddaber?lang=en",
+      "guideTitle": "Aber Falls out-and-back",
+      "kind": "route",
+      "distanceKm": 3.7,
+      "durationMinutes": [
+        90,
+        90
+      ],
+      "grade": "Easy",
+      "routeName": "Aber Falls out-and-back",
+      "reviewed": "2026-12-06",
       "landArea": "gb",
-      "country": "Wales"
+      "country": "Wales",
+      "note": "Starts at the lower car park. Continuous gradual climb of about 100 m; return along the same route."
     },
     {
       "id": "d31",
@@ -835,15 +887,19 @@
       "name": "Creag Meagaidh",
       "county": "Highland",
       "guide": "https://www.nature.scot/enjoying-outdoors/visit-our-nature-reserves/creag-meagaidh-nnr/creag-meagaidh-nnr-visiting-reserve",
-      "guideTitle": "Creag Meagaidh NNR - Visiting the reserve | NatureScot",
-      "kind": "destination",
-      "distanceKm": null,
-      "durationMinutes": null,
-      "grade": null,
-      "routeName": null,
-      "reviewed": "2026-12-04",
+      "guideTitle": "An Sìdhean circular",
+      "kind": "route",
+      "distanceKm": 1.2,
+      "durationMinutes": [
+        30,
+        30
+      ],
+      "grade": "Easy",
+      "routeName": "An Sìdhean circular",
+      "reviewed": "2026-12-06",
       "landArea": "gb",
-      "country": "Scotland"
+      "country": "Scotland",
+      "note": "Short reserve trail with gentle slopes and no gates or steps; not a mountain summit route."
     },
     {
       "id": "d54",
