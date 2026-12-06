@@ -61,7 +61,7 @@ test('backup selection includes guide price floors across remaining nights',()=>
  A.equal(O.backups(req).length,0);A.equal(O.backups({...req,filters:{...f,accommodationBudget:37}}).length,1);
 });
 test('ten integrated council records have traceable locations and correct non-free prices; mirrors agree',()=>{
- const integrated=review.records.filter(r=>r.status==='integrated-source-backed-price');A.equal(integrated.length,10);A.equal(data.stops.length,216);A.equal(new Set(data.stops.map(r=>r.id)).size,216);
+ const integrated=review.records.filter(r=>r.status==='integrated-source-backed-price');A.equal(integrated.length,10);A.equal(data.stops.length,223);A.equal(new Set(data.stops.map(r=>r.id)).size,223);
  const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync('overnight-verified.js','utf8')+';globalThis.data=ROAM_STOPS',ctx);A.deepEqual(JSON.parse(JSON.stringify(ctx.data)),data);
  for(const r of integrated){const x=data.stops.find(x=>x.id===r.productionId);A.ok(x);A.equal(x.cost,r.tariff.amount);A.equal(x.evidence,'official');A.ok(E.coord(x));A.ok(x.coordinatePrecision);A.ok(x.navigationQuery);A.ok(x.locationSource.startsWith('https://'));A.equal(E.match(x,'free',100),false);}
  for(const r of review.records.filter(r=>r.country==='Scotland')){A.equal(r.tariff.standaloneNightPrice,null);A.equal(r.productionId,undefined);}
