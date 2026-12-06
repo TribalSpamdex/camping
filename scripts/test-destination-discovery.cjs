@@ -19,3 +19,16 @@ let calls=0;assert.deepEqual(D.ranked([1,2,3,4],x=>(calls++,x%2)),[1,3,2,4]);ass
 const start=performance.now(),large=Array.from({length:1000},(_,i)=>({...rows[i%rows.length],id:'large'+i,name:rows[i%rows.length].name+' '+i})),index=D.index(large);let count=0;
 for(let i=0;i<100;i++)count+=large.filter(d=>index.matches(d,'South Wales waterfalls')).length;
 assert.ok(count>0);console.log(JSON.stringify({tests:'destination intent, region, aliases, exact name, bounded routing, stable ranking',syntheticRows:1000,filterPasses:100,elapsedMs:Math.round(performance.now()-start),matched:count}));
+
+ // Long-tour targets must receive bounded road checks even when the catalogue is dense near home.
+ for(const cap of [100,300,1000,1500]){
+  const home={lat:0,lon:0},near=Array.from({length:120},(_,i)=>({id:'near'+i,lat:(i+1)/10000,lon:0,mi:cap*.26+i*.0001})),target=Array.from({length:60},(_,i)=>({id:'target'+i,lat:1+i/10000,lon:0,mi:cap*.4+i*.0001})),far={id:'outside',lat:3,lon:0,mi:cap},stop={id:'overnight',lat:2,lon:0,mi:cap*.1},dist=(a,b)=>b.mi;
+  let calls=0;const priority=x=>(calls++,Math.abs(x.mi-cap*.4));
+  const normal=D.routeTargets(home,[...near,...target,far],[stop],dist,cap*.5);
+  const tour=D.routeTargets(home,[...near,...target,far],[stop],dist,cap*.5,94,priority);
+  assert.equal(normal.points.filter(x=>x.id.startsWith('target')).length,0);
+  assert.equal(tour.points.filter(x=>x.id.startsWith('target')).length,60);
+  assert.equal(tour.points.length,94);assert.ok(tour.points.includes(stop));assert.ok(!tour.points.includes(far));assert.equal(calls,180);assert.equal(tour.eligible,180);
+  const invalid=D.routeTargets(home,[...near,...target],[stop],dist,cap*.5,94,()=>NaN);assert.deepEqual(invalid.points,normal.points);
+ }
+console.log('Four mileage bands: target-prioritised road selection, default proximity order, invalid-score fallback and request cap passed.');
