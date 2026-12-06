@@ -80,7 +80,7 @@
   if(activity&&sun&&end>sun.set-30)issues.push('This activity allowance does not fit before dusk. Choose a nearer or shorter visit.');
   const deadline=last?time(input.returnTime,1200):Math.min(1320,time(overnight?.latestArrival,1320));
   if(arrival>deadline)issues.push(last?'Later than your preferred return time.':deadline<1320?'Later than the site’s published latest arrival time.':'Overnight arrival would be after 22:00.');
-  return {status:issues.length?'adjust':'ready',depart,start,end,arrival,allowance,breaks:rest,daylight:sun,issues,openingStatus:opening.status,leaveBy:leaveBy!==null&&leaveBy<usualDepart?leaveBy:null};
+  return {status:issues.length?'adjust':'ready',depart,start,end,arrival,allowance,breaks:rest,daylight:sun,issues,openingStatus:opening.status,openingConflict:opening.status==='closed'||(opening.status==='published'&&!fit),leaveBy:leaveBy!==null&&leaveBy<usualDepart?leaveBy:null};
  }
  function summary(t,last=false){
   if(!t||t.status==='incomplete')return t?.issues?.[0]||'Times unavailable';
