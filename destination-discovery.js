@@ -64,7 +64,7 @@
  function tripMatch(p,d,home,f,E){
   if(f.journeySchema!==1)return true;
   const total=+f.maxDistance,reach=E.road(home,d);
-  return (!p.plan.length||!p.plan[0].stop||firstNightFits(home,d,p.plan[0].stop,f,E))&&Number.isFinite(p.mi)&&p.mi>0&&(f.distanceMode==='upto'||p.mi>=total*.75)&&p.mi<=total+.001&&reach>=reachMinimum(f)&&p.dayMinutes.every((m,i)=>{const first=i===0&&p.plan.length,window=(first?22-timeHours(f.departureTime):i===p.dayMinutes.length-1?timeHours(f.returnTime)-9-3:10)*60,limit=first?+f.fridayMax/43*60:+f.drivingHours*60,breaks=Math.floor(Math.max(0,m-1)/120)*15;return m<=limit+.01&&m+breaks<=window+.01;});
+  return Number.isFinite(total)&&total>0&&Number.isFinite(reach)&&Array.isArray(p.plan)&&Array.isArray(p.dayMinutes)&&p.dayMinutes.length>0&&(!p.plan.length||!p.plan[0].stop||firstNightFits(home,d,p.plan[0].stop,f,E))&&Number.isFinite(p.mi)&&p.mi>0&&(f.distanceMode==='upto'||p.mi>=total*.75)&&p.mi<=total+.001&&reach>=reachMinimum(f)&&p.dayMinutes.every((m,i)=>{const first=i===0&&p.plan.length,window=(first?22-timeHours(f.departureTime):i===p.dayMinutes.length-1?timeHours(f.returnTime)-9-3:10)*60,limit=first?+f.fridayMax/43*60:+f.drivingHours*60,breaks=Math.floor(Math.max(0,m-1)/120)*15;return Number.isFinite(m)&&m>=0&&m<=limit+.01&&m+breaks<=window+.01;});
  }
  function timeHours(s){const m=/^(\d{2}):(\d{2})$/.exec(s||'');return m?+m[1]+ +m[2]/60:18;}
  function firstNightWindow(home,d,f,E){
