@@ -315,16 +315,20 @@
       "id": "d20",
       "name": "Golden Cap",
       "county": "Dorset",
-      "guide": "https://www.nationaltrust.org.uk/visit/dorset/golden-cap",
-      "guideTitle": "Golden Cap | Dorset | National Trust",
-      "kind": "destination",
-      "distanceKm": null,
-      "durationMinutes": null,
-      "grade": null,
-      "routeName": null,
-      "reviewed": "2026-12-04",
+      "guide": "https://www.nationaltrust.org.uk/visit/dorset/golden-cap/langdon-hill-walk",
+      "guideTitle": "Langdon Hill woodland circular — published route guide",
+      "kind": "route",
+      "distanceKm": 2.24,
+      "durationMinutes": [
+        30,
+        30
+      ],
+      "grade": "Easy",
+      "routeName": "Langdon Hill woodland circular",
+      "reviewed": "2026-12-06",
       "landArea": "gb",
-      "country": "England"
+      "country": "England",
+      "note": "Starts at Langdon Hill car park (SY412930). This woodland circuit has views towards Golden Cap; it is not the summit climb."
     },
     {
       "id": "d21",
@@ -345,16 +349,20 @@
       "id": "d22",
       "name": "Rhossili Bay",
       "county": "Swansea",
-      "guide": "https://www.visitwales.com/attraction/beach/rhossili-bay-beach-557651",
-      "guideTitle": "Rhossili Bay Beach | VisitWales",
-      "kind": "destination",
-      "distanceKm": null,
-      "durationMinutes": null,
-      "grade": null,
-      "routeName": null,
-      "reviewed": "2026-12-04",
+      "guide": "https://www.nationaltrust.org.uk/visit/wales/rhosili-and-south-gower-coast/rhosili-serpents-seascapes-and-shipwrecks-walk",
+      "guideTitle": "Rhosili cliff-top circular — published route guide",
+      "kind": "route",
+      "distanceKm": 1.6,
+      "durationMinutes": [
+        30,
+        30
+      ],
+      "grade": "Easy",
+      "routeName": "Rhosili cliff-top circular",
+      "reviewed": "2026-12-06",
       "landArea": "gb",
-      "country": "Wales"
+      "country": "Wales",
+      "note": "Starts at National Trust Rhosili car park (SS413881). This mainland route does not cross to Worm’s Head; tidal access requires separate checks."
     },
     {
       "id": "d23",
@@ -773,16 +781,20 @@
       "id": "d50",
       "name": "Flanders Moss",
       "county": "Stirling",
-      "guide": "https://www.nature.scot/enjoying-outdoors/visit-our-nature-reserves/flanders-moss-nnr/flanders-moss-nnr-visiting-reserve",
-      "guideTitle": "Flanders Moss NNR - Visiting the reserve | NatureScot",
-      "kind": "destination",
-      "distanceKm": null,
-      "durationMinutes": null,
-      "grade": null,
-      "routeName": null,
-      "reviewed": "2026-12-04",
+      "guide": "https://www.nature.scot/scotlands-top-winter-walks-mind-and-body",
+      "guideTitle": "Reserve boardwalk circular — published route guide",
+      "kind": "route",
+      "distanceKm": 0.8,
+      "durationMinutes": [
+        30,
+        30
+      ],
+      "grade": "Easy",
+      "routeName": "Reserve boardwalk circular",
+      "reviewed": "2026-12-06",
       "landArea": "gb",
-      "country": "Scotland"
+      "country": "Scotland",
+      "note": "NatureScot describes a half-mile circular walk from the reserve car park. Stay on the boardwalk; bog depth can be substantial."
     },
     {
       "id": "d51",
@@ -803,16 +815,20 @@
       "id": "d52",
       "name": "Knockan Crag",
       "county": "Highland",
-      "guide": "https://www.nature.scot/enjoying-outdoors/visit-our-nature-reserves/knockan-crag-nnr/knockan-crag-nnr-visiting-reserve",
-      "guideTitle": "Knockan Crag NNR - Visiting the reserve | NatureScot",
-      "kind": "destination",
+      "guide": "https://www.nature.scot/doc/knockan-crag-nnr-visiting-reserve-leaflet",
+      "guideTitle": "Crag Top Trail — published route guide",
+      "kind": "route",
       "distanceKm": null,
-      "durationMinutes": null,
+      "durationMinutes": [
+        60,
+        60
+      ],
       "grade": null,
-      "routeName": null,
-      "reviewed": "2026-12-04",
+      "routeName": "Crag Top Trail",
+      "reviewed": "2026-12-06",
       "landArea": "gb",
-      "country": "Scotland"
+      "country": "Scotland",
+      "note": "Circular trail starting from the Rock Room, with steep sections. The source gives about one hour; distance not confirmed."
     },
     {
       "id": "d53",
@@ -998,16 +1014,20 @@
       "id": "d65",
       "name": "Heddon Valley",
       "county": "Devon",
-      "guide": "https://www.nationaltrust.org.uk/visit/devon/heddon-valley",
-      "guideTitle": "Heddon Valley | Devon | National Trust",
-      "kind": "destination",
-      "distanceKm": null,
-      "durationMinutes": null,
-      "grade": null,
-      "routeName": null,
-      "reviewed": "2026-12-04",
+      "guide": "https://www.nationaltrust.org.uk/visit/devon/heddon-valley/heddons-mouth-circular-walk?origin=search",
+      "guideTitle": "Heddon's Mouth circular — published route guide",
+      "kind": "route",
+      "distanceKm": 3.2,
+      "durationMinutes": [
+        60,
+        60
+      ],
+      "grade": "Easy",
+      "routeName": "Heddon's Mouth circular",
+      "reviewed": "2026-12-06",
       "landArea": "gb",
-      "country": "England"
+      "country": "England",
+      "note": "Start near the National Trust shop (SS655480). Follows the valley towards the coast; check current access and tide conditions near the beach."
     },
     {
       "id": "d66",
@@ -1074,15 +1094,19 @@
       "name": "Dinas Rock",
       "county": "Powys",
       "guide": "https://naturalresources.wales/days-out/places-to-visit/south-east-wales/dinas-rock/?lang=en",
-      "guideTitle": "Natural Resources Wales / Dinas Rock, near Neath",
-      "kind": "destination",
-      "distanceKm": null,
-      "durationMinutes": null,
-      "grade": null,
-      "routeName": null,
-      "reviewed": "2026-12-04",
+      "guideTitle": "Sgwd yr Eira out-and-back — published route guide",
+      "kind": "route",
+      "distanceKm": 6.3,
+      "durationMinutes": [
+        120,
+        120
+      ],
+      "grade": "Strenuous",
+      "routeName": "Sgwd yr Eira out-and-back",
+      "reviewed": "2026-12-06",
       "landArea": "gb",
-      "country": "Wales"
+      "country": "Wales",
+      "note": "Starts at Dinas Rock car park. Follow the signed trail and take care on wet rock and steep steps; do not enter the water."
     },
     {
       "id": "d71",
@@ -1678,16 +1702,20 @@
       "id": "d110",
       "name": "Coed y Brenin",
       "county": "Gwynedd",
-      "guide": "https://naturalresources.wales/coedybreninvisitorcentre?lang=en",
-      "guideTitle": "Natural Resources Wales / Coed y Brenin Visitor Centre, near Dolgellau",
-      "kind": "destination",
-      "distanceKm": null,
-      "durationMinutes": null,
-      "grade": null,
-      "routeName": null,
-      "reviewed": "2026-12-04",
+      "guide": "https://www.naturalresources.wales/days-out/places-to-visit/north-west-wales/coed-y-brenin-visitor-centre/?lang=en",
+      "guideTitle": "Afon Eden out-and-back — published route guide",
+      "kind": "route",
+      "distanceKm": 1.7,
+      "durationMinutes": [
+        45,
+        45
+      ],
+      "grade": "Accessible",
+      "routeName": "Afon Eden out-and-back",
+      "reviewed": "2026-12-06",
       "landArea": "gb",
-      "country": "Wales"
+      "country": "Wales",
+      "note": "Starts at the visitor centre. The source describes a surfaced trail with no steps or stiles. Check current forestry works and facilities before visiting."
     },
     {
       "id": "d111",
