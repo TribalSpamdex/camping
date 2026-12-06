@@ -5949,6 +5949,36 @@
       "locationSource": "https://www.doogal.co.uk/ShowMap?postcode=SY16+1BE",
       "coordinatePrecision": "Council car park postcode reference, not surveyed entrance",
       "navigationQuery": "Old College car park, Newtown SY16 1BE"
+    },
+    {
+      "id": "verified-kielder-castle",
+      "name": "Kielder Castle motorhome stopover",
+      "lat": 55.233987,
+      "lon": -2.580191,
+      "cost": 15,
+      "kind": "Overnight parking",
+      "evidence": "official",
+      "source": "Forestry England",
+      "website": "https://www.forestryengland.uk/kielder-castle/motorhomes",
+      "permission": "Designated overnight motorhome parking. Self-contained vehicles only, maximum two nights; no fires. Arrive from 17:00; check current rules before departure.",
+      "checked": "2026-12-06",
+      "refreshDays": 90,
+      "availability": "First come, first served; space not guaranteed",
+      "priceBasis": "£15 per vehicle per night",
+      "currency": "GBP",
+      "facilities": [
+        "24-hour toilets"
+      ],
+      "tags": {
+        "toilets": true
+      },
+      "selfContained": true,
+      "maxNights": 2,
+      "arrival": "17:00",
+      "locationSource": "https://www.doogal.co.uk/ShowMap?postcode=NE48+1ER",
+      "coordinatePrecision": "Official postcode reference, not surveyed entrance",
+      "navigationQuery": "Kielder Castle, Kielder NE48 1ER",
+      "sourceLicence": "Independent operator facts; postcode coordinates contain Crown copyright/database right."
     }
   ]
 }
