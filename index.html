@@ -2994,13 +2994,13 @@ function quickParkPanel(){return `<details class="panel" ${quickParkHTML?'open':
   const found=new Map(),add=x=>{if(x&&x.id!==night.stop?.id&&!found.has(x.id))found.set(x.id,x);};
   night.alternatives.forEach(add);
   for(const raw of [...officialRows(),...getPersonal()]){
-   const x=E.pricedStop(raw,dt);if(!E.facilityFits(x,f,dt))continue;if(!E.evidence(x)&&!x.directHost||!E.fits(x.hostTermsUnknown?{...x,conditional:false}:x,state.settings,dt))continue;
+   const x=E.pricedStop(raw,dt);if(!E.facilityFits(x,f,dt)||!E.recentStayFits(x,dt,state.stops))continue;if(!E.evidence(x)&&!x.directHost||!E.fits(x.hostTermsUnknown?{...x,conditional:false}:x,state.settings,dt))continue;
    const near=E.road(target,x),to=E.road(origin,x),detour=Math.max(0,to+E.road(x,target)-base);
    if(first&&to>limit+.001)continue;
    if(!E.overnightPosition(base,to,near,limit,radius,first))continue;
    add(x);
   }
-  for(const mode of ['free','campsite','any'])E.discover(candidates(),origin,target,dt,mode,f,state.settings,{first,limit:18}).map(x=>E.pricedStop(x,dt)).forEach(add);
+  for(const mode of ['free','campsite','any'])E.discover(candidates(),origin,target,dt,mode,f,{...state.settings,recentStays:state.stops},{first,limit:18}).map(x=>E.pricedStop(x,dt)).forEach(add);
   const all=[...found.values()].sort((a,b)=>Number(E.evidence(b))-Number(E.evidence(a))||E.road(target,a)-E.road(target,b));
   const ids=new Set(night.alternatives.map(x=>x.id)),backups=nightBackupRows(d,f,night,i),result={free:[],hosts:[],campsites:[],other:[],backups};
   for(const x of all){
@@ -3016,7 +3016,7 @@ function quickParkPanel(){return `<details class="panel" ${quickParkHTML?'open':
   const d=findDest(id);if(!d)return;const f=filters(),n=planFor(d).plan.find(x=>x.date===dt);if(!n)return;
   const i=dates(f).indexOf(dt),all=Object.values(nightChoiceRows(d,f,n,i)).flat(),x=all.find(x=>x.id===stopId);if(!x){flash('That stop changed during refresh. Reopen this night and choose again.');return;}
   const cap=E.price(f.nightly)??25,verified=E.evidence(x)&&E.fits(x,state.settings,dt)&&E.match(x,n.mode,cap),provisional=E.draftEligible(x,state.settings,dt,n.mode,cap,true);
-  if(!verified&&(!provisional||f.strictBudget))return;
+  if(!E.recentStayFits(x,dt,state.stops)||!verified&&(!provisional||f.strictBudget))return;
   const minFilled=planFor(d).plan.filter(n=>n.stop).length,old=structuredClone(state.overnightSelections),oldDraft=draftTrip,key=id+'|'+dt;
   // Changing one night must not silently move another night's chosen location.
   for(const sibling of planFor(d).plan)if(sibling.date!==dt&&sibling.stop&&!state.overnightSelections[id+'|'+sibling.date])state.overnightSelections[id+'|'+sibling.date]={id:sibling.stop.id,provisional:!E.evidence(sibling.stop),pinned:true};
@@ -3126,8 +3126,8 @@ function quickParkPanel(){return `<details class="panel" ${quickParkHTML?'open':
    const known=E.evidence(x)&&E.fits(x,state.settings,dt);
    const label=x.hostTermsUnknown?'Confirm current terms before use':x.directHost&&x.requiredPurchase?'Operator permits overnight guests; meal cost unknown':x.directHost?'Operator permits overnight stays; check availability and price':known?'Check availability':x.kind==='Campsite'?'Paid · confirm price and availability':'Permission/price not confirmed';
    const occupied=planFor(d).plan.find(n=>n.date!==dt&&n.stop&&E.distance(n.stop,x)<.1);
-   const reason=occupied?'Already used on '+fmtDate(occupied.date):f.strictBudget&&!verified?'Strict budget requires confirmed permission and known costs':night.mode==='free'&&(x.requiredPurchase||E.nightCharge(x)>0)?'Purchase or payment needed: this night is set to free':E.nightCharge(x)>cap?'Above this night’s price limit':'Does not meet this night’s accommodation rules';
-   const action=E.facilityFits(x,f,dt)&&!occupied&&touringNightFits(d,f,dt,x)&&(verified||provisional&&!f.strictBudget)?btn(verified?'Use this stop':'Use in draft',"roamPickNight('"+d.id+"','"+dt+"',"+esc(JSON.stringify(x.id))+")",'smallbtn outline'):'<p class="small muted">'+esc(reason)+'.</p>';
+   const reason=occupied?'Already used on '+fmtDate(occupied.date):f.strictBudget&&!verified?'Strict budget requires confirmed permission and known costs':night.mode==='free'&&(x.requiredPurchase||E.nightCharge(x)>0)?'Purchase or payment needed: this night is set to free':!E.recentStayFits(x,dt,state.stops)?'Within this stop’s no-return period':E.minimumNightCharge(x)>cap?'Above this night’s price limit':'Does not meet this night’s accommodation rules';
+   const action=E.facilityFits(x,f,dt)&&E.recentStayFits(x,dt,state.stops)&&!occupied&&touringNightFits(d,f,dt,x)&&(verified||provisional&&!f.strictBudget)?btn(verified?'Use this stop':'Use in draft',"roamPickNight('"+d.id+"','"+dt+"',"+esc(JSON.stringify(x.id))+")",'smallbtn outline'):'<p class="small muted">'+esc(reason)+'.</p>';
    return '<div class="item night-choice"><strong>'+esc(x.name)+'</strong><p class="small">'+esc(priceLabel(x))+' · '+esc(x.kind||'Overnight stop')+'</p>'+(x.guide?'<details><summary>Tariff details</summary><p class="small muted">'+esc(x.guide.basis)+' Checked '+esc(x.guide.checked)+'.</p></details>':'')+'<p class="small muted">'+esc(label)+' · ~'+Math.round(E.road(i===0?home():d,x))+' mi '+(i===0?'from departure':'from destination')+'</p><div class="actions night-actions">'+action+logStayAction(d,dt,x)+confirmFreeAction(d,dt,x)+link('https://www.openstreetmap.org/?mlat='+x.lat+'&mlon='+x.lon+'#map=17/'+x.lat+'/'+x.lon,'Map')+(safeUrl(x.guide?.source||x.website)?link(x.guide?.source||x.website,x.kind==='Campsite'?'Check price':'Source'):x.kind==='Campsite'?link('https://www.google.com/search?q='+encodeURIComponent(x.name+' campsite tariff '+dt),'Find tariff'):'')+'</div></div>';
   };
   const directoryMatches=E.directoryMatches(directory,d,all,12),freeDir=directoryMatches.filter(x=>x.freeHint),otherDir=directoryMatches.filter(x=>!x.freeHint);
