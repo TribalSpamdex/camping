@@ -41,11 +41,14 @@
  }
  // Provider requests are bounded; unselected destinations remain eligible
  // for geographic-estimate planning. Straight-line distance is a lower bound.
- function routeTargets(home,destinations,stops,distance,limit,maxPoints=94){
+ function routeTargets(home,destinations,stops,distance,limit,maxPoints=94,preferredScore=null){
   const order=items=>items.map(d=>({d,mi:distance(home,d)})).filter(x=>Number.isFinite(x.mi)&&x.mi<=limit+.5).sort((a,b)=>a.mi-b.mi||String(a.d.id).localeCompare(String(b.d.id)));
   const eligible=order(destinations),stopList=order(stops),budget=Math.min(12,Math.floor(maxPoints/5),stopList.length),seen=new Set(),points=[],destIds=new Set(eligible.map(x=>x.d.id));
   function add(p){const key=Number(p.lat).toFixed(4)+','+Number(p.lon).toFixed(4);if(points.length>=maxPoints||seen.has(key))return;seen.add(key);points.push(p);}
-  eligible.slice(0,maxPoints-budget).forEach(x=>add(x.d));stopList.slice(0,budget).forEach(x=>add(x.d));eligible.forEach(x=>add(x.d));
+  // Touring targets should get the scarce road checks, not just nearby places.
+  // Compute priority once per eligible point and retain distance order for ties.
+  const ordered=typeof preferredScore==='function'?eligible.map((x,i)=>{const score=preferredScore(x.d);return {...x,i,score:Number.isFinite(score)?score:Infinity};}).sort((a,b)=>(a.score-b.score)||a.i-b.i):eligible;
+  ordered.slice(0,maxPoints-budget).forEach(x=>add(x.d));stopList.slice(0,budget).forEach(x=>add(x.d));ordered.forEach(x=>add(x.d));
   return {points,eligible:eligible.length,selectedDestinations:points.filter(p=>destIds.has(p.id)).length};
  }
  function ranked(items,score){return items.map((item,i)=>({item,i,score:score(item)})).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.item);}
