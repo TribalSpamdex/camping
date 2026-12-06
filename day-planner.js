@@ -43,12 +43,18 @@
   if(w.temp<=2)reasons.push('Cold; ice may affect paths');
   return {score:Math.round(Math.max(0,Math.min(100,100-penalty))),reasons,kind:a.kind};
  }
+ // A published walk is a choice, not an assumed route. Include a 30-minute
+ // allowance for parking, preparation and ordinary pauses. Do not truncate long walks.
+ function walkAllowance(record){const d=record?.durationMinutes;if(record?.kind!=='route'||!record.routeName||!Array.isArray(d)||d.length!==2||!d.every(n=>Number.isFinite(n)&&n>0)||d[1]<d[0])return null;return Math.max(30,Math.ceil((d[1]+30)/15)*15);}
  const breaks=m=>Math.floor(Math.max(0,m-1)/120)*15;
  function schedule(input){
   const {date,activity,overnight,last,evening}=input;
   const before=input.before,after=input.after;
   if(!validDate(date)||![before,after].every(x=>Number.isFinite(x)&&x>=0)||input.complete===false)return {status:'incomplete',issues:['Resolve the overnight locations to calculate times.']};
-  const depart=evening?time(input.departureTime,1080):540;
+  const usualDepart=evening?time(input.departureTime,1080):540;
+  // Check-out limits apply to the following morning, not the arrival evening.
+  const leaveBy=evening?null:time(input.previousOvernight?.leave,null);
+  const depart=leaveBy===null?usualDepart:Math.min(usualDepart,leaveBy);
   const total=before+after,rest=breaks(total),beforeRest=breaks(before),afterRest=rest-beforeRest;
   const requested=input.activityMinutes;
   const sun=activity?daylight(date,activity):null,allowance=activity?(Number.isFinite(requested)&&requested>=30&&requested<=480?requested:profile(activity).minutes):0;
@@ -57,15 +63,16 @@
   const driveEnd=(end??depart+before+beforeRest)+after+afterRest;
   const arrival=Math.max(driveEnd,last?0:time(overnight?.arrival,0));
   const issues=[];
+  if(Number.isFinite(input.previousArrival)&&input.previousArrival>=1440+depart)issues.push('Previous overnight arrival overlaps this morning’s departure. Adjust the previous day.');
   if(activity&&!sun)issues.push('Daylight could not be calculated.');
   if(activity&&sun&&end>sun.set-30)issues.push('This activity allowance does not fit before dusk. Choose a nearer or shorter visit.');
   const deadline=last?time(input.returnTime,1200):Math.min(1320,time(overnight?.latestArrival,1320));
   if(arrival>deadline)issues.push(last?'Later than your preferred return time.':deadline<1320?'Later than the site’s published latest arrival time.':'Overnight arrival would be after 22:00.');
-  return {status:issues.length?'adjust':'ready',depart,start,end,arrival,allowance,breaks:rest,daylight:sun,issues};
+  return {status:issues.length?'adjust':'ready',depart,start,end,arrival,allowance,breaks:rest,daylight:sun,issues,leaveBy:leaveBy!==null&&leaveBy<usualDepart?leaveBy:null};
  }
  function summary(t,last=false){
   if(!t||t.status==='incomplete')return t?.issues?.[0]||'Times unavailable';
   return clock(t.depart)+' depart'+(t.start!==null?' · '+clock(t.start)+'–'+clock(t.end)+' suggested activity':'')+' · '+clock(t.arrival)+(last?' home estimate':' overnight arrival estimate')+(t.breaks?' · '+t.breaks+' min driving breaks':'');
  }
- return {daylight,profile,weather,schedule,clock,time,summary};
+ return {walkAllowance,daylight,profile,weather,schedule,clock,time,summary};
 });
