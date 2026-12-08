@@ -350,5 +350,45 @@
     "website": "https://park4night.com/en/place/152641",
     "reason": "Reported overnight restriction",
     "checked": "2026-12-08"
+  },
+  {
+    "lat": 56.0855,
+    "lon": -5.4753,
+    "name": "Lochgilphead (PA31 8QE)",
+    "website": "https://park4night.com/en/place/294096",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 55.5487,
+    "lon": -2.0192,
+    "name": "Wooler · 5A Ryecroft Way (NE71 6EB)",
+    "website": "https://park4night.com/en/place/506288",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 52.2457,
+    "lon": -3.9167,
+    "name": "Tregaron · B4343 (SY25 6JF)",
+    "website": "https://park4night.com/en/place/141258",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 51.4843,
+    "lon": -3.6091,
+    "name": "Bridgend · Merthyrmawr Road (CF32 0LS)",
+    "website": "https://park4night.com/en/place/239331",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 56.4197,
+    "lon": -5.4707,
+    "name": "Oban · 56 Dalriach Road (PA34 5JE)",
+    "website": "https://park4night.com/en/place/348269",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
   }
 ]

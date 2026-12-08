@@ -2,6 +2,8 @@
 
 Public application: https://tribalspamdex.github.io/camping/
 
+Version 1.1.65 adds 34 traveller-reported free overnight stops, five reported restrictions and six advance-booked Tiree croft sites with a 2026 tariff of £15. Across 2,305 destinations, 2,065 now have a free option within 30 estimated road miles and 1,566 have three, including traveller reports.
+
 Version 1.1.64 adds 36 traveller reports and 21 designated Hebridean stops. Seven West Harris Trust sites have an optional £10 donation. North Harris and Vatersay sites with unresolved tariffs stay outside free-only results. On 8 December, 2,004 destinations had at least one free option within 30 estimated road miles and 1,402 had three, including reports.
 
 Version 1.1.63 adds 34 traveller-reported free overnight stops. In the 8 December audit, 1,194 of 2,305 destinations had three distinct free options within 30 estimated road miles when reports were included, up from 988. The audit uses a self-contained 2.8 m high, 3.4 tonne van. Three further locations have reported restrictions and are excluded.
