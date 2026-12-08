@@ -61,9 +61,17 @@ test('backup selection includes guide price floors across remaining nights',()=>
  A.equal(O.backups(req).length,0);A.equal(O.backups({...req,filters:{...f,accommodationBudget:37}}).length,1);
 });
 test('ten integrated council records have traceable locations and correct non-free prices; mirrors agree',()=>{
- const integrated=review.records.filter(r=>r.status==='integrated-source-backed-price');A.equal(integrated.length,10);A.equal(data.stops.length,223);A.equal(new Set(data.stops.map(r=>r.id)).size,223);
+ const integrated=review.records.filter(r=>r.status==='integrated-source-backed-price');A.equal(integrated.length,10);A.equal(data.stops.length,224);A.equal(new Set(data.stops.map(r=>r.id)).size,224);
  const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync('overnight-verified.js','utf8')+';globalThis.data=ROAM_STOPS',ctx);A.deepEqual(JSON.parse(JSON.stringify(ctx.data)),data);
  for(const r of integrated){const x=data.stops.find(x=>x.id===r.productionId);A.ok(x);A.equal(x.cost,r.tariff.amount);A.equal(x.evidence,'official');A.ok(E.coord(x));A.ok(x.coordinatePrecision);A.ok(x.navigationQuery);A.ok(x.locationSource.startsWith('https://'));A.equal(E.match(x,'free',100),false);}
  for(const r of review.records.filter(r=>r.country==='Scotland')){A.equal(r.tariff.standaloneNightPrice,null);A.equal(r.productionId,undefined);}
  const fylde=data.stops.find(r=>r.id==='review-fylde-st-pauls');A.equal(E.fits(fylde,settings,date),false);A.equal(E.fits(fylde,{...settings,length:5},date),true);A.equal(fylde.noReturnHours,96);
+});
+
+test('Portrush council bays charge by the hour and have no published overnight total',()=>{
+ const x=data.stops.find(r=>r.id==='official-portrush-sandhill');
+ A.equal(E.nightCharge(x),null);A.equal(x.tags.fee,'yes');A.equal(x.capacity,10);
+ A.equal(E.draftEligible(x,settings,date,'free',0,true),false);
+ A.equal(E.draftEligible(x,settings,date,'any',25,true),true);
+ A.equal(E.budget(50,[{stop:x}],settings,f).unknown.includes('1 overnight cost(s)'),true);
 });

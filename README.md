@@ -2,7 +2,9 @@
 
 Public application: https://tribalspamdex.github.io/camping/
 
-Version 1.1.48 adds local UK daylight estimates, editable activity allowances and weather comparisons for nearby activities. Timing conflicts remain visible; changing an activity checks daylight, return time, route limits, budget and retained overnight choices. Weather fit is a planning heuristic using current daily forecasts, not a safety rating or opening-hours check. New saved/offline itineraries retain their timing summaries; existing saved journeys are unchanged.
+Version 1.1.60 improves trip discovery, offline startup and recovery. Search understands separate mileage and money limits. Best Weather ranks eligible trips by forecast, Surprise Me varies each new search, and Pick 10 More continues through the catalogue. A current journey shows links to today’s activity, overnight and return when applicable. The Home Screen app uses the existing ROAM address and local data.
+
+The [release audit](docs/RELEASE_1.1.60.md) lists the changes, regression coverage and remaining field checks.
 
 The touring planner measures whole-trip mileage including return and supports Skip, Head home now and Undo. Overnight records retain their source and price status; possible park-ups do not become confirmed free stays.
 

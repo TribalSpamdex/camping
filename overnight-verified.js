@@ -1,6 +1,6 @@
 const ROAM_STOPS={
   "schema": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "stops": [
     {
       "id": "verified-riverbank",
@@ -5979,6 +5979,35 @@ const ROAM_STOPS={
       "coordinatePrecision": "Official postcode reference, not surveyed entrance",
       "navigationQuery": "Kielder Castle, Kielder NE48 1ER",
       "sourceLicence": "Independent operator facts; postcode coordinates contain Crown copyright/database right."
+    },
+    {
+      "id": "official-portrush-sandhill",
+      "name": "Sandhill Drive Motorhome Park, Portrush",
+      "lat": 55.20161,
+      "lon": -6.65199,
+      "kind": "Overnight parking",
+      "cost": null,
+      "evidence": "official",
+      "source": "Causeway Coast and Glens Borough Council",
+      "website": "https://causewaycoastandglens.gov.uk/see-do/caravan-parks/sandhill-drive-motorhome-park",
+      "permission": "Use the designated motorhome bays. Day and overnight parking are charged by the hour.",
+      "priceBasis": "Hourly charge on site. The council page does not quote the hourly amount.",
+      "capacity": 10,
+      "directHost": true,
+      "overnightPermission": true,
+      "checked": "2026-12-08",
+      "refreshDays": 90,
+      "currency": "GBP",
+      "tags": {
+        "fee": "yes"
+      },
+      "availability": "Ten bays. Space on arrival is unknown.",
+      "accessNote": "The council lists the service machine as out of order. Check before relying on water or power.",
+      "facilities": [],
+      "coordinatePrecision": "Approximate mapped parking area. Navigate by site name.",
+      "navigationQuery": "Sandhill Drive Motorhome Park, Portrush BT56 8BF",
+      "locationSource": "https://www.openstreetmap.org/way/200854962",
+      "sourceLicence": "Independent council facts. Map location © OpenStreetMap contributors, ODbL."
     }
   ]
 };

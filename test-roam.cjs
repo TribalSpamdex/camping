@@ -56,7 +56,7 @@ assert.ok(!nodes.app.innerHTML.includes('id="homeLat" type="number"'));vm.runInC
 
 vm.runInContext("go('settings')",ctx);assert.ok(nodes.app.innerHTML.includes('Update App'));assert.ok(nodes.app.innerHTML.includes('Installed version '+version));assert.equal(vm.runInContext('state.settings.mpg',ctx),35);console.log('3 update UI and retention assertions passed');
 
-vm.runInContext("state.search={ids:[],remaining:[],filters:state.filters,version:VERSION};go('results')",ctx);assert.ok(nodes.app.innerHTML.includes('No trips match all your limits'));vm.runInContext("state.search.loading=true;render()",ctx);assert.ok(nodes.app.innerHTML.includes('Finding destinations'));console.log('2 search feedback assertions passed');
+vm.runInContext("state.search={ids:[],remaining:[],filters:{...state.filters,strictBudget:true},version:VERSION};go('results')",ctx);assert.ok(nodes.app.innerHTML.includes('No trips match all your limits'));vm.runInContext("state.search.loading=true;render()",ctx);assert.ok(nodes.app.innerHTML.includes('Finding destinations'));console.log('2 search feedback assertions passed');
 
 assert.equal(match(fixture,'Toyota','Alhpard',2003).length,3);assert.ok(nodes.app.innerHTML.includes('Finding destinations'));vm.runInContext("state.settings.home='Barnstaple';state.filters.query='';state.filters.budget=200;state.filters.maxDistance=200;state.filters.mode='all';state.filters.end=state.filters.start;state.search=null",ctx);(async()=>{await vm.runInContext('search()',ctx);assert.ok(vm.runInContext('state.search.ids.length',ctx)>0,'offline search must return destinations');console.log('PASS end-to-end offline search');})().catch(e=>{console.error(e);process.exitCode=1});
 

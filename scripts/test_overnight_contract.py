@@ -61,3 +61,18 @@ class SnapshotContractTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class SecondarySourceTests(unittest.TestCase):
+    def test_newer_facts_win_and_secondary_source_keeps_its_date(self):
+        from overnight_contract import retain_catalogue_rows
+        original = {'type':'node','id':1,'sourceUrl':'https://www.openstreetmap.org/node/1'}
+        restricted = dict(original, id=2, sourceUrl='https://www.openstreetmap.org/node/2')
+        updated = dict(original, id=3, sourceUrl='https://www.openstreetmap.org/node/3')
+        review = {'additionalSnapshot':'2026-11-29', 'records':[
+            {'id':f"osm-node-{r['id']}",'source':r['sourceUrl']} for r in [original, restricted, updated]]}
+        previous = {'elements':[original,restricted,updated], 'additionalSources':[{'updated':'2026-11-29','recordsAdded':3}]}
+        current = {'type':'node','id':3,'tags':{'fee':'yes'}}
+        result = {'elements':[current]}
+        retain_catalogue_rows(result,[dict(restricted,tags={'overnight':'no'}),current],previous,review)
+        self.assertEqual(result['elements'],[current,original])
+        self.assertEqual(result['additionalSources'],[{'updated':'2026-11-29','recordsAdded':1}])
