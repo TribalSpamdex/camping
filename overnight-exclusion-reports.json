@@ -230,5 +230,37 @@
     "reason": "Mandatory seasonal overnight tariff and advance booking; not free",
     "website": "https://whichamparishcouncil.org.uk/silecroft-beach-car-park/",
     "checked": "2026-11-30"
+  },
+  {
+    "lat": 50.8291,
+    "lon": -4.5502,
+    "name": "(EX23 8LQ) Bude - 15 Breakwater Road",
+    "website": "https://park4night.com/en/place/189934",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 51.9988,
+    "lon": -4.9868,
+    "name": "(SA65 9DP) Fishguard - 10 Windyhall",
+    "website": "https://park4night.com/en/place/226650",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 51.2015,
+    "lon": -3.7859,
+    "name": "(EX35 6PU) Lynton - B3223",
+    "website": "https://park4night.com/en/place/161810",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 51.9279,
+    "lon": -1.7176,
+    "name": "(GL54 1HH) Stow-on-the-Wold - Maugersbury Park",
+    "website": "https://park4night.com/en/place/192979",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
   }
 ]
