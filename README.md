@@ -2,6 +2,8 @@
 
 Public application: https://tribalspamdex.github.io/camping/
 
+Version 1.1.61 adds the three one-night Lossiemouth stops and community-reported alternatives in Glenarm and Whitehead. The December coverage audit now finds three source-backed free options near 69 of 2,305 destinations (previously 55). West Beach is included only through December pending confirmation of future management.
+
 Version 1.1.60 improves trip discovery, offline startup and recovery. Search understands separate mileage and money limits. Best Weather ranks eligible trips by forecast, Surprise Me varies each new search, and Pick 10 More continues through the catalogue. A current journey shows links to today’s activity, overnight and return when applicable. The Home Screen app uses the existing ROAM address and local data.
 
 The [release audit](docs/RELEASE_1.1.60.md) lists the changes, regression coverage and remaining field checks.

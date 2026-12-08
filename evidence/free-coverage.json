@@ -1,34 +1,13 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-08",
   "measurement": "Estimated road distance; no booking/availability guarantee; counts overlap across areas and vehicle profiles",
-  "records": 191,
+  "records": 229,
   "regions": 30,
   "profiles": 3,
   "checks": 90,
   "coverage": [
     {
-      "area": "Northern Ireland",
-      "vehicle": "Compact self-contained van",
-      "confirmed": 0,
-      "reported": 0,
-      "twoNightDraft": false
-    },
-    {
-      "area": "Northern Ireland",
-      "vehicle": "High roof self-contained",
-      "confirmed": 0,
-      "reported": 0,
-      "twoNightDraft": false
-    },
-    {
       "area": "West Highlands",
-      "vehicle": "Van without onboard toilet",
-      "confirmed": 0,
-      "reported": 0,
-      "twoNightDraft": false
-    },
-    {
-      "area": "Northern Ireland",
       "vehicle": "Van without onboard toilet",
       "confirmed": 0,
       "reported": 0,
@@ -70,6 +49,13 @@
       "twoNightDraft": false
     },
     {
+      "area": "Northern Ireland",
+      "vehicle": "Compact self-contained van",
+      "confirmed": 0,
+      "reported": 1,
+      "twoNightDraft": false
+    },
+    {
       "area": "Suffolk coast",
       "vehicle": "High roof self-contained",
       "confirmed": 0,
@@ -105,6 +91,13 @@
       "twoNightDraft": false
     },
     {
+      "area": "Northern Ireland",
+      "vehicle": "High roof self-contained",
+      "confirmed": 0,
+      "reported": 1,
+      "twoNightDraft": false
+    },
+    {
       "area": "Suffolk coast",
       "vehicle": "Van without onboard toilet",
       "confirmed": 0,
@@ -130,6 +123,13 @@
       "vehicle": "Van without onboard toilet",
       "confirmed": 1,
       "reported": 0,
+      "twoNightDraft": false
+    },
+    {
+      "area": "Northern Ireland",
+      "vehicle": "Van without onboard toilet",
+      "confirmed": 0,
+      "reported": 1,
       "twoNightDraft": false
     },
     {
@@ -144,13 +144,6 @@
       "vehicle": "Compact self-contained van",
       "confirmed": 0,
       "reported": 2,
-      "twoNightDraft": true
-    },
-    {
-      "area": "Moray coast",
-      "vehicle": "Compact self-contained van",
-      "confirmed": 2,
-      "reported": 0,
       "twoNightDraft": true
     },
     {
@@ -175,13 +168,6 @@
       "twoNightDraft": true
     },
     {
-      "area": "Moray coast",
-      "vehicle": "High roof self-contained",
-      "confirmed": 2,
-      "reported": 0,
-      "twoNightDraft": true
-    },
-    {
       "area": "Cotswolds",
       "vehicle": "Van without onboard toilet",
       "confirmed": 0,
@@ -193,13 +179,6 @@
       "vehicle": "Van without onboard toilet",
       "confirmed": 0,
       "reported": 2,
-      "twoNightDraft": true
-    },
-    {
-      "area": "Moray coast",
-      "vehicle": "Van without onboard toilet",
-      "confirmed": 2,
-      "reported": 0,
       "twoNightDraft": true
     },
     {
@@ -294,6 +273,13 @@
       "twoNightDraft": true
     },
     {
+      "area": "Moray coast",
+      "vehicle": "Compact self-contained van",
+      "confirmed": 4,
+      "reported": 0,
+      "twoNightDraft": true
+    },
+    {
       "area": "North Devon",
       "vehicle": "High roof self-contained",
       "confirmed": 0,
@@ -326,6 +312,13 @@
       "vehicle": "High roof self-contained",
       "confirmed": 3,
       "reported": 1,
+      "twoNightDraft": true
+    },
+    {
+      "area": "Moray coast",
+      "vehicle": "High roof self-contained",
+      "confirmed": 4,
+      "reported": 0,
       "twoNightDraft": true
     },
     {
@@ -364,6 +357,13 @@
       "twoNightDraft": true
     },
     {
+      "area": "Moray coast",
+      "vehicle": "Van without onboard toilet",
+      "confirmed": 4,
+      "reported": 0,
+      "twoNightDraft": true
+    },
+    {
       "area": "North Cornwall",
       "vehicle": "Compact self-contained van",
       "confirmed": 0,
@@ -571,13 +571,6 @@
       "vehicle": "Van without onboard toilet",
       "confirmed": 5,
       "reported": 3,
-      "twoNightDraft": true
-    },
-    {
-      "area": "Mid Wales",
-      "vehicle": "Compact self-contained van",
-      "confirmed": 5,
-      "reported": 4,
       "twoNightDraft": true
     },
     {
@@ -585,13 +578,6 @@
       "vehicle": "Compact self-contained van",
       "confirmed": 0,
       "reported": 9,
-      "twoNightDraft": true
-    },
-    {
-      "area": "Mid Wales",
-      "vehicle": "High roof self-contained",
-      "confirmed": 5,
-      "reported": 4,
       "twoNightDraft": true
     },
     {
@@ -606,13 +592,6 @@
       "vehicle": "High roof self-contained",
       "confirmed": 0,
       "reported": 9,
-      "twoNightDraft": true
-    },
-    {
-      "area": "Mid Wales",
-      "vehicle": "Van without onboard toilet",
-      "confirmed": 5,
-      "reported": 4,
       "twoNightDraft": true
     },
     {
@@ -634,6 +613,27 @@
       "vehicle": "Compact self-contained van",
       "confirmed": 0,
       "reported": 10,
+      "twoNightDraft": true
+    },
+    {
+      "area": "Mid Wales",
+      "vehicle": "Compact self-contained van",
+      "confirmed": 5,
+      "reported": 6,
+      "twoNightDraft": true
+    },
+    {
+      "area": "Mid Wales",
+      "vehicle": "High roof self-contained",
+      "confirmed": 5,
+      "reported": 6,
+      "twoNightDraft": true
+    },
+    {
+      "area": "Mid Wales",
+      "vehicle": "Van without onboard toilet",
+      "confirmed": 5,
+      "reported": 6,
       "twoNightDraft": true
     }
   ]

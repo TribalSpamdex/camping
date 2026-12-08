@@ -42,6 +42,6 @@ test('opening hours and walking facts never extrapolate unknown dates or shorten
  const base={date:'2026-12-06',activity:d,activityRecord:c,before:0,after:30,activityMinutes:60,last:true,returnTime:'20:00'};
  A.equal(P.schedule(base).start,600);A.equal(P.schedule({...base,date:'2026-12-25'}).openingConflict,true);A.equal(P.schedule({...base,before:420}).openingConflict,true);A.equal(P.schedule({...base,date:'2027-03-01'}).openingStatus,'unknown');A.equal(meta.records.filter(x=>x.durationMinutes).length,17);
  for(const r of meta.records.filter(x=>x.durationMinutes)){A.ok(P.walkAllowance(r)>=r.durationMinutes[1]+30);A.ok(r.guide.startsWith('https://'));}
- const ids=new Set(verified.stops.map(x=>x.id));A.equal(ids.size,224);A.equal(verified.stops.length,224);
+ const ids=new Set(verified.stops.map(x=>x.id));A.equal(ids.size,verified.stops.length);A.ok(verified.stops.length>=224);
  for(const x of verified.stops.filter(x=>['verified-powys-gravel','verified-powys-old-college'].includes(x.id))){A.equal(E.evidence(x),false);A.equal(E.match(x,'free',0),false);}
 });

@@ -40,7 +40,7 @@ test('facilities distinguish unknown from unavailable and apply seasonal opening
 });
 const review=JSON.parse(fs.readFileSync('scripts/overnight-review-1.1.49.json')),data=JSON.parse(fs.readFileSync('overnight-verified.json')),byId=id=>data.stops.find(x=>x.id===id);
 test('review adds fifteen independently sourced stops and both runtime mirrors agree',()=>{
- A.equal(review.records.length,15);A.equal(data.stops.length,224);A.equal(new Set(data.stops.map(x=>x.id)).size,224);
+ A.equal(review.records.length,15);A.ok(data.stops.length>=224);A.equal(new Set(data.stops.map(x=>x.id)).size,data.stops.length);
  const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync('overnight-verified.js','utf8')+';globalThis.data=ROAM_STOPS',ctx);A.deepEqual(JSON.parse(JSON.stringify(ctx.data)),data);
  for(const x of review.records){A.ok(x.website.startsWith('https://'));A.ok(x.locationSource.startsWith('https://'));A.ok(x.coordinatePrecision);A.ok(x.accessNote);A.notEqual(x.cost,0);}
 });
