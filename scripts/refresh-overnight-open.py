@@ -2,7 +2,7 @@
 import json
 import urllib.request
 from pathlib import Path
-from overnight_contract import validate
+from overnight_contract import retain_catalogue_rows, validate
 URL = 'https://raw.githubusercontent.com/TribalSpamdex/camping-backend./main/overnight-data.json'
 with urllib.request.urlopen(URL, timeout=45) as response:
     raw = response.read(20_000_001)
@@ -26,6 +26,9 @@ if len(rows)<500:
 path=Path('overnight-open.json')
 result=dict(updated=data['updated'],source=URL,licence='ODbL 1.0; © OpenStreetMap contributors',elements=rows)
 previous=json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
+validate(result,previous)
+review=json.loads(Path('scripts/overnight-expansion-1.1.54.json').read_text())
+retain_catalogue_rows(result,data['elements'],previous,review)
 validate(result,previous)
 tmp=path.with_suffix('.tmp')
 tmp.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')

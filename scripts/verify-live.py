@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 BASE = 'https://tribalspamdex.github.io/camping/'
-FILES = ['index.html', 'sw.js', 'version.json', 'roam-engine.js', 'route-client.js',
+FILES = ['manifest.webmanifest', 'icons/roam-180.png', 'icons/roam-192.png', 'icons/roam-512.png', 'index.html', 'sw.js', 'version.json', 'roam-engine.js', 'route-client.js',
          'vehicle-lookup.js', 'destination-discovery.js', 'destination-visits.js', 'photo-data.js', 'overnight-verified.js',
          'overnight-open.json', 'vanstops-public.json', 'overnight-verified.json', 'overnight-exclusion-reports.json']
 for extra in ['scottish-rest-leads.json', 'scottish-rest-evidence.json', 'flexible-parkups.js', 'flexible-parkups.json', 'flexible-rest-supplement.json', 'on-road.js', 'day-planner.js', 'overnight-options.js', 'trip-feedback.js', 'activity-data.js', 'activity-details.js', 'activity-details.json', 'destination-land.js', 'destination-access.js']:

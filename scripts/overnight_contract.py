@@ -47,3 +47,21 @@ def validate(data, previous=None, now=None):
         if len(data['elements']) < len(previous['elements']) * .8:
             raise ValueError('Snapshot lost over 20 percent of records; review required')
     return data
+
+
+def retain_catalogue_rows(result, upstream, previous, review):
+    """Keep previously bundled secondary-source rows until primary evidence supersedes them."""
+    if not previous:
+        return
+    def key(row):
+        return f"osm-{row['type']}-{row['id']}"
+    reviewed = {r['id']: r for r in review['records']}
+    primary = {key(r) for r in upstream}
+    retained = [r for r in previous['elements'] if key(r) in reviewed and key(r) not in primary and r.get('sourceUrl') == reviewed[key(r)]['source']]
+    if retained:
+        result['elements'].extend(retained)
+        result['additionalSources'] = [
+            {**source, 'recordsAdded': len(retained)}
+            for source in previous.get('additionalSources', [])
+            if source.get('updated') == review['additionalSnapshot']
+        ]

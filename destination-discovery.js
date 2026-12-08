@@ -77,9 +77,11 @@
   const limit=Math.min(Math.max(0,+f.fridayMax||0),drive/60*43),base=E.road(home,d),target=Math.min(base*.9,limit*.9),minimum=Math.min(base,limit)>=60?Math.min(base,limit)*.7:0;
   return {base,limit,target,minimum};
  }
- function firstNightFits(home,d,stop,f,E){
-  const w=firstNightWindow(home,d,f,E),to=E.road(home,stop),remaining=E.road(stop,d);
-  return to<=w.limit+.001&&to>=w.minimum-.001&&w.base-remaining>=w.minimum-.001&&to+remaining-w.base<=Math.min(25,Math.max(5,+f.stopRadius||30));
+ function firstNightFits(home,d,stop,f,E,w=firstNightWindow(home,d,f,E)){
+  const to=E.road(home,stop);
+  if(!(to<=w.limit+.001&&to>=w.minimum-.001))return false;
+  const remaining=E.road(stop,d);
+  return w.base-remaining>=w.minimum-.001&&to+remaining-w.base<=Math.min(25,Math.max(5,+f.stopRadius||30));
  }
  function tourActivities(home,d,days,catalogue,E,f){
   if(days===1)return [d];
@@ -109,11 +111,23 @@
   }
   return out;
  }
- function parseDistance(query,f){
-  const q=String(query||'').toLowerCase(),m=q.match(/(?:(up to|within|under|around|about|roughly)\s+)?(\d+(?:\.\d+)?)\s*[- ]?\s*miles?\b/);
-  if(!m)return f;const amount=Number(m[2]);if(!(amount>0&&amount<=4000))return f;
-  const mode=['up to','within','under'].includes(m[1])?'upto':'around';
-  f.maxDistance=amount;f.distanceMode=mode;f.distanceBasis='trip';f.journeySchema=1;f.drivingHours=Number(f.drivingHours)||6;if(['within','up to','under'].includes(m[1])&&!/trip|journey/.test(q)){f.journeySchema=0;f.distanceBasis='oneway';}return f;
+ function parseBudget(query,f){
+  const q=String(query||'').toLowerCase();
+  const m=q.match(/\b(?:budget(?:\s+of)?\s*[:=]?\s*£?\s*|(?:under|below|less than|up to)\s*£\s*)(\d+(?:\.\d+)?)(?![\d.])/)
+   ||q.match(/\b(?:under|below|less than|up to)\s+(\d+(?:\.\d+)?)\s*(?:pounds?|gbp)\b/);
+  if(m){f.budget=Number(m[1]);f.strictBudget=true;}
+  return f;
  }
- return {reachMinimum,index,routeTargets,ranked,normal,distanceIntent,distanceGroup,distanceScore,parseDistance,tripMatch,tourActivities,firstNightWindow,firstNightFits};
+ function variety(id,seed){
+  let h=(Number(seed)||0)^2166136261;
+  for(const ch of String(id))h=Math.imul(h^ch.charCodeAt(0),16777619);
+  h=Math.imul(h^(h>>>16),0x45d9f3b);return ((h^(h>>>16))>>>0)/4294967296;
+ }
+ function parseDistance(query,f){
+  const q=String(query||'').toLowerCase(),m=q.match(/(?:(up to|within|under|below|less than|around|about|roughly)\s+)?(\d+(?:\.\d+)?)\s*[- ]?\s*miles?\b/);
+  if(!m)return f;const amount=Number(m[2]);if(!(amount>0&&amount<=4000))return f;
+  const mode=['up to','within','under','below','less than'].includes(m[1])?'upto':'around';
+  f.maxDistance=amount;f.distanceMode=mode;f.distanceBasis='trip';f.journeySchema=1;f.drivingHours=Number(f.drivingHours)||6;if(['within','up to','under','below','less than'].includes(m[1])&&!/trip|journey/.test(q)){f.journeySchema=0;f.distanceBasis='oneway';}return f;
+ }
+ return {reachMinimum,index,routeTargets,ranked,normal,distanceIntent,distanceGroup,distanceScore,parseDistance,parseBudget,variety,tripMatch,tourActivities,firstNightWindow,firstNightFits};
 });
