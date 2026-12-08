@@ -2,6 +2,8 @@
 
 Public application: https://tribalspamdex.github.io/camping/
 
+Version 1.1.63 adds 34 traveller-reported free overnight stops. In the 8 December audit, 1,194 of 2,305 destinations had three distinct free options within 30 estimated road miles when reports were included, up from 988. The audit uses a self-contained 2.8 m high, 3.4 tonne van. Three further locations have reported restrictions and are excluded.
+
 Version 1.1.62 adds 24 overnight locations, including a host-confirmed free stop in Omagh. On 8 December, 988 destinations had three distinct free options within 30 estimated road miles when traveller and map reports were included (828 on 1.1.61 under the same test). Reports remain provisional. Reproduce the comparison with scripts/audit-reported-free.cjs.
 
 Version 1.1.61 adds the three one-night Lossiemouth stops and community-reported alternatives in Glenarm and Whitehead. The December coverage audit now finds three source-backed free options near 69 of 2,305 destinations (previously 55). West Beach is included only through December pending confirmation of future management.
