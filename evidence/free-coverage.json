@@ -1,19 +1,12 @@
 {
   "date": "2026-12-08",
   "measurement": "Estimated road distance; no booking/availability guarantee; counts overlap across areas and vehicle profiles",
-  "records": 287,
+  "records": 344,
   "regions": 30,
   "profiles": 3,
   "checks": 90,
   "coverage": [
     {
-      "area": "Kent coast",
-      "vehicle": "Compact self-contained van",
-      "confirmed": 0,
-      "reported": 1,
-      "twoNightDraft": false
-    },
-    {
       "area": "South Downs",
       "vehicle": "Compact self-contained van",
       "confirmed": 0,
@@ -28,13 +21,6 @@
       "twoNightDraft": false
     },
     {
-      "area": "Kent coast",
-      "vehicle": "High roof self-contained",
-      "confirmed": 0,
-      "reported": 1,
-      "twoNightDraft": false
-    },
-    {
       "area": "South Downs",
       "vehicle": "High roof self-contained",
       "confirmed": 0,
@@ -46,13 +32,6 @@
       "vehicle": "High roof self-contained",
       "confirmed": 1,
       "reported": 0,
-      "twoNightDraft": false
-    },
-    {
-      "area": "Kent coast",
-      "vehicle": "Van without onboard toilet",
-      "confirmed": 0,
-      "reported": 1,
       "twoNightDraft": false
     },
     {
@@ -77,7 +56,21 @@
       "twoNightDraft": true
     },
     {
+      "area": "Kent coast",
+      "vehicle": "Compact self-contained van",
+      "confirmed": 0,
+      "reported": 2,
+      "twoNightDraft": true
+    },
+    {
       "area": "Suffolk coast",
+      "vehicle": "High roof self-contained",
+      "confirmed": 0,
+      "reported": 2,
+      "twoNightDraft": true
+    },
+    {
+      "area": "Kent coast",
       "vehicle": "High roof self-contained",
       "confirmed": 0,
       "reported": 2,
@@ -91,7 +84,7 @@
       "twoNightDraft": true
     },
     {
-      "area": "West Highlands",
+      "area": "Kent coast",
       "vehicle": "Van without onboard toilet",
       "confirmed": 0,
       "reported": 2,
@@ -105,24 +98,10 @@
       "twoNightDraft": true
     },
     {
-      "area": "New Forest",
-      "vehicle": "Compact self-contained van",
-      "confirmed": 0,
-      "reported": 3,
-      "twoNightDraft": true
-    },
-    {
       "area": "Lincolnshire Wolds",
       "vehicle": "Compact self-contained van",
       "confirmed": 0,
       "reported": 3,
-      "twoNightDraft": true
-    },
-    {
-      "area": "West Highlands",
-      "vehicle": "Compact self-contained van",
-      "confirmed": 1,
-      "reported": 2,
       "twoNightDraft": true
     },
     {
@@ -147,24 +126,10 @@
       "twoNightDraft": true
     },
     {
-      "area": "New Forest",
-      "vehicle": "High roof self-contained",
-      "confirmed": 0,
-      "reported": 3,
-      "twoNightDraft": true
-    },
-    {
       "area": "Lincolnshire Wolds",
       "vehicle": "High roof self-contained",
       "confirmed": 0,
       "reported": 3,
-      "twoNightDraft": true
-    },
-    {
-      "area": "West Highlands",
-      "vehicle": "High roof self-contained",
-      "confirmed": 1,
-      "reported": 2,
       "twoNightDraft": true
     },
     {
@@ -182,14 +147,14 @@
       "twoNightDraft": true
     },
     {
-      "area": "New Forest",
+      "area": "Lincolnshire Wolds",
       "vehicle": "Van without onboard toilet",
       "confirmed": 0,
       "reported": 3,
       "twoNightDraft": true
     },
     {
-      "area": "Lincolnshire Wolds",
+      "area": "West Highlands",
       "vehicle": "Van without onboard toilet",
       "confirmed": 0,
       "reported": 3,
@@ -221,6 +186,13 @@
       "vehicle": "Compact self-contained van",
       "confirmed": 0,
       "reported": 4,
+      "twoNightDraft": true
+    },
+    {
+      "area": "West Highlands",
+      "vehicle": "Compact self-contained van",
+      "confirmed": 1,
+      "reported": 3,
       "twoNightDraft": true
     },
     {
@@ -242,6 +214,13 @@
       "vehicle": "High roof self-contained",
       "confirmed": 0,
       "reported": 4,
+      "twoNightDraft": true
+    },
+    {
+      "area": "West Highlands",
+      "vehicle": "High roof self-contained",
+      "confirmed": 1,
+      "reported": 3,
       "twoNightDraft": true
     },
     {
@@ -301,6 +280,13 @@
       "twoNightDraft": true
     },
     {
+      "area": "New Forest",
+      "vehicle": "Compact self-contained van",
+      "confirmed": 0,
+      "reported": 5,
+      "twoNightDraft": true
+    },
+    {
       "area": "Dumfries and Galloway",
       "vehicle": "Compact self-contained van",
       "confirmed": 3,
@@ -329,6 +315,13 @@
       "twoNightDraft": true
     },
     {
+      "area": "New Forest",
+      "vehicle": "High roof self-contained",
+      "confirmed": 0,
+      "reported": 5,
+      "twoNightDraft": true
+    },
+    {
       "area": "Dumfries and Galloway",
       "vehicle": "High roof self-contained",
       "confirmed": 3,
@@ -350,6 +343,13 @@
       "twoNightDraft": true
     },
     {
+      "area": "New Forest",
+      "vehicle": "Van without onboard toilet",
+      "confirmed": 0,
+      "reported": 5,
+      "twoNightDraft": true
+    },
+    {
       "area": "Carmarthenshire",
       "vehicle": "Compact self-contained van",
       "confirmed": 0,
@@ -406,13 +406,6 @@
       "twoNightDraft": true
     },
     {
-      "area": "Peak District",
-      "vehicle": "Compact self-contained van",
-      "confirmed": 0,
-      "reported": 7,
-      "twoNightDraft": true
-    },
-    {
       "area": "North Devon",
       "vehicle": "High roof self-contained",
       "confirmed": 0,
@@ -428,13 +421,6 @@
     },
     {
       "area": "Pembrokeshire",
-      "vehicle": "High roof self-contained",
-      "confirmed": 0,
-      "reported": 7,
-      "twoNightDraft": true
-    },
-    {
-      "area": "Peak District",
       "vehicle": "High roof self-contained",
       "confirmed": 0,
       "reported": 7,
@@ -462,51 +448,65 @@
       "twoNightDraft": true
     },
     {
+      "area": "East Devon",
+      "vehicle": "Compact self-contained van",
+      "confirmed": 0,
+      "reported": 8,
+      "twoNightDraft": true
+    },
+    {
+      "area": "South Cornwall",
+      "vehicle": "Compact self-contained van",
+      "confirmed": 0,
+      "reported": 8,
+      "twoNightDraft": true
+    },
+    {
+      "area": "Peak District",
+      "vehicle": "Compact self-contained van",
+      "confirmed": 0,
+      "reported": 8,
+      "twoNightDraft": true
+    },
+    {
+      "area": "East Devon",
+      "vehicle": "High roof self-contained",
+      "confirmed": 0,
+      "reported": 8,
+      "twoNightDraft": true
+    },
+    {
+      "area": "South Cornwall",
+      "vehicle": "High roof self-contained",
+      "confirmed": 0,
+      "reported": 8,
+      "twoNightDraft": true
+    },
+    {
+      "area": "Peak District",
+      "vehicle": "High roof self-contained",
+      "confirmed": 0,
+      "reported": 8,
+      "twoNightDraft": true
+    },
+    {
+      "area": "East Devon",
+      "vehicle": "Van without onboard toilet",
+      "confirmed": 0,
+      "reported": 8,
+      "twoNightDraft": true
+    },
+    {
+      "area": "South Cornwall",
+      "vehicle": "Van without onboard toilet",
+      "confirmed": 0,
+      "reported": 8,
+      "twoNightDraft": true
+    },
+    {
       "area": "Peak District",
       "vehicle": "Van without onboard toilet",
       "confirmed": 0,
-      "reported": 7,
-      "twoNightDraft": true
-    },
-    {
-      "area": "East Devon",
-      "vehicle": "Compact self-contained van",
-      "confirmed": 0,
-      "reported": 8,
-      "twoNightDraft": true
-    },
-    {
-      "area": "South Cornwall",
-      "vehicle": "Compact self-contained van",
-      "confirmed": 0,
-      "reported": 8,
-      "twoNightDraft": true
-    },
-    {
-      "area": "East Devon",
-      "vehicle": "High roof self-contained",
-      "confirmed": 0,
-      "reported": 8,
-      "twoNightDraft": true
-    },
-    {
-      "area": "South Cornwall",
-      "vehicle": "High roof self-contained",
-      "confirmed": 0,
-      "reported": 8,
-      "twoNightDraft": true
-    },
-    {
-      "area": "East Devon",
-      "vehicle": "Van without onboard toilet",
-      "confirmed": 0,
-      "reported": 8,
-      "twoNightDraft": true
-    },
-    {
-      "area": "South Cornwall",
-      "vehicle": "Van without onboard toilet",
-      "confirmed": 0,
       "reported": 8,
       "twoNightDraft": true
     },
@@ -525,13 +525,6 @@
       "twoNightDraft": true
     },
     {
-      "area": "North Wales",
-      "vehicle": "Compact self-contained van",
-      "confirmed": 0,
-      "reported": 9,
-      "twoNightDraft": true
-    },
-    {
       "area": "Exmoor",
       "vehicle": "High roof self-contained",
       "confirmed": 0,
@@ -546,13 +539,6 @@
       "twoNightDraft": true
     },
     {
-      "area": "North Wales",
-      "vehicle": "High roof self-contained",
-      "confirmed": 0,
-      "reported": 9,
-      "twoNightDraft": true
-    },
-    {
       "area": "Exmoor",
       "vehicle": "Van without onboard toilet",
       "confirmed": 0,
@@ -564,13 +550,6 @@
       "vehicle": "Van without onboard toilet",
       "confirmed": 5,
       "reported": 4,
-      "twoNightDraft": true
-    },
-    {
-      "area": "North Wales",
-      "vehicle": "Van without onboard toilet",
-      "confirmed": 0,
-      "reported": 9,
       "twoNightDraft": true
     },
     {
@@ -613,11 +592,32 @@
       "vehicle": "Van without onboard toilet",
       "confirmed": 5,
       "reported": 6,
+      "twoNightDraft": true
+    },
+    {
+      "area": "North Wales",
+      "vehicle": "Compact self-contained van",
+      "confirmed": 0,
+      "reported": 12,
+      "twoNightDraft": true
+    },
+    {
+      "area": "North Wales",
+      "vehicle": "High roof self-contained",
+      "confirmed": 0,
+      "reported": 12,
       "twoNightDraft": true
     },
     {
       "area": "Lake District",
       "vehicle": "High roof self-contained",
+      "confirmed": 0,
+      "reported": 12,
+      "twoNightDraft": true
+    },
+    {
+      "area": "North Wales",
+      "vehicle": "Van without onboard toilet",
       "confirmed": 0,
       "reported": 12,
       "twoNightDraft": true

@@ -286,5 +286,69 @@
     "website": "https://park4night.com/en/place/231775",
     "reason": "Reported overnight restriction",
     "checked": "2026-12-08"
+  },
+  {
+    "lat": 54.9924,
+    "lon": -2.3549,
+    "name": "Hexham · Unnamed Road (NE47 7JN)",
+    "website": "https://park4night.com/en/place/285655",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 53.3991,
+    "lon": -3.1764,
+    "name": "Birkenhead · 57 Wirral Circular Trail (CH47)",
+    "website": "https://park4night.com/en/place/71886",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 53.9082,
+    "lon": -0.16,
+    "name": "Hornsea · 1 Hornsea Burton Road (HU18 1TP)",
+    "website": "https://park4night.com/en/place/291822",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 55.7334,
+    "lon": -5.5997,
+    "name": "Tarbert · A83 (PA29 6XW)",
+    "website": "https://park4night.com/en/place/310516",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 57.5866,
+    "lon": -6.3773,
+    "name": "Uig (IV51 9XX)",
+    "website": "https://park4night.com/en/place/76653",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 57.2235,
+    "lon": -5.4638,
+    "name": "Old Military Road (IV40 8HP)",
+    "website": "https://park4night.com/en/place/102924",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 56.5959,
+    "lon": -3.826,
+    "name": "Aberfeldy · A826 (PH15 2EL)",
+    "website": "https://park4night.com/en/place/137098",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
+  },
+  {
+    "lat": 50.6871,
+    "lon": -2.5563,
+    "name": "Abbotsbury · National Cycle Rte 2' (DT2 9HX)",
+    "website": "https://park4night.com/en/place/152641",
+    "reason": "Reported overnight restriction",
+    "checked": "2026-12-08"
   }
 ]
