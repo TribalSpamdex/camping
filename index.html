@@ -2806,15 +2806,18 @@ function installRoamUpgrade(){
   const count=nights(f.start,f.end)+1;for(let i=0;i<count;i++){const date=add(f.start,i);if(i>0||count===1){put(activityFor(d,date,f));activityEnds.push(points.length-1);}else activityEnds.push(null);if(plan[i]?.stop)put(plan[i].stop);if(i===count-1)put(home());dayEnds.push(points.length-1);}return {points,dayEnds,activityEnds};}
  window.roamRoadTrip=async id=>{const d=findDest(id);if(!d)return;const f=filters(),p=planFor(d,f),{points}=tripPoints(d,f,p.plan),key=RoamRoutes.coords(points);if(points.length<2)return;try{const route=await RoamRoutes.itinerary(points);if(!E.validRoute(route,points,key))throw Error('Invalid route response');route.legs.forEach((leg,i)=>E.setRoute(points[i],points[i+1],leg.mi));state.routePlans[key]=route;const entries=Object.entries(state.routePlans);if(entries.length>30)delete state.routePlans[entries[0][0]];planCache.clear();discoveryCache.clear();nightPickerCache.clear();save();if(page==='trip'&&detail===id)render();}catch(e){if(page==='trip'&&detail===id){const el=$('roadStatus');if(el)el.textContent='All-leg routing unavailable. Estimates retained; retry when connected.';}}};
  function touringPlan(d,f,draft){
+  const tripDates=dates(f);if(!tripDates.length)return [];
   const plan=[],used=[],overrides=state.overnightSelections;
-  let prev=home(),spent=0;
-  for(const [i,date] of dates(f).entries()){
-   const a=activityFor(d,date,f),mode=f.nightModes?.[date]||f.accommodation||'any',local={...f,start:date,end:add(date,1),fridayMax:i===0?RoamDiscovery.firstNightWindow(home(),d,f,E).limit:+f.drivingHours*43,accommodation:mode,accommodationBudget:Math.max(0,(E.price(f.accommodationBudget)??Infinity)-spent)},available=candidates().filter(x=>(i!==0||RoamDiscovery.firstNightFits(home(),d,x,f,E))&&(i===0||E.road(a,x)<=Math.min(100,+state.settings.stopRadius||30))&&!used.some(y=>E.distance(x,y)<.1)&&!Object.entries(overrides||{}).some(([k,v])=>k.startsWith(d.id+'|')&&k!==d.id+'|'+date&&v?.id===x.id));
-   const eligible=available.filter(x=>E.evidence(x));
+  const origin=home(),firstWindow=RoamDiscovery.firstNightWindow(origin,d,f,E);
+  const inventory=candidates(),pool=draft?inventory:inventory.filter(E.evidence);
+  let prev=origin,spent=0;
+  for(const [i,date] of tripDates.entries()){
+   const a=activityFor(d,date,f),mode=f.nightModes?.[date]||f.accommodation||'any',local={...f,start:date,end:add(date,1),fridayMax:i===0?firstWindow.limit:+f.drivingHours*43,accommodation:mode,accommodationBudget:Math.max(0,(E.price(f.accommodationBudget)??Infinity)-spent)},available=pool.filter(x=>(i!==0||RoamDiscovery.firstNightFits(origin,d,x,f,E,firstWindow))&&(i===0||E.road(a,x)<=Math.min(100,+state.settings.stopRadius||30))&&!used.some(y=>E.distance(x,y)<.1)&&!Object.entries(overrides||{}).some(([k,v])=>k.startsWith(d.id+'|')&&k!==d.id+'|'+date&&v?.id===x.id));
+   const eligible=draft?available.filter(E.evidence):available;
    if(draft)for(const x of E.discover(available,prev,a,date,mode,local,{...state.settings,recentStays:state.stops},{first:i===0,limit:40,draftMode:'price-check'}))eligible.push(x);
    const chosen=overrides?.[d.id+'|'+date]?.id;
    let night=E.choose(eligible,prev,a,[date],local,{...state.settings,recentStays:state.stops},chosen?{[date]:chosen}:{},draft?'price-check':false)[0];
-   if(draft==='flexible'&&(!chosen||flexibleInventory().some(x=>x.id===chosen))&&!night.stop&&!f.strictBudget&&window.RoamFlexible){const pool=flexibleInventory().filter(x=>(i!==0||RoamDiscovery.firstNightFits(home(),d,x,f,E))&&(i===0||E.road(a,x)<=Math.min(100,+state.settings.stopRadius||30)));night=RoamFlexible.completePlan(pool,[night],prev,a,state.settings,local,chosen?{[date]:chosen}:state.flexibleSelections[d.id+'|'+date]?{[date]:state.flexibleSelections[d.id+'|'+date]}:{},[...used,...flexibleBlocked()])[0];}plan.push(night);if(night.stop){used.push(night.stop);spent+=E.minimumNightCharge(night.stop);prev=night.stop;}else prev=a;
+   if(draft==='flexible'&&(!chosen||flexibleInventory().some(x=>x.id===chosen))&&!night.stop&&!f.strictBudget&&window.RoamFlexible){const pool=flexibleInventory().filter(x=>(i!==0||RoamDiscovery.firstNightFits(origin,d,x,f,E,firstWindow))&&(i===0||E.road(a,x)<=Math.min(100,+state.settings.stopRadius||30)));night=RoamFlexible.completePlan(pool,[night],prev,a,state.settings,local,chosen?{[date]:chosen}:state.flexibleSelections[d.id+'|'+date]?{[date]:state.flexibleSelections[d.id+'|'+date]}:{},[...used,...flexibleBlocked()])[0];}plan.push(night);if(night.stop){used.push(night.stop);spent+=E.minimumNightCharge(night.stop);prev=night.stop;}else prev=a;
   }
   return plan;
  }

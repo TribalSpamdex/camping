@@ -6,7 +6,7 @@ function createRoamEngine(){
  // Geographic fallback must not draw a road across the Bristol Channel.
  const routes=new Map(),pointKey=p=>Number(p.lat).toFixed(4)+','+Number(p.lon).toFixed(4);
  function setRoute(a,b,mi){if(coord(a)&&coord(b)&&num(mi)!==null&&+mi>=0){if(routes.size>=12000)routes.delete(routes.keys().next().value);routes.set(pointKey(a)+'|'+pointKey(b),+mi);}}
- function road(a,b){if(!coord(a)||!coord(b))return Infinity;const cached=routes.get(pointKey(a)+'|'+pointKey(b));if(cached!==undefined)return cached;
+ function road(a,b){if(!coord(a)||!coord(b))return Infinity;if(routes.size){const cached=routes.get(pointKey(a)+'|'+pointKey(b));if(cached!==undefined)return cached;}
   const cross=(a.lat<51.4&&a.lon< -2.9&&b.lat>51.5&&b.lon< -2.9)||(b.lat<51.4&&b.lon< -2.9&&a.lat>51.5&&a.lon< -2.9);
   const bridge={lat:51.60,lon:-2.62};return (cross?distance(a,bridge)+distance(bridge,b):distance(a,b))*1.27;}
  // For longer trips, use most of the allowed first-evening drive rather than

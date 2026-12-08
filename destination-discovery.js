@@ -77,9 +77,11 @@
   const limit=Math.min(Math.max(0,+f.fridayMax||0),drive/60*43),base=E.road(home,d),target=Math.min(base*.9,limit*.9),minimum=Math.min(base,limit)>=60?Math.min(base,limit)*.7:0;
   return {base,limit,target,minimum};
  }
- function firstNightFits(home,d,stop,f,E){
-  const w=firstNightWindow(home,d,f,E),to=E.road(home,stop),remaining=E.road(stop,d);
-  return to<=w.limit+.001&&to>=w.minimum-.001&&w.base-remaining>=w.minimum-.001&&to+remaining-w.base<=Math.min(25,Math.max(5,+f.stopRadius||30));
+ function firstNightFits(home,d,stop,f,E,w=firstNightWindow(home,d,f,E)){
+  const to=E.road(home,stop);
+  if(!(to<=w.limit+.001&&to>=w.minimum-.001))return false;
+  const remaining=E.road(stop,d);
+  return w.base-remaining>=w.minimum-.001&&to+remaining-w.base<=Math.min(25,Math.max(5,+f.stopRadius||30));
  }
  function tourActivities(home,d,days,catalogue,E,f){
   if(days===1)return [d];

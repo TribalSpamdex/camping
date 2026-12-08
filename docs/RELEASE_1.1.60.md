@@ -3,6 +3,7 @@
 | Area | Release change |
 | --- | --- |
 | Search | Phrases such as “under 150 miles” leave the budget alone. A separate money limit can be supplied in the same request. |
+| Search speed | The planner calculates the first-evening driving window once per itinerary. It skips unnecessary road-distance checks for out-of-range stops and reuses UK land-area lookups across the inventory. |
 | Best Weather | Complete itineraries take priority. Within a group, a full forecast takes priority over a missing forecast, then better weather takes priority over mileage. The ordinary weather refresh keeps the current order. |
 | Surprise Me | Each new search varies the shortlist and result order. The order belongs to the search and survives reopening. |
 | More results | Pick 10 More continues through further batches if needed. It appends matching results until ten more are visible or the catalogue runs out. Cancelling restores the previous search and pending places. Partial results describe the nights still to resolve. |
