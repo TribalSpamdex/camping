@@ -12,6 +12,8 @@ BASE = 'https://tribalspamdex.github.io/camping/'
 FILES = ['manifest.webmanifest', 'icons/roam-180.png', 'icons/roam-192.png', 'icons/roam-512.png', 'index.html', 'sw.js', 'version.json', 'roam-engine.js', 'route-client.js',
          'vehicle-lookup.js', 'destination-discovery.js', 'destination-visits.js', 'photo-data.js', 'overnight-verified.js',
          'overnight-open.json', 'vanstops-public.json', 'overnight-verified.json', 'overnight-exclusion-reports.json']
+FILES.extend(['roam.css', 'assets/ui/Inter_400Regular.woff', 'assets/ui/Inter_700Bold.woff',
+              'assets/ui/BarlowCondensed_700Bold_Italic.woff'])
 for extra in ['scottish-rest-leads.json', 'scottish-rest-evidence.json', 'flexible-parkups.js', 'flexible-parkups.json', 'flexible-rest-supplement.json', 'on-road.js', 'day-planner.js', 'overnight-options.js', 'trip-feedback.js', 'activity-data.js', 'activity-details.js', 'activity-details.json', 'destination-land.js', 'destination-access.js']:
     if Path(extra).exists():
         FILES.append(extra)

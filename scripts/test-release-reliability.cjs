@@ -5,7 +5,7 @@ const http=require('node:http');
 const path=require('node:path');
 const {chromium,webkit}=require('playwright');
 const root=process.cwd(),key='roamCampervanV01';
-const types={'.js':'application/javascript','.html':'text/html','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
+const types={'.css':'text/css','.woff':'font/woff','.js':'application/javascript','.html':'text/html','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
 let failNavigation=false,disconnected=false;
 const server=http.createServer((req,res)=>{
  if(disconnected){req.socket.destroy();return;}
@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{
 });
 
 async function exercise(type,base){
- const browser=await type.launch(),errors=[];
+ const browser=await type.launch(type===chromium&&process.env.ROAM_CHROME?{executablePath:process.env.ROAM_CHROME}:{}),errors=[];
  try{
   const c=await browser.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true});
   await c.route(/^https:/,r=>r.fulfill({status:503,headers:{'access-control-allow-origin':'*'},body:'Service unavailable'}));
@@ -29,16 +29,20 @@ async function exercise(type,base){
    window.fetch=(input,init)=>new URL(input.url||input,location.href).origin===location.origin?original(input,init):Promise.resolve(new Response('',{status:503}));
   });
   const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(base);await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
-  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  await p.goto(base);await p.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:60000});
+
   const manifest=await p.evaluate(async()=>{const m=await (await fetch(document.querySelector('link[rel=manifest]').href)).json();return {display:m.display,icons:await Promise.all(m.icons.map(async icon=>{const img=new Image();img.src=icon.src;await img.decode();return img.naturalWidth;}))};});
   assert.deepEqual(manifest,{display:'standalone',icons:[192,512]});
   failNavigation=true;try{await p.reload();assert.match(await p.title(),/Campervan Planner/);}finally{failNavigation=false;}
-  disconnected=true;await p.reload();await p.getByRole('button',{name:'⚙ Settings',exact:true}).click();disconnected=false;
+  disconnected=true;await p.reload();await p.getByRole('button',{name:'⚙ Settings',exact:true}).click();
+  await p.evaluate(()=>document.fonts.ready.then(()=>true));
+  assert.ok(await p.evaluate(()=>getComputedStyle(document.body).fontFamily.includes('Inter')&&Array.from(document.fonts).some(font=>font.family.includes('Inter')&&font.status==='loaded')));
+  disconnected=false;
   const raw=await p.evaluate(()=>{state.saved=['d0'];save();return localStorage.getItem(KEY);});
   const backup={app:'Roam Campervan Planner',schema:1,data:{...JSON.parse(raw),saved:['d1']}};
   p.on('dialog',d=>d.accept());
   const input=()=>p.locator('input[onchange^="importData"]');
+  await p.locator('#backupPrefs > summary').click();
   await input().setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...backup,schema:99}))});
   await p.getByText(/Import failed: Unsupported ROAM backup/).waitFor();
   assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),raw);
@@ -53,6 +57,7 @@ async function exercise(type,base){
   await Promise.all([p.waitForEvent('domcontentloaded'),upload()]);
   assert.deepEqual(await p.evaluate(()=>state.saved),['d1']);
   await p.getByRole('button',{name:'⚙ Settings',exact:true}).click();
+  await p.locator('#backupPrefs > summary').click();
   await Promise.all([p.waitForEvent('domcontentloaded'),p.getByRole('button',{name:'Recover data from before restore'}).click()]);
   assert.deepEqual(await p.evaluate(()=>state.saved),['d0']);
   const second=await c.newPage();await second.goto(base);await second.evaluate(()=>{state.saved.push('d2');save();});
