@@ -2,6 +2,8 @@
 
 Public application: https://tribalspamdex.github.io/camping/
 
+Version 1.1.66 brings a more compact Explore screen, grouped settings and stop tools, day-by-day itineraries and a black glass interface. Fonts and navigation are available offline. A missing earlier stop no longer blocks opening a touring itinerary. Existing local records and the backup format are unchanged.
+
 Version 1.1.65 adds 34 traveller-reported free overnight stops, five reported restrictions and six advance-booked Tiree croft sites with a 2026 tariff of £15. Across 2,305 destinations, 2,065 now have a free option within 30 estimated road miles and 1,566 have three, including traveller reports.
 
 Version 1.1.64 adds 36 traveller reports and 21 designated Hebridean stops. Seven West Harris Trust sites have an optional £10 donation. North Harris and Vatersay sites with unresolved tariffs stay outside free-only results. On 8 December, 2,004 destinations had at least one free option within 30 estimated road miles and 1,402 had three, including reports.
@@ -30,6 +32,7 @@ node --test test-independent.cjs
 npm install --no-save playwright@1.62.1
 npx playwright install chromium
 node test-browser.cjs
+node scripts/test-interface.cjs
 python scripts/smoke-services.py
 ```
 
