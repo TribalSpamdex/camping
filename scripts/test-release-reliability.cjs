@@ -40,26 +40,45 @@ async function exercise(type,base){
   disconnected=false;
   const raw=await p.evaluate(()=>{state.saved=['d0'];save();return localStorage.getItem(KEY);});
   const backup={app:'Roam Campervan Planner',schema:1,data:{...JSON.parse(raw),saved:['d1']}};
-  p.on('dialog',d=>d.accept());
-  const input=()=>p.locator('input[onchange^="importData"]');
-  await p.locator('#backupPrefs > summary').click();
-  await input().setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...backup,schema:99}))});
+  let confirmations=0;
+  p.on('dialog',d=>{confirmations++;return d.accept();});
+  // Open the system chooser from the visible label each time, as on a phone.
+  const upload=async(name,body=backup)=>{
+   const menu=p.locator('#backupPrefs');
+   if(!await menu.evaluate(el=>el.open))await menu.locator(':scope > summary').click();
+   const chooser=p.waitForEvent('filechooser');
+   await menu.getByText('Import backup',{exact:true}).click();
+   await (await chooser).setFiles({name,mimeType:'application/json',buffer:Buffer.from(JSON.stringify(body))});
+  };
+  const restored=async id=>{
+   try{
+    // Confirm the new document loaded its records and persisted the same records.
+    await p.waitForFunction(id=>typeof state==='object'&&state.saved[0]===id&&JSON.parse(localStorage.getItem(KEY)).saved[0]===id,id);
+   }catch(err){
+    console.error(type.name(),'Restore did not finish',confirmations,await p.locator('[role=status]').allTextContents(),errors);
+    throw err;
+   }
+   assert.deepEqual(await p.evaluate(()=>state.saved),[id]);
+  };
+  await upload('unsupported.json',{...backup,schema:99});
   await p.getByText(/Import failed: Unsupported ROAM backup/).waitFor();
   assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),raw);
   await p.evaluate(k=>{
    const write=Storage.prototype.setItem;window.restoreWrites=()=>Storage.prototype.setItem=write;
    Storage.prototype.setItem=function(name,value){if(name===k)throw new DOMException('Full','QuotaExceededError');return write.call(this,name,value);};
   },key);
-  const upload=()=>input().setInputFiles({name:'roam.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
-  await upload();await p.getByText(/Import failed: Full/).waitFor();
+  await upload('quota.json');await p.getByText(/Import failed: Full/).waitFor();
   assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),raw);
   assert.deepEqual(await p.evaluate(()=>state.saved),['d0']);await p.evaluate(()=>restoreWrites());
-  await Promise.all([p.waitForEvent('domcontentloaded'),upload()]);
-  assert.deepEqual(await p.evaluate(()=>state.saved),['d1']);
+  await upload('roam.json');
+  await restored('d1');
+  assert.equal(confirmations,2);
+  assert.deepEqual(await p.evaluate(k=>JSON.parse(localStorage.getItem(k+'-before-restore')).saved,key),['d0']);
   await p.getByRole('button',{name:'⚙ Settings',exact:true}).click();
   await p.locator('#backupPrefs > summary').click();
-  await Promise.all([p.waitForEvent('domcontentloaded'),p.getByRole('button',{name:'Recover data from before restore'}).click()]);
-  assert.deepEqual(await p.evaluate(()=>state.saved),['d0']);
+  await p.getByRole('button',{name:'Recover data from before restore'}).click();
+  await restored('d0');
+  assert.equal(confirmations,3);
   const second=await c.newPage();await second.goto(base);await second.evaluate(()=>{state.saved.push('d2');save();});
   await p.locator('#storageConflict').waitFor();
   assert.equal(await p.evaluate(()=>{state.supplies.push({name:'stale change',done:false});return save();}),false);
